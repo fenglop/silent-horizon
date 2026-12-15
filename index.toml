@@ -1,0 +1,17 @@
+hash-format = "sha256"
+
+[[files]]
+file = "kubejs/assets/horizon/lang/en_us.json"
+hash = "de81f11e97a3a9d3855cf4a6ae145093d9392173dd038e6fe60ad8faadf2c75e"
+
+[[files]]
+file = "kubejs/assets/horizon/lang/zh_cn.json"
+hash = "d1d5edda48905f0a71e30f59f011eed1b37ff358fb7c6f72b37d28d617e3c7bc"
+
+[[files]]
+file = "kubejs/server_scripts/00_horizon_init.js"
+hash = "3ff1b503f968d1c07c8cacee7233907438c3e8f4b0c3dac16b9138e400342dd6"
+
+[[files]]
+file = "kubejs/startup_scripts/00_horizon_init.js"
+hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"

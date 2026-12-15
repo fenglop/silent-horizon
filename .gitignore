@@ -1,0 +1,30 @@
+# 游戏运行缓存与存档（严禁入库）
+logs/
+crash-reports/
+saves/
+screenshots/
+local/
+schematics/
+backups/
+.mixin.out/
+
+# 模组本体（交由 Packwiz 的 .pw.toml 管理，绝不提交 .jar）
+mods/*.jar
+*.jar
+
+# ProbeJS 本地自动生成的补全文件（各自在游戏内 /probejs dump 生成）
+kubejs/probe/
+kubejs/.probe/
+kubejs/exported/
+
+# 本地个人客户端配置（不覆盖队友按键、音量与画质）
+options.txt
+optionsof.txt
+servers.dat
+servers.dat_old
+
+# 导出压缩包与系统临时文件
+*.mrpack
+*.zip
+.DS_Store
+Thumbs.db

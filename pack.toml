@@ -1,0 +1,13 @@
+name = "Silent Horizon"
+author = "fenglop"
+version = "0.1.0-alpha"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "ca80d0313cf341c8c8f2579a449bec1b0755eaa5974cf8e25f18dd1a42ceb629"
+
+[versions]
+forge = "47.4.29"
+minecraft = "1.20.1"

@@ -1,0 +1,10 @@
+.git/
+.gitignore
+.gitattributes
+.packwizignore
+README.md
+docs/
+structures/
+**/.gitkeep
+*.mrpack
+*.zip

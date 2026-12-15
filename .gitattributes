@@ -1,0 +1,18 @@
+* text=auto eol=lf
+
+*.js text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.snbt text eol=lf
+*.md text eol=lf
+*.mcmeta text eol=lf
+*.txt text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
+*.png binary
+*.nbt binary
+*.ogg binary
+*.webp binary
+*.ttf binary
+*.otf binary
