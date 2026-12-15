@@ -189,6 +189,14 @@ file = "config/modernfix-mixins.properties"
 hash = "388368aaad0482a6b7632190e4e5df6d23531efabf80ddcb112a4470c2bcdfa7"
 
 [[files]]
+file = "config/paxi/datapack_load_order.json"
+hash = "d0aaf3172f34275479f0669aa5b0a94b85788ae638f3062b948ec49d31c38293"
+
+[[files]]
+file = "config/paxi/resourcepack_load_order.json"
+hash = "d0aaf3172f34275479f0669aa5b0a94b85788ae638f3062b948ec49d31c38293"
+
+[[files]]
 file = "config/ponder-client.toml"
 hash = "56291af4bc3506692c79f5c0155c47cce8577d0aae6ed5930c9074d5cb9bc5c8"
 
@@ -206,7 +214,7 @@ hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
 file = "config/worldedit/worldedit.properties"
-hash = "0ea8d2b12f9f63d54f77000e9627e0f6ee37f4b8a79aede570357b751026a2ac"
+hash = "a374a2cb26e6bb3ebd992167f9edbd4344613c0d1433b6b74c95247d05c32fbd"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/client-config.snbt"
@@ -223,6 +231,10 @@ hash = "ab6bcad040f138406197f70cfe9a041832feaddf7e87954d9a5f4b13b6a962f9"
 [[files]]
 file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "4ce84f0da35036f810959086ea1043062993bf34ae704fc9cd4f1a67810090a6"
+
+[[files]]
+file = "kubejs/README.txt"
+hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
@@ -247,6 +259,10 @@ hash = "eb0bfaed60482e4e159ff4e2452cc098de57689f7cc82b4c9d9f112548173da6"
 [[files]]
 file = "kubejs/server_scripts/00_horizon_init.js"
 hash = "3ff1b503f968d1c07c8cacee7233907438c3e8f4b0c3dac16b9138e400342dd6"
+
+[[files]]
+file = "kubejs/server_scripts/01_compat_fixes.js"
+hash = "22e9fa08efb4565cdd7095f7d955019a41c485d0619d26d467a065560432c1bc"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
