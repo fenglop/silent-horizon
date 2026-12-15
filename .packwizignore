@@ -8,3 +8,10 @@ structures/
 **/.gitkeep
 *.mrpack
 *.zip
+kubejs/probe/
+kubejs/.probe/
+kubejs/exported/
+kubejs/jsconfig.json
+kubejs/startup_scripts/@recipes/
+config/embeddium-options.json
+config/embeddium-fingerprint.json

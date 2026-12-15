@@ -1,0 +1,13 @@
+name = "Multiblocked2"
+filename = "multiblocked2-1.20.1-1.0.40.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/R2gjKEpa/versions/jQ2hiorg/multiblocked2-1.20.1-1.0.40.jar"
+hash-format = "sha512"
+hash = "4138bab2607a1bfa963dd53619e9c5ce3da35ed5c644b4468aad2474a64ee133a0b60420a20ee3e9a323b15c85ba550442be06762096e2d9dfebdd6870f38750"
+
+[update]
+[update.modrinth]
+mod-id = "R2gjKEpa"
+version = "jQ2hiorg"

@@ -16,12 +16,16 @@ mods/*.jar
 kubejs/probe/
 kubejs/.probe/
 kubejs/exported/
+kubejs/jsconfig.json
+kubejs/startup_scripts/@recipes/
 
-# 本地个人客户端配置（不覆盖队友按键、音量与画质）
+# 本地个人客户端配置（不覆盖队友按键、音量、画质与 Embeddium 面板选项）
 options.txt
 optionsof.txt
 servers.dat
 servers.dat_old
+config/embeddium-options.json
+config/embeddium-fingerprint.json
 
 # 导出压缩包与系统临时文件
 *.mrpack
