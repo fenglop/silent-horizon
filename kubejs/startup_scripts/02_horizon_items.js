@@ -1,0 +1,19 @@
+StartupEvents.registry('item', event => {
+  // 1. 普通基础材料（最终 ID：horizon:salvaged_hull_plate）
+  event.create('horizon:salvaged_hull_plate')
+    .maxStackSize(64)
+    .rarity('uncommon')                    // common / uncommon / rare / epic
+    .tooltip('§7从坠毁着陆舱剥离的耐压合金蒙皮')
+    .tag('horizon:era0_materials')
+
+  // 2. 关键叙事/核心物品（不可堆叠 + 附魔光泽 + 防火）
+  event.create('horizon:monolith_fragment')
+    .unstackable()
+    .rarity('rare')
+    .glow(true)
+    .fireResistant(true)
+    .tooltip('§b1:4:9 比例的未知致密物质样本')
+
+  // 3. 机械动力序列组装半成品（本包 kubejs-create 已支持该类型）
+  event.create('horizon:incomplete_steam_core', 'create:sequenced_assembly')
+})

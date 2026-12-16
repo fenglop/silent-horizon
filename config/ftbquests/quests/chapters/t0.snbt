@@ -1,0 +1,196 @@
+{
+	autofocus_id: "0000000000002008"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t0"
+	group: "0000000000000200"
+	icon: "horizon:salvaged_hull_plate"
+	id: "54004A438A54D4B3"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"[紧急日志 #000] 先驱者号深空测绘舰在进入目标星域后遭遇未知空间畸变，着陆舱迫降于这颗未知类地行星表面。"
+				""
+				"被动传感器阵列显示大气层外存在异常平滑的电磁静默带。在你恢复工业产能并重建深空观测手段前，一切必须从最原始的金属冶炼开始。"
+			]
+			id: "0000000000002001"
+			rewards: [
+				{
+					id: "0000000000002002"
+					type: "xp"
+					xp: 15
+				}
+				{
+					auto: "enabled"
+					description: "生命维持系统在线，工程协议已接管。"
+					id: "0000000000002003"
+					title: "[T0] 应急协议唤醒"
+					type: "toast"
+				}
+			]
+			shape: "octagon"
+			size: 1.4d
+			subtitle: "着陆后第 0 小时"
+			tasks: [{
+				id: "0000000000002004"
+				title: "重启工程终端"
+				type: "checkmark"
+			}]
+			title: "紧急唤醒：系统自检"
+			x: -3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000002001"]
+			description: [
+				"[外勤勘测] 检查坠毁着陆舱残骸，回收剥离耐压合金蒙皮（回收船体装甲板）。"
+				""
+				"（开发注：该物品已通过 KubeJS 注册，当前设为可选节点，待 Paxi 坠毁结构与战利品表实装后即可改为必做主线。）"
+			]
+			id: "0000000000002005"
+			optional: true
+			rewards: [{
+				id: "0000000000002006"
+				type: "xp"
+				xp: 20
+			}]
+			subtitle: "着陆舱废墟回收（可选）"
+			tasks: [{
+				id: "0000000000002007"
+				item: "horizon:salvaged_hull_plate"
+				type: "item"
+			}]
+			title: "先驱者残骸回收"
+			x: -1.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000002005"]
+			description: [
+				"[异常档案 #000] 在 1:4:9 比例的未知黑色碑体附近检测到非自然致密物质结晶。"
+				""
+				"（开发注：已关联自定义物品 horizon:monolith_fragment，设为可选，待黑碑结构注入世界生成后实装获取途径。）"
+			]
+			id: "000000000000200F"
+			optional: true
+			rewards: [{
+				id: "0000000000002010"
+				type: "xp"
+				xp: 40
+			}]
+			shape: "diamond"
+			subtitle: "1:4:9 异常样本（可选）"
+			tasks: [{
+				id: "0000000000002011"
+				item: "horizon:monolith_fragment"
+				type: "item"
+			}]
+			title: "未知致密物质：黑碑残片"
+			x: 0.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000002001"]
+			description: [
+				"建立原始熔炉并提炼首批可用铁锭。"
+				""
+				"提示：铁不仅是工具材料，后续 T1 末期的「土法炼钢」阶段还将大量消耗铁锭。"
+			]
+			id: "0000000000002008"
+			rewards: [{
+				id: "0000000000002009"
+				type: "xp"
+				xp: 25
+			}]
+			subtitle: "第一步：基础冶金"
+			tasks: [{
+				count: 8L
+				id: "000000000000200A"
+				item: "minecraft:iron_ingot"
+				type: "item"
+			}]
+			title: "基础冶炼与铁锭储备"
+			x: -1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000002008"]
+			description: [
+				"要从手工铁器跨越到标准化机械传动，你需要两类基础材料："
+				""
+				"- 安山岩：合成安山合金的结构基质；"
+				"- 海带：烤干后作为机械动力早期传动带（传送带）的柔性材料。"
+			]
+			id: "000000000000200B"
+			rewards: [{
+				id: "000000000000200C"
+				type: "xp"
+				xp: 25
+			}]
+			subtitle: "收集工业前驱材料"
+			tasks: [
+				{
+					count: 16L
+					id: "000000000000200D"
+					item: "minecraft:andesite"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "000000000000200E"
+					item: "minecraft:kelp"
+					type: "item"
+				}
+			]
+			title: "安山岩基质与海带采集"
+			x: 0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000200B"]
+			description: [
+				"将安山岩与铁粒/锌粒合成为首批安山合金。"
+				""
+				"这是机械动力时代所有齿轮、传动杆与加工机的骨架材料——完成后即可在左侧「T1：蒸汽与初号信号」章节展开自动化。"
+			]
+			id: "0000000000002013"
+			rewards: [
+				{
+					id: "0000000000002014"
+					type: "xp"
+					xp: 50
+				}
+				{
+					auto: "no_toast"
+					id: "0000000000002015"
+					remove: false
+					stage: "t1_steam"
+					type: "gamestage"
+				}
+				{
+					auto: "enabled"
+					description: "已解锁下一阶段：T1 蒸汽与初号信号。"
+					id: "0000000000002016"
+					title: "工业纪元开启"
+					type: "toast"
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			subtitle: "时代出口：解锁 T1"
+			tasks: [{
+				count: 8L
+				id: "0000000000002017"
+				item: "create:andesite_alloy"
+				type: "item"
+			}]
+			title: "初号安山合金"
+			x: 2.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["先驱者号着陆后第 0 小时 · 原始生存与异常初现"]
+	title: "T0：坠毁与火种"
+}

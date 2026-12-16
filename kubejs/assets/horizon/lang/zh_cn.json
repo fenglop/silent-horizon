@@ -1,5 +1,8 @@
 {
   "pack.horizon.name": "寂静视界 (Silent Horizon)",
   "block.horizon.test_radar_controller": "深空信号接收器 (测试白盒)",
-  "mbd2.recipe_type.horizon.test_radar": "深空信号接收测试"
+  "mbd2.recipe_type.horizon.test_radar": "深空信号接收测试",
+  "item.horizon.salvaged_hull_plate": "回收船体装甲板",
+  "item.horizon.monolith_fragment": "黑碑残片",
+  "item.horizon.incomplete_steam_core": "半成品蒸汽核心"
 }

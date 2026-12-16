@@ -121,6 +121,42 @@ file = "config/framedblocks-common.toml"
 hash = "3df7937868159c8c2570d09c9ef9e0a1127dfbab70c3404c8fd069c7390d39ff"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "70a042d378881bd54bcec4f3f2e7399feff1eba29e7d93031c9e89d66eeea89a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/guide_protocol.snbt"
+hash = "de829c81baa0ac59bee6e1d4790122ae341c6e14573f29cada882022ee084a2f"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t0.snbt"
+hash = "f688a2710628ade13e346c80a35bc3d518ac4c94296303174c63a1ade55acfc6"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
+hash = "fce3941613dadaa396fd01bec0470d525bcdd73922c593a8f4082d9da0971869"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
+hash = "0b966b9ae0d3b4f65afa86f63c6e208c37191d6096aa2757ed4b51ceee628f96"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
+hash = "2c6cb10a95720a5d269cb00530f5196db11ad2d3de480b52fe4148285501c070"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
+hash = "0f349beeac590cccdeaaa0c0dafec310fadd99591fe3b55683235dd20bb10be9"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
+hash = "12f6e134b71730e8fa26ccd3615f7be2a23c09fea9ae43c32ea673c2dfa2ce6a"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "110f30ece46c287cb61f54ffaa392a0982d0264a5505e05bee3e2b7eacd37292"
+
+[[files]]
 file = "config/guideme.toml"
 hash = "89a3f43b3cb90476c75121fecdd5f77375e6a95bfbd7f8bb057574e70cec660c"
 
@@ -217,6 +253,10 @@ file = "config/spark/config.json"
 hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
+file = "config/worldedit/schematics/sh_starship_48.schem"
+hash = "ccb07e4c7f356c1e57bbf02b1a2c5914cd147f8ec75b5a7c6f1ef61bb1be7c29"
+
+[[files]]
 file = "config/worldedit/schematics/t0_escape_pod_crash.schem"
 hash = "f0aea3c222b676fbabb5a0602c9db86471b7ad1ff964aab33d48823d0d98aa24"
 
@@ -262,11 +302,23 @@ hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "7b04a21aafd80b434e08944e35258bf8b0580afdcacad25605bbd7302bc56f28"
+hash = "f789e5815c7d1e1b934b2e348c646a1f28062450a229381eb4d06b039da4c088"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "efb85041059aa73a6edc218470e027cdb048ca88ecd39fe57af76c83f4a28d07"
+hash = "56723465249b514f169bc7a5b7d9827b7f4debba66c319191bf9ed3b525aade9"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/incomplete_steam_core.png"
+hash = "d32bdab8836a0f8208384c87bdd5f304ed5999aea3d67d4d64c38fadbba02449"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/monolith_fragment.png"
+hash = "e75e44a5d1a071ce7dcf62ccac897419749367601ce052d70caafc80bc1b1a05"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/salvaged_hull_plate.png"
+hash = "05ccca6e7efba261e5e87868535302fd0310aa4baf99ce8665bfe5fa920efc2d"
 
 [[files]]
 file = "kubejs/config/client.properties"
@@ -299,6 +351,10 @@ hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"
 [[files]]
 file = "kubejs/startup_scripts/01_fix_mbd2_emi_esc.js"
 hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
+
+[[files]]
+file = "kubejs/startup_scripts/02_horizon_items.js"
+hash = "b645dba46db27ba8e96ad09e68acd76754ed3e773f237ad22199ef965371b945"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"

@@ -1,0 +1,85 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "guide_protocol"
+	group: "0000000000000100"
+	icon: "ftbquests:book"
+	id: "0000000000001000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"欢迎接入《寂静视界 (Silent Horizon)》工程协议终端。"
+				""
+				"本整合包采用「时代接力」推进结构：前期以《机械动力》建立自动化与初步冶金，随后突破大气层背景噪声壁垒，进入《通用机械》、应用能源与深空巨构纪元。"
+				""
+				"提示：点击任务右侧或下方奖励图标即可领取奖励；重要节点会自动同步团队阶段。"
+			]
+			id: "0000000000001001"
+			rewards: [{
+				id: "0000000000001002"
+				type: "xp"
+				xp: 10
+			}]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "工程协议终端上线"
+			tasks: [{
+				id: "0000000000001003"
+				title: "确认接入协议"
+				type: "checkmark"
+			}]
+			title: "接入协议与世界观简报"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"本整合包同时配置了 EMI 与 JEI 配方检索辅助："
+				""
+				"1. 在背包右侧列表输入中文或英文关键词检索物品；"
+				"2. 鼠标悬停物品按 R 查合成配方，按 U 查用途；"
+				"3. 部分关键过渡配方经过魔改（例如 T1 末期土法炼钢），一切以游戏内 EMI/JEI 实际显示为准。"
+			]
+			id: "0000000000001004"
+			rewards: [{
+				id: "0000000000001005"
+				type: "xp"
+				xp: 10
+			}]
+			subtitle: "合成表是唯一真相"
+			tasks: [{
+				id: "0000000000001006"
+				title: "了解 EMI / JEI 查阅方式"
+				type: "checkmark"
+			}]
+			title: "配方检索与工程工具"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000001004"]
+			description: [
+				"当前任务书为 T0–T1 垂直切片白盒骨架版本，用于验证开局节奏、关键魔改配方及 MBD2 原型连接："
+				""
+				"- 聊天栏执行 /ftbquests editing_mode 可开关编辑模式；"
+				"- 外部修改 SNBT 后执行 /ftbquests reload 即可热重载。"
+			]
+			id: "0000000000001007"
+			optional: true
+			subtitle: "开发期测试说明"
+			tasks: [{
+				id: "0000000000001008"
+				title: "已知悉当前为白盒骨架"
+				type: "checkmark"
+			}]
+			title: "调试与热重载备忘（可跳过）"
+			x: 2.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["先驱者号工程终端 · 基础操作与调试说明"]
+	title: "接入协议与操作指南"
+}

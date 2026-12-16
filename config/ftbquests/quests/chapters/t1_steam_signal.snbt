@@ -1,0 +1,237 @@
+{
+	autofocus_id: "000000000000300B"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t1_steam_signal"
+	group: "0000000000000200"
+	icon: "create:steam_engine"
+	id: "0000000000003000"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000002013"]
+			description: [
+				"告别纯手工制造的第一步，是在流水旁架设水车以输出连续应力（SU）。"
+				""
+				"长按 W 可随时查看机械动力各部件的「思索（Ponder）」动画演示；领奖可获得一把工程师扳手。"
+			]
+			id: "0000000000003001"
+			rewards: [
+				{
+					id: "0000000000003002"
+					item: "create:wrench"
+					type: "item"
+				}
+				{
+					id: "0000000000003003"
+					type: "xp"
+					xp: 30
+				}
+			]
+			subtitle: "建立最初的应力源"
+			tasks: [{
+				count: 2L
+				id: "0000000000003004"
+				item: "create:water_wheel"
+				type: "item"
+			}]
+			title: "第一束动能：水车与传动"
+			x: -3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000003001"]
+			description: [
+				"动力冲压机可将铁锭、铜锭和金锭压制成标准金属板材，是制作工作盆、蒸汽锅炉与仪器外壳的前置工艺。"
+			]
+			id: "0000000000003005"
+			rewards: [{
+				id: "0000000000003006"
+				type: "xp"
+				xp: 30
+			}]
+			subtitle: "板材标准化"
+			tasks: [{
+				id: "0000000000003007"
+				item: "create:mechanical_press"
+				type: "item"
+			}]
+			title: "标准化冲压成型"
+			x: -1.5d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000003001"]
+			description: [
+				"常规燃煤炉火已无法满足高熔点合金反应。"
+				""
+				"制作空烈焰人燃烧室后，前往下界右键烈焰人（或烈焰人刷怪笼）将其捕获，作为后续搅拌加热与蒸汽锅炉的热源。"
+			]
+			id: "0000000000003008"
+			rewards: [{
+				id: "0000000000003009"
+				type: "xp"
+				xp: 35
+			}]
+			subtitle: "高能热源前置"
+			tasks: [{
+				id: "000000000000300A"
+				item: "create:blaze_burner"
+				type: "item"
+			}]
+			title: "热能催化：烈焰人燃烧室"
+			x: -1.5d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"0000000000003005"
+				"0000000000003008"
+			]
+			description: [
+				"将动力搅拌器架设在工作盆正上方两格位置，并在工作盆下方放置已点燃的烈焰人燃烧室，即可构成一套高温合金反应釜。"
+			]
+			id: "000000000000300B"
+			rewards: [{
+				id: "000000000000300C"
+				type: "xp"
+				xp: 40
+			}]
+			subtitle: "搭建高温反应釜"
+			tasks: [
+				{
+					id: "000000000000300D"
+					item: "create:mechanical_mixer"
+					type: "item"
+				}
+				{
+					id: "000000000000300E"
+					item: "create:basin"
+					type: "item"
+				}
+			]
+			title: "工业搅拌单元"
+			x: 0.5d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"0000000000003005"
+				"0000000000003008"
+			]
+			description: [
+				"随着加工产线增多，水车集群的应力上限很快会捉襟见肘。"
+				""
+				"利用流体储罐 + 烈焰人燃烧室 + 动力泵搭建多级蒸汽锅炉并接入蒸汽引擎，可一次性释放数万 SU 工业应力。"
+			]
+			id: "000000000000300F"
+			optional: true
+			rewards: [{
+				id: "0000000000003010"
+				type: "xp"
+				xp: 50
+			}]
+			subtitle: "高阶应力升级（可选）"
+			tasks: [{
+				id: "0000000000003011"
+				item: "create:steam_engine"
+				type: "item"
+			}]
+			title: "热机规模化：蒸汽引擎"
+			x: 0.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["000000000000300B"]
+			description: [
+				"【T1 核心魔改卡点】在未掌握通用机械的富集与冶金灌注前，你只能依靠低效的「土法炼钢」获取首批通用机械钢锭："
+				""
+				"- 配方：2× 铁锭 + 4× 煤炭/木炭（在加热工作盆中搅拌） → 1× 钢锭"
+				"- 注意：该路线刻意存在 50% 铁损，以此作为进入 T2 电气化提纯产线的动力。"
+			]
+			id: "0000000000003012"
+			rewards: [
+				{
+					id: "0000000000003013"
+					type: "xp"
+					xp: 80
+				}
+				{
+					auto: "no_toast"
+					id: "0000000000003014"
+					remove: false
+					stage: "t1_steel_unlocked"
+					type: "gamestage"
+				}
+			]
+			shape: "gear"
+			size: 1.3d
+			subtitle: "跨时代过渡合金"
+			tasks: [{
+				count: 4L
+				id: "0000000000003015"
+				item: "mekanism:ingot_steel"
+				type: "item"
+			}]
+			title: "枢纽卡点：土法炼钢"
+			x: 2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000003012"]
+			description: [
+				"[异常档案 #001] 首批钢锭下线，你终于可以组装第一台原型多方块探测核心——「深空信号接收器 (测试白盒)」。"
+				""
+				"制作控制器并按多方块结构成型后，直视控制器方块 1 秒完成硬件自检。"
+				""
+				"（当前为 MBD2 白盒测试节点：后续将接入 T3 深空监听阵列巨构与正式异常数据包产出。）"
+			]
+			id: "0000000000003016"
+			rewards: [
+				{
+					id: "0000000000003017"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "no_toast"
+					id: "0000000000003018"
+					remove: false
+					stage: "t2_ready"
+					type: "gamestage"
+				}
+				{
+					auto: "enabled"
+					description: "检测到大气层外存在规律性背景阻尼信号——T2 筹备阶段已记录。"
+					id: "0000000000003019"
+					title: "[异常记录 #001] 基准噪点确认"
+					type: "toast"
+				}
+			]
+			shape: "hexagon"
+			size: 1.5d
+			subtitle: "MBD2 多方块原型验证"
+			tasks: [
+				{
+					id: "000000000000301A"
+					item: "horizon:test_radar_controller"
+					type: "item"
+				}
+				{
+					id: "000000000000301B"
+					observe_type: 0
+					timer: 20L
+					title: "校准并观测深空信号接收器"
+					to_observe: "horizon:test_radar_controller"
+					type: "observation"
+				}
+			]
+			title: "初号异常：深空信号接收器"
+			x: 4.5d
+			y: 0.0d
+		}
+	]
+	subtitle: ["机械动力工业化 · 土法炼钢与首次深空观测"]
+	title: "T1：蒸汽与初号信号"
+}

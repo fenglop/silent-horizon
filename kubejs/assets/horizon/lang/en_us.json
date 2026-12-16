@@ -1,5 +1,8 @@
 {
   "pack.horizon.name": "Silent Horizon",
   "block.horizon.test_radar_controller": "Deep Space Signal Receiver (Test Whitebox)",
-  "mbd2.recipe_type.horizon.test_radar": "Deep Space Signal Test"
+  "mbd2.recipe_type.horizon.test_radar": "Deep Space Signal Test",
+  "item.horizon.salvaged_hull_plate": "Salvaged Hull Plate",
+  "item.horizon.monolith_fragment": "Monolith Fragment",
+  "item.horizon.incomplete_steam_core": "Incomplete Steam Core"
 }

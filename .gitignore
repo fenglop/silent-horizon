@@ -33,3 +33,4 @@ config/embeddium-fingerprint.json
 .DS_Store
 Thumbs.db
 config/worldedit/.archive-unpack/
+ldlib/assets/mbd2/kinetic_machine/shengkong.km

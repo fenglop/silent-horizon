@@ -46,3 +46,47 @@
   - `Almost Unified` 的 `priorityOverrides` 为单个 modid 字符串（非数组）。
   - `Ad Astra 1.15.21` 金星砂岩 tag 缺失已由 `kubejs/server_scripts/01_compat_fixes.js` 兜底。
   - `Create 6.0.8` 含板材无钢锭，钢锭与矿粉统一走 `Mekanism 10.4.16`。
+
+---
+
+## 3. 巨构建筑与 MBD2 3D 混合渲染管线（2026-12-16 实测研究资产）
+
+### 3.1 双模式并存策略（已拍板保留）
+
+- **模式 A（35~45 格大型巨构主路线）：保留方块建筑本体 + MBD2 局部 3D 动态核心**
+  - 建筑本体全部使用真实方块搭建（有碰撞箱、人可进出交互，单轴控制在 `<= 48` 格以兼容原版 Structure `.nbt`），MBD2 只校验中央解耦核心区（约 `9x9`~`13x13`）；
+  - 未成型时控制器为普通静态方块，成型通电后在控制器上切换为 `Geckolib 模型`，仅在核心位置叠加 1 个 Blockbench 手工雕刻的 3D 旋转发光核心。
+- **模式 B（`3x3`~`7x7` 中型精密机器保留路线）：成型后隐藏原方块，整机替换为 3D 模型**
+  - 适用于科研终端、高能锻造台等中型特种机器；**严禁用于 40 格大型巨构**，避免高模贴图拉伸、画风割裂、碰撞箱穿模及美术工作量爆炸。
+
+### 3.2 三种建筑起型工具链实测边界
+
+| 工具链 | 适用范围 | 已验证能力与硬伤 |
+| :--- | :--- | :--- |
+| **Python 参数化直出**（`.nbt` `DataVersion=3465` + Sponge v2 `.schem`） | 极速工程白盒、强数学规则结构（`1:4:9` 黑碑、通道、接口标线） | 可严格校验真实 Mod BlockState 并保留可进入内饰，但无实时三维视觉反馈，小尺度方块拼接偏积木感，**不作最终精品建筑成品**。 |
+| **概念图 -> AI 3D（Tripo3D / Meshy）-> Blender 减面 -> ObjToSchematic / Bloxelizer** | 40~60 格异形大轮廓粗坯（锁死 4~6 色工业板） | 远看圆弧与比例接近概念图，但存在近看杂色噪点、无室内动线、背面易畸变、不识别 Mod 异形块等局限，必须经 `WorldEdit //replace` 与人工精修。 |
+| **Axiom（独立 Fabric 1.20.1 建图实例）+ `FramedBlocks` / `Create` 精修** | 正式大型巨构主力起型与收口 | 旋转成型/路径放样可快速拉出 40 格平滑大圆弧并导出 `.schem`/`.nbt` 迁入 Forge 主包；**严禁将 Sinytra Connector 引入正式整合包**。 |
+
+### 3.3 MBD2 1.0.40 + GeckoLib 4.8.6 实机踩坑与资产规范
+
+1. **中文 UI 名称与新建入口**
+   - `GeckolibRenderer` 在中文编辑器里显示为 **`Geckolib 模型`**。
+   - 必须在左下角 `资源 -> 渲染器` 面板空白处**右键新建**，不要在已有的 `shaft` 条目里修改。
+2. **资源路径与格式约定**
+   - 几何模型：`ldlib/assets/mbd2/geo/<name>.geo.json`（Bedrock `format_version: "1.12.0"`）
+   - 动画文件：`ldlib/assets/mbd2/animations/<name>.animation.json`（`format_version: "1.8.0"`）
+   - 贴图文件：`ldlib/assets/mbd2/textures/block/<name>.png`（`64x64` 或 `128x128` RGBA；夜光部位可配 `_glowmask.png` 并开启编辑器 **`使用发光层`**）。
+3. **生效与动画播放避坑（实机已确认）**
+   - 新增模型/贴图文件后，客户端必须按 **`F3 + T`** 重载资源包才能在文件选择器中识别。
+   - 填路径优先点 **`从文件选择`** 按钮（手动输入文字须按 `Enter` 确认，否则预览仍停留在默认 `fire_pedestal`）。
+   - 必须点亮 **`状态动画调度`** 开关（实心圆点），并在 `原始动画组` 中将机器状态名（如 `base` / `waiting`、`working`）一一映射到动画文件中的循环动画名（`idle`、`working`）。
+4. **Create 6.0.8 气密门结构导出注意点**
+   - `create:train_door` 写入 `.nbt` / `.schem` 时必须显式设置 `visible="true"` 并成对写入 `half="lower"` 与 `half="upper"`，否则门扇可能隐形或无法正常右键开合。
+5. **精细度边界与“白模先通、美术后换皮”解耦铁律**
+   - 代码生成或早期测试的 3D 立方体组合仅作白模验证管线；正式 3D 核心须由美术在 **Blockbench（配合 `GeckoLib Animation Utils` 插件）** 制作多层机械细节、手绘 AO 贴图与开合动画，完成后**同名覆盖** `ldlib/assets/mbd2/` 下对应 3 个文件即可零改逻辑完成换皮。
+
+### 3.4 待进一步实测项
+
+- 核心区 `11x11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与 40 格大建筑外壳解耦联调；
+- `_glowmask.png` 自发光层与后续光影（Oculus）的渲染兼容性；
+- 建筑队友在独立 Fabric `Axiom` 实例导出的 `.schem` 迁入本包 `Forge 1.20.1` 的实操流程验证。

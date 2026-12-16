@@ -1,0 +1,173 @@
+{
+	autofocus_id: "000000000000700C"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t5_endgame_horizon"
+	group: "0000000000000200"
+	icon: "ae2:singularity"
+	id: "0000000000007000"
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000006016"]
+			description: [
+				"制造四阶火箭，跨出内太阳系抵达格拉西奥星（Glacio），并在物质聚能器中以极限压缩制造奇点。"
+			]
+			id: "0000000000007001"
+			rewards: [{
+				id: "0000000000007002"
+				type: "xp"
+				xp: 300
+			}]
+			subtitle: "恒星系外缘远征"
+			tasks: [
+				{
+					id: "0000000000007003"
+					item: "ad_astra:tier_4_rocket"
+					type: "item"
+				}
+				{
+					dimension: "ad_astra:glacio"
+					id: "0000000000007004"
+					title: "抵达格拉西奥星"
+					type: "dimension"
+				}
+				{
+					count: 4L
+					id: "0000000000007005"
+					item: "ae2:singularity"
+					type: "item"
+				}
+			]
+			title: "星海尽头：格拉西奥与奇点"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000007001"]
+			description: [
+				"[终局工程占位 #A] 「强核稳态体（凝滴）」制造协议。"
+				""
+				"预留给 T5 终局 MBD2 巨构与自研/魔改高阶稳态核心材料（待策划锁定 T5 物品英文 ID 后替换本占位节点）。"
+			]
+			id: "0000000000007006"
+			rewards: [{
+				id: "0000000000007007"
+				type: "xp"
+				xp: 350
+			}]
+			shape: "diamond"
+			subtitle: "终局科技线占位（待定稿）"
+			tasks: [{
+				id: "0000000000007008"
+				title: "确认强核稳态工程接口"
+				type: "checkmark"
+			}]
+			title: "强核稳态协议（凝滴占位）"
+			x: -0.8d
+			y: -1.6d
+		}
+		{
+			dependencies: ["0000000000007001"]
+			description: [
+				"[终局工程占位 #B] 「可控降维封装协议」——利用 AE2 空间矩阵（空间 IO 端口 + 空间塔）把三维结构封装压缩为样本单元，在不破坏存档的前提下完成降维机制转译。"
+			]
+			id: "0000000000007009"
+			rewards: [{
+				id: "000000000000700A"
+				type: "xp"
+				xp: 350
+			}]
+			shape: "diamond"
+			subtitle: "空间封装实验"
+			tasks: [
+				{
+					id: "00000000000070F1"
+					item: "ae2:spatial_io_port"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "00000000000070F2"
+					item: "ae2:spatial_pylon"
+					type: "item"
+				}
+			]
+			title: "可控降维封装协议"
+			x: -0.8d
+			y: 1.6d
+		}
+		{
+			dependencies: [
+				"0000000000007006"
+				"0000000000007009"
+			]
+			description: [
+				"[飞升事件分支占位] 你已同时掌握反物质、奇点封装与强核稳态材料。"
+				""
+				"未来将在此处接入《群星》式二选一飞升抉择：是向外界广播坐标破壁前行，还是启动静默掩体自我封闭。"
+			]
+			id: "000000000000700C"
+			rewards: [{
+				id: "000000000000700D"
+				type: "xp"
+				xp: 500
+			}]
+			shape: "octagon"
+			size: 1.4d
+			subtitle: "《群星》式分支抉择占位"
+			tasks: [{
+				id: "000000000000700E"
+				title: "执行终局飞升抉择"
+				type: "checkmark"
+			}]
+			title: "视界抉择：破壁或归隐"
+			x: 1.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000700C"]
+			description: [
+				"恭喜完成《寂静视界 (Silent Horizon)》全主线骨架！"
+				""
+				"后续将把终局创意物品与星域终幕动画接入此节点，作为全包通关纪念。"
+			]
+			id: "000000000000700F"
+			rewards: [
+				{
+					id: "0000000000007010"
+					type: "xp"
+					xp: 1000
+				}
+				{
+					auto: "no_toast"
+					id: "0000000000007011"
+					remove: false
+					stage: "horizon_completed"
+					type: "gamestage"
+				}
+				{
+					auto: "enabled"
+					description: "观测噪声墙已穿透——《寂静视界》全主线工程达成。"
+					id: "0000000000007012"
+					title: "[终局达成] 寂静视界"
+					type: "toast"
+				}
+			]
+			shape: "hexagon"
+			size: 1.6d
+			subtitle: "全线里程碑占位"
+			tasks: [{
+				id: "0000000000007013"
+				title: "签署终局工程完结报告"
+				type: "checkmark"
+			}]
+			title: "寂静视界 · 工程全通"
+			x: 3.8d
+			y: 0.0d
+		}
+	]
+	subtitle: ["奇点与强核稳态 · 降维封装 · 终局飞升抉择"]
+	title: "T5：视界与终局协议"
+}

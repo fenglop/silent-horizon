@@ -1,0 +1,243 @@
+{
+	autofocus_id: "000000000000400C"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t2_electric_info"
+	group: "0000000000000200"
+	icon: "mekanism:metallurgic_infuser"
+	id: "0000000000004000"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000003016"]
+			description: [
+				"机械动力旋转应力无法直接驱动精密电子设备。"
+				""
+				"使用《创想附加》的交流发电机将水车或蒸汽引擎的旋转动能转化为 Forge 能量（FE），并接入蓄电池组稳压输出。"
+			]
+			id: "0000000000004001"
+			rewards: [{
+				id: "0000000000004002"
+				type: "xp"
+				xp: 40
+			}]
+			subtitle: "机电耦合：SU 转 FE"
+			tasks: [
+				{
+					id: "0000000000004003"
+					item: "createaddition:alternator"
+					type: "item"
+				}
+				{
+					id: "0000000000004004"
+					item: "createaddition:modular_accumulator"
+					type: "item"
+				}
+			]
+			title: "初号电力：交流发电机"
+			x: -3.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000004001"]
+			description: [
+				"冶金灌注机是通用机械体系的核心入口：用富集碳粉把铁一步步转化为 1:1 高效率钢锭，告别 T1 亏铁的土法炼钢，同时烧制首批基础控制电路。"
+			]
+			id: "0000000000004005"
+			rewards: [{
+				id: "0000000000004006"
+				type: "xp"
+				xp: 50
+			}]
+			subtitle: "工业神经网络起步"
+			tasks: [
+				{
+					id: "0000000000004007"
+					item: "mekanism:metallurgic_infuser"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000004008"
+					item: "mekanism:basic_control_circuit"
+					type: "item"
+				}
+			]
+			title: "冶金灌注与控制电路"
+			x: -1.8d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000004001"]
+			description: [
+				"搭建富集仓与粉碎机，把粗矿产率提升至倍增水平，为后续航天与巨构海量耗材打下产能底座。"
+			]
+			id: "0000000000004009"
+			rewards: [{
+				id: "000000000000400A"
+				type: "xp"
+				xp: 50
+			}]
+			subtitle: "矿物增殖产线"
+			tasks: [
+				{
+					id: "00000000000040F1"
+					item: "mekanism:enrichment_chamber"
+					type: "item"
+				}
+				{
+					id: "00000000000040F2"
+					item: "mekanism:crusher"
+					type: "item"
+				}
+			]
+			title: "电气化矿物处理矩阵"
+			x: -1.8d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"0000000000004005"
+				"0000000000004009"
+			]
+			description: [
+				"物资规模扩大后，传统箱子阵列已无法支撑多线程制造。"
+				""
+				"组建应用能源（AE2）基础 ME 网络：ME 控制器 + ME 驱动器 + 合成终端，完成物流数字化。"
+			]
+			id: "000000000000400C"
+			rewards: [{
+				id: "000000000000400D"
+				type: "xp"
+				xp: 80
+			}]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "物流与仓储数字化"
+			tasks: [
+				{
+					id: "000000000000400E"
+					item: "ae2:controller"
+					type: "item"
+				}
+				{
+					id: "000000000000400F"
+					item: "ae2:drive"
+					type: "item"
+				}
+				{
+					id: "0000000000004010"
+					item: "ae2:crafting_terminal"
+					type: "item"
+				}
+			]
+			title: "信息纪元：ME 网络核心"
+			x: 0.4d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000400C"]
+			description: [
+				"接入样板编码终端与分子装配室，把繁琐的多级电路与机械零件交给 AE2 自动合成。"
+			]
+			id: "0000000000004011"
+			optional: true
+			rewards: [{
+				id: "0000000000004012"
+				type: "xp"
+				xp: 60
+			}]
+			subtitle: "全自动合成前哨（可选）"
+			tasks: [
+				{
+					id: "0000000000004013"
+					item: "ae2:pattern_encoding_terminal"
+					type: "item"
+				}
+				{
+					id: "0000000000004014"
+					item: "ae2:molecular_assembler"
+					type: "item"
+				}
+			]
+			title: "自动合成矩阵"
+			x: 2.4d
+			y: -1.6d
+		}
+		{
+			dependencies: ["0000000000004009"]
+			description: [
+				"在高处架设风力发电机，或配合燃气发电机为通用机械高耗能设备提供独立供能。"
+			]
+			id: "0000000000004015"
+			optional: true
+			rewards: [{
+				id: "0000000000004016"
+				type: "xp"
+				xp: 40
+			}]
+			subtitle: "高空新能源（可选）"
+			tasks: [{
+				id: "0000000000004017"
+				item: "mekanismgenerators:wind_generator"
+				type: "item"
+			}]
+			title: "风能电力扩容"
+			x: 2.4d
+			y: 1.6d
+		}
+		{
+			dependencies: ["000000000000400C"]
+			description: [
+				"[异常档案 #002] 你尝试用高阶电路推进超算与重核实验，但行星大气中的「基准噪点 / 观测阻尼场」会不断导致精密数据失真。"
+				""
+				"要突破封锁，必须把仪器送出大气层。准备高级控制电路与灌注合金，进入 T3 航天与巨构时代。"
+			]
+			id: "0000000000004018"
+			rewards: [
+				{
+					id: "0000000000004019"
+					type: "xp"
+					xp: 120
+				}
+				{
+					auto: "no_toast"
+					id: "000000000000401A"
+					remove: false
+					stage: "t3_orbital"
+					type: "gamestage"
+				}
+				{
+					auto: "enabled"
+					description: "地表观测阻尼确认——已解锁 T3 太空与巨构时代。"
+					id: "000000000000401B"
+					title: "突破大气封锁"
+					type: "toast"
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			subtitle: "时代出口：解锁 T3"
+			tasks: [
+				{
+					count: 4L
+					id: "000000000000401C"
+					item: "mekanism:advanced_control_circuit"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "000000000000401D"
+					item: "mekanism:alloy_infused"
+					type: "item"
+				}
+			]
+			title: "突破大气噪声墙"
+			x: 4.4d
+			y: 0.0d
+		}
+	]
+	subtitle: ["通用机械电气工业化 · AE2 信息网络 · 发现大气封锁"]
+	title: "T2：电气与信息时代"
+}

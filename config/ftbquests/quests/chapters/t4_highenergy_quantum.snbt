@@ -1,0 +1,230 @@
+{
+	autofocus_id: "000000000000600D"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "t4_highenergy_quantum"
+	group: "0000000000000200"
+	icon: "mekanismgenerators:fusion_reactor_controller"
+	id: "0000000000006000"
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["0000000000005017"]
+			description: [
+				"借助火星紫金建造三阶火箭，前往金星/水星的极端高温环境采集耐热合金（Calorite），补齐高能反应堆耐热材料。"
+			]
+			id: "0000000000006001"
+			rewards: [{
+				id: "0000000000006002"
+				type: "xp"
+				xp: 150
+			}]
+			subtitle: "内太阳系远征"
+			tasks: [
+				{
+					id: "0000000000006003"
+					item: "ad_astra:tier_3_rocket"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "0000000000006004"
+					item: "ad_astra:calorite_ingot"
+					type: "item"
+				}
+			]
+			title: "极热征途：三阶火箭与耐热合金"
+			x: -3.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000006001"]
+			description: [
+				"建造通用机械工业裂变反应堆，小心控制冷却液与废料安全——通过核废料处理提纯出钋靶丸与钚靶丸。"
+			]
+			id: "0000000000006005"
+			rewards: [{
+				id: "0000000000006006"
+				type: "xp"
+				xp: 200
+			}]
+			subtitle: "核能与同位素提纯"
+			tasks: [
+				{
+					count: 16L
+					id: "0000000000006007"
+					item: "mekanismgenerators:fission_reactor_casing"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000006008"
+					item: "mekanism:pellet_polonium"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000006009"
+					item: "mekanism:pellet_plutonium"
+					type: "item"
+				}
+			]
+			title: "临界裂变与核素提取"
+			x: -1.3d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000006001"]
+			description: [
+				"行星之间不能再靠火箭手动搬运物资。"
+				""
+				"在主基地与太空前哨各架设一套 AE2 量子环与量子链接舱，打通跨维度实时 ME 网络。"
+			]
+			id: "000000000000600A"
+			rewards: [{
+				id: "000000000000600B"
+				type: "xp"
+				xp: 180
+			}]
+			subtitle: "跨星球即时物流"
+			tasks: [
+				{
+					count: 8L
+					id: "00000000000060F1"
+					item: "ae2:quantum_ring"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "00000000000060F2"
+					item: "ae2:quantum_link"
+					type: "item"
+				}
+			]
+			title: "量子纠缠：跨星系 ME 桥"
+			x: -1.3d
+			y: 1.5d
+		}
+		{
+			dependencies: [
+				"0000000000006005"
+				"000000000000600A"
+			]
+			description: [
+				"利用重水与氘氚循环点燃通用机械可控核聚变反应堆，获取驱动反物质合成与终局巨构的天文级电力。"
+			]
+			id: "000000000000600D"
+			rewards: [{
+				id: "000000000000600E"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "人造恒星点火"
+			tasks: [
+				{
+					id: "000000000000600F"
+					item: "mekanismgenerators:fusion_reactor_controller"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "0000000000006010"
+					item: "mekanismgenerators:fusion_reactor_frame"
+					type: "item"
+				}
+			]
+			title: "可控核聚变反应堆"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["000000000000600D"]
+			description: [
+				"将聚变堆的巨量电力注入超临界相移器（SPS），把钋转化为第一枚反物质靶丸——人类已触及基本粒子的重组边界。"
+			]
+			id: "0000000000006011"
+			rewards: [{
+				id: "0000000000006012"
+				type: "xp"
+				xp: 300
+			}]
+			subtitle: "亚原子物质重组"
+			tasks: [
+				{
+					count: 16L
+					id: "0000000000006013"
+					item: "mekanism:sps_casing"
+					type: "item"
+				}
+				{
+					id: "0000000000006014"
+					item: "mekanism:supercharged_coil"
+					type: "item"
+				}
+				{
+					id: "0000000000006015"
+					item: "mekanism:pellet_antimatter"
+					type: "item"
+				}
+			]
+			title: "超临界相移器：反物质"
+			x: 3.2d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000006011"]
+			description: [
+				"[异常档案 #004] 深空监听阵列破译了来自静默视界边缘的完整脉冲序列。"
+				""
+				"准备好终极控制电路与原子合金，迈入 T5 终局纪元，直面这片星域沉默的真正原因。"
+			]
+			id: "0000000000006016"
+			rewards: [
+				{
+					id: "0000000000006017"
+					type: "xp"
+					xp: 350
+				}
+				{
+					auto: "no_toast"
+					id: "0000000000006018"
+					remove: false
+					stage: "t5_horizon"
+					type: "gamestage"
+				}
+				{
+					auto: "enabled"
+					description: "原子工程与反物质达标——已解锁 T5 视界与终局协议。"
+					id: "0000000000006019"
+					title: "终局协议解锁"
+					type: "toast"
+				}
+			]
+			shape: "gear"
+			size: 1.4d
+			subtitle: "时代出口：解锁 T5"
+			tasks: [
+				{
+					count: 8L
+					id: "000000000000601A"
+					item: "mekanism:ultimate_control_circuit"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "000000000000601B"
+					item: "mekanism:alloy_atomic"
+					type: "item"
+				}
+			]
+			title: "终局前夜：原子合金与终极电路"
+			x: 5.3d
+			y: 0.0d
+		}
+	]
+	subtitle: ["核裂变与聚变 · 跨星系量子物流 · 反物质合成"]
+	title: "T4：高能物理与跨星系工程"
+}
