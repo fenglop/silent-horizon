@@ -74,7 +74,7 @@ hash = "ad711622f9b8c5cc8115f52396f5d82587b809fb20cbf9d94c7744aeebcaf4d5"
 
 [[files]]
 file = "config/almostunified/unify.json"
-hash = "23159b1ed8215bf862ac954057c7d969bb2579cca29222ef09634f6dba5b8f56"
+hash = "d4e28237c33f1f5d5da5f683b9c054ce2f05473d01f0aef4ec4ff9d386abb1c9"
 
 [[files]]
 file = "config/create-client.toml"
@@ -139,6 +139,10 @@ hash = "4624fc2e033829004e59a6269ccc409529d653d7cfa902e8cb3dc570daba14a2"
 [[files]]
 file = "config/jade/plugins.json"
 hash = "149e9b02933dd2cf4edfd7db4464193f1be45e95f70aa2c061d527f86d948b0f"
+
+[[files]]
+file = "config/jade/server-plugin-overrides.json"
+hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 
 [[files]]
 file = "config/jade/sort-order.json"
@@ -213,8 +217,28 @@ file = "config/spark/config.json"
 hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
+file = "config/worldedit/schematics/t0_escape_pod_crash.schem"
+hash = "f0aea3c222b676fbabb5a0602c9db86471b7ad1ff964aab33d48823d0d98aa24"
+
+[[files]]
+file = "config/worldedit/schematics/t0_escape_pod_create.schem"
+hash = "01873d1895809edabbe39f032247b04c57c74a4e03f2e7813c6fe09c7de33d09"
+
+[[files]]
+file = "config/worldedit/schematics/t0_monolith_149.schem"
+hash = "8cbe819fd53cb4cf85df2608ce2354cfbda833407210f92b70e43ae340cb28b2"
+
+[[files]]
+file = "config/worldedit/schematics/t3_deep_space_array.schem"
+hash = "5653a6e733d98878c278f725fd9a34864c2a28c3121726385274cb148c83ac5f"
+
+[[files]]
+file = "config/worldedit/schematics/t3_deep_space_array_v2.schem"
+hash = "e51d1f454fd5a051933dbb66a791e76ac0665098e229e74f835d521c55ce661d"
+
+[[files]]
 file = "config/worldedit/worldedit.properties"
-hash = "a374a2cb26e6bb3ebd992167f9edbd4344613c0d1433b6b74c95247d05c32fbd"
+hash = "53ef12192dc9f570ff48c40e04f7b42d1c914085dce72eefbf40cab35cb0bc85"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/client-config.snbt"
@@ -238,11 +262,11 @@ hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "de81f11e97a3a9d3855cf4a6ae145093d9392173dd038e6fe60ad8faadf2c75e"
+hash = "7b04a21aafd80b434e08944e35258bf8b0580afdcacad25605bbd7302bc56f28"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "d1d5edda48905f0a71e30f59f011eed1b37ff358fb7c6f72b37d28d617e3c7bc"
+hash = "efb85041059aa73a6edc218470e027cdb048ca88ecd39fe57af76c83f4a28d07"
 
 [[files]]
 file = "kubejs/config/client.properties"
@@ -265,8 +289,36 @@ file = "kubejs/server_scripts/01_compat_fixes.js"
 hash = "22e9fa08efb4565cdd7095f7d955019a41c485d0619d26d467a065560432c1bc"
 
 [[files]]
+file = "kubejs/server_scripts/02_era1_steel.js"
+hash = "d4dda9354dc430b7a36b8b95e886f82d359c7af94c193f431fc1498f06bd6aa8"
+
+[[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
 hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"
+
+[[files]]
+file = "kubejs/startup_scripts/01_fix_mbd2_emi_esc.js"
+hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
+
+[[files]]
+file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
+hash = "ccc66bb008780a0356554b7fdbfce47e768d33f811eff3da6a878a64c0ec4c9e"
+
+[[files]]
+file = "ldlib/assets/mbd2/geo/horizon_listening_core.geo.json"
+hash = "705cd39ee299ae99b32dfaa614177185f83a543337f51213137a3cda2a6c21b4"
+
+[[files]]
+file = "ldlib/assets/mbd2/multiblock/test_radar_controller.mb"
+hash = "358af8e73d59e5043a46aaeba8ea8b257612e5c7ed0e045e4a62c76d8eb0b15c"
+
+[[files]]
+file = "ldlib/assets/mbd2/recipe_type/test_radar.rt"
+hash = "3d4b4105f9c53403bdaf2e4acc823f71609d87c3f779a70e6e51c1cac61a63b3"
+
+[[files]]
+file = "ldlib/assets/mbd2/textures/block/horizon_listening_core.png"
+hash = "821421b688600b5d227427bc6c0fdfdb9cc0514ca63b2556450834f6a3e8bf6d"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"

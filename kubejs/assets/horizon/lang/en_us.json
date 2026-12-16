@@ -1,3 +1,5 @@
 {
-  "pack.horizon.name": "Silent Horizon"
+  "pack.horizon.name": "Silent Horizon",
+  "block.horizon.test_radar_controller": "Deep Space Signal Receiver (Test Whitebox)",
+  "mbd2.recipe_type.horizon.test_radar": "Deep Space Signal Test"
 }

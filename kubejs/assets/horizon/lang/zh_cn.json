@@ -1,3 +1,5 @@
 {
-  "pack.horizon.name": "寂静视界 (Silent Horizon)"
+  "pack.horizon.name": "寂静视界 (Silent Horizon)",
+  "block.horizon.test_radar_controller": "深空信号接收器 (测试白盒)",
+  "mbd2.recipe_type.horizon.test_radar": "深空信号接收测试"
 }

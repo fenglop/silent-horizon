@@ -32,3 +32,4 @@ config/embeddium-fingerprint.json
 *.zip
 .DS_Store
 Thumbs.db
+config/worldedit/.archive-unpack/
