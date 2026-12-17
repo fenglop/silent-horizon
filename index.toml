@@ -122,23 +122,27 @@ hash = "3df7937868159c8c2570d09c9ef9e0a1127dfbab70c3404c8fd069c7390d39ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "70a042d378881bd54bcec4f3f2e7399feff1eba29e7d93031c9e89d66eeea89a"
+hash = "3b54d8cd66b16a84954181137d90580828fa9db5fa1d30e49be4c4fcf5e06a45"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_protocol.snbt"
-hash = "de829c81baa0ac59bee6e1d4790122ae341c6e14573f29cada882022ee084a2f"
+hash = "9e25002574ae1b60a1367fdff1bd29c0ac75931cbef271c24975c7c377c843ed"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/res_materials.snbt"
+hash = "c8847cbb06c35cb4de4921a8b35e403fbc59a00795c7ba4c48f1d95bbb6906b3"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "f688a2710628ade13e346c80a35bc3d518ac4c94296303174c63a1ade55acfc6"
+hash = "e98ed5ccc29161615803b976127fde9956d560ae368e806102666eafb613b940"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "fce3941613dadaa396fd01bec0470d525bcdd73922c593a8f4082d9da0971869"
+hash = "d72477d6298bb12f2bcd642e16a189de50d1520df050596650a0c290563a6903"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "0b966b9ae0d3b4f65afa86f63c6e208c37191d6096aa2757ed4b51ceee628f96"
+hash = "697b4ad213b1a1260b24514f81c1a7c2619b15b04672163619a0af68a1d9eccc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
@@ -151,6 +155,18 @@ hash = "0f349beeac590cccdeaaa0c0dafec310fadd99591fe3b55683235dd20bb10be9"
 [[files]]
 file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
 hash = "12f6e134b71730e8fa26ccd3615f7be2a23c09fea9ae43c32ea673c2dfa2ce6a"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tips_ae2.snbt"
+hash = "7de2adfb3065fadf5e5eefb5a89564aa2231ae68c3967b04766d5f775873ec4c"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tips_create.snbt"
+hash = "4bccf4299e1314de825088f6faf31018f7a20c18cd4ca655aa029d81a8f48dfe"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/tips_mbd2.snbt"
+hash = "aebe1d5292999a2b1fe4e2495387fe9054dd6ab5bedf2802c1c52d43837937a1"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -253,6 +269,22 @@ file = "config/spark/config.json"
 hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
 [[files]]
+file = "config/vitralcutscenes-client.toml"
+hash = "65f92ceb799dcafb446dc4256c6d372c8261c17611e0f0b7c020368fa9822171"
+
+[[files]]
+file = "config/vitralcutscenes-server.toml"
+hash = "df6208498f9b158fd7cf54174708474bd0a690c8a1f0a67c2bfb4fb067d2ad1e"
+
+[[files]]
+file = "config/waterconfig.toml"
+hash = "e5806ca350b26f9c299c7b75728f3f9c0664c286470daa027e4ce547097b90a5"
+
+[[files]]
+file = "config/watermedia.toml"
+hash = "6750cfbf1fb1e579baf786362c453834d82293a9080ae98668823949be12d041"
+
+[[files]]
 file = "config/worldedit/schematics/sh_starship_48.schem"
 hash = "ccb07e4c7f356c1e57bbf02b1a2c5914cd147f8ec75b5a7c6f1ef61bb1be7c29"
 
@@ -302,11 +334,11 @@ hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "f789e5815c7d1e1b934b2e348c646a1f28062450a229381eb4d06b039da4c088"
+hash = "c14cc07e7b0ad146d6b962c758fdd3a3185a04bf02e4831c1d5c09cefc255a8d"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "56723465249b514f169bc7a5b7d9827b7f4debba66c319191bf9ed3b525aade9"
+hash = "82a3eb62f011280feaa5857aa22bac56da55f43d2eef83181332cf4c8790a603"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/incomplete_steam_core.png"
@@ -321,6 +353,10 @@ file = "kubejs/assets/horizon/textures/item/salvaged_hull_plate.png"
 hash = "05ccca6e7efba261e5e87868535302fd0310aa4baf99ce8665bfe5fa920efc2d"
 
 [[files]]
+file = "kubejs/assets/horizon/textures/item/t1_signal_decoded_core.png"
+hash = "229ffdd78d81b95ae0d1a66610d3e341a21d32e15a0fe574772cbe43c2302183"
+
+[[files]]
 file = "kubejs/config/client.properties"
 hash = "ff49f556ff8009faeb2e4aed1e54413ecda8e9cdd0e09be1bdf5961b68108d07"
 
@@ -331,6 +367,18 @@ hash = "46e417f71b31c3f22a72c70bb1fe62e034278d4e346541c834cc6311fc2532eb"
 [[files]]
 file = "kubejs/config/probejs.json"
 hash = "eb0bfaed60482e4e159ff4e2452cc098de57689f7cc82b4c9d9f112548173da6"
+
+[[files]]
+file = "kubejs/data/horizon/cutscene_stages/sh_starship_48.nbt"
+hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
+
+[[files]]
+file = "kubejs/data/horizon/cutscenes/opening_crash_live.json"
+hash = "db19980831278d4187841b61a9dd96b38a4788ff2e79f03343fdbda8ba36acce"
+
+[[files]]
+file = "kubejs/data/horizon/cutscenes/opening_crash_video.json"
+hash = "1f71af5ada139c417d75d9650a6eb9130b7d47e8e0816a70494320d18daff6bc"
 
 [[files]]
 file = "kubejs/server_scripts/00_horizon_init.js"
@@ -345,6 +393,14 @@ file = "kubejs/server_scripts/02_era1_steel.js"
 hash = "d4dda9354dc430b7a36b8b95e886f82d359c7af94c193f431fc1498f06bd6aa8"
 
 [[files]]
+file = "kubejs/server_scripts/03_t1_radar_recipes.js"
+hash = "690835bcc0612fa94b4c4e8e4bacaf20bc325c322515d1be46e399b26f5bb0cc"
+
+[[files]]
+file = "kubejs/server_scripts/04_opening_cinematic.js"
+hash = "4045f8183038ab73c98160556c3cfafe840236a9a4566bc65886c2538d5436bf"
+
+[[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
 hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"
 
@@ -354,7 +410,7 @@ hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
 
 [[files]]
 file = "kubejs/startup_scripts/02_horizon_items.js"
-hash = "b645dba46db27ba8e96ad09e68acd76754ed3e773f237ad22199ef965371b945"
+hash = "2be5c79ee21159388510fa79ff5d1eb048aab0c15ffa278267fd7d05879fd134"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
@@ -370,7 +426,7 @@ hash = "358af8e73d59e5043a46aaeba8ea8b257612e5c7ed0e045e4a62c76d8eb0b15c"
 
 [[files]]
 file = "ldlib/assets/mbd2/recipe_type/test_radar.rt"
-hash = "3d4b4105f9c53403bdaf2e4acc823f71609d87c3f779a70e6e51c1cac61a63b3"
+hash = "87ba45fd8e041a8821d7743f2f0a0478316870c0f5308223a508700009d0e845"
 
 [[files]]
 file = "ldlib/assets/mbd2/textures/block/horizon_listening_core.png"
@@ -569,6 +625,21 @@ metafile = true
 [[files]]
 file = "mods/spark.pw.toml"
 hash = "0be4976227df8e261fd362889bf8e85b93e224d1b1c3cd2a11b73a9de3b64083"
+metafile = true
+
+[[files]]
+file = "mods/story-cutscenes.pw.toml"
+hash = "8db25be86ba0e8fdb8dcea67ae6fbf914f8c58ae106d0b62a41e7f9efbd44bbd"
+metafile = true
+
+[[files]]
+file = "mods/watermedia-binaries.pw.toml"
+hash = "594ae2b22d182de9938194e5566dc13ff590dd91abe5061fc0ff0b946cd6a29e"
+metafile = true
+
+[[files]]
+file = "mods/watermedia.pw.toml"
+hash = "b9b478884d88d6d7b3075352e1be08346bdb4006733207e5b2bde598ac5cd432"
 metafile = true
 
 [[files]]

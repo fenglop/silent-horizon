@@ -1,0 +1,78 @@
+{
+	autofocus_id: "0000000000008003"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "tips_create"
+	group: "0000000000000100"
+	icon: "create:cogwheel"
+	id: "0000000000008000"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&b[机制百科 // 机械动力]&r Create 的核心物理量只有两个：&e应力（SU）&r 与 &e转速（RPM）&r。"
+				""
+				"&e[工程指引]&r"
+				"- 机器耗能随当前转速线性上涨，应力过载会导致整条传动轴瞬间停转；"
+				"- 早期优先用多组大/小水车并联叠加应力，再接入大小齿轮 1:2 变速；"
+				"- 中后期改用烈焰人燃烧室 + 流体储罐 + 蒸汽引擎释放数万 SU。"
+			]
+			icon: "create:water_wheel"
+			id: "0000000000008001"
+			subtitle: "应力与转速配比"
+			tasks: [{
+				id: "0000000000008002"
+				title: "已阅：应力与转速机制"
+				type: "checkmark"
+			}]
+			title: "水车、蒸汽与应力上限"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008001"]
+			description: [
+				"&b[机制百科 // 机械动力]&r 机械动力几乎所有方块都自带 3D 动态演示。"
+				""
+				"&e[工程指引]&r"
+				"- 鼠标悬停物品按住 &bW&r 键，即可进入「思索（Ponder）」立体动画教程；"
+				"- 手持 &e工程师扳手（create:wrench）&r 右键可旋转齿轮/传输方向，Shift+右键可无损瞬间拆回收。"
+			]
+			icon: "create:wrench"
+			id: "0000000000008003"
+			subtitle: "按住 W 看动态演示"
+			tasks: [{
+				id: "0000000000008004"
+				title: "已阅：思索与扳手用法"
+				type: "checkmark"
+			}]
+			title: "思索（Ponder）与工程师扳手"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008003"]
+			description: [
+				"&b[机制百科 // 机械动力]&r 在《寂静视界》中，机械动力直接承担两项跨时代工程："
+				""
+				"&e[工程指引]&r"
+				"1. &b序列组装&r：在置物台/传送带上按顺序经过多个机械手与冲压机并循环数轮（例如组装「深空信号接收器」控制器）；"
+				"2. &b机电耦合（CreateAddition）&r：将水车/蒸汽应力接入 &e交流发电机&r 产出 Forge 能量（FE），供 T1 雷达与 T2 通用机械开机。"
+			]
+			icon: "createaddition:alternator"
+			id: "0000000000008005"
+			subtitle: "连接 T1 与 T2 的桥梁"
+			tasks: [{
+				id: "0000000000008006"
+				title: "已阅：序列组装与 SU 转 FE"
+				type: "checkmark"
+			}]
+			title: "序列组装与机电发电"
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["机械动力基础、思索功能与机电转换说明"]
+	title: "机械动力与应力"
+}

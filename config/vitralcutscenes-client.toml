@@ -1,0 +1,65 @@
+# Story Cutscenes - this player's settings (client side). Read again when a scene starts.
+
+# Play the MP4 steps of scenes (needs the WATERMeDIA mod). false = video steps are skipped, the rest plays.
+video_enabled = true
+
+# Volume of the MP4 steps, 0 to 100 (also follows the game's Master volume and the scene's own volume).
+video_volume = 100
+
+# Show the small "Hold [key] to skip" prompt in the corner. false = skipping still works, nothing is shown.
+skip_prompt = true
+
+# How long the skip key is held to skip, in seconds (0.2 to 5). The key itself is set in
+# Controls > Key Binds > Cutscenes ("Skip cutscene"; unbound = the Sneak key).
+skip_hold_seconds = 1.0
+
+# Draw the black bars when a scene asks for them.
+letterbox = true
+
+# Hand-held camera shake when a scene asks for it (false: steady camera, for players sensitive to motion).
+camera_shake = true
+
+# Screen filters and transitions of scenes (black and white, sepia, vignette, grain, tints, wipes, blinks...).
+# false = none of them is drawn (the camera, bars, text and sounds still play).
+screen_effects = true
+
+# The filters that copy the picture (black and white, sepia, warm/cool, chromatic aberration, blur, zoom blur,
+# dissolve). false = a plain overlay is drawn instead (a grey or brown wash, a fade).
+frame_effects = true
+
+# With a shader pack in use (Iris / Oculus): "fallback" = the plain overlays only (safe, the default),
+# "off" = no filters at all, "on" = the picture filters too (may not mix well with every shader pack).
+effects_with_shader_pack = "fallback"
+
+# White flashes, blinks and zoom blurs (false = left out, for players sensitive to flashing light).
+flashes = true
+
+# ---- Director Mode ----
+# Free camera speed (1 = 8 blocks a second; the mouse wheel changes it while flying).
+director_fly_speed = 1.0
+
+# The timeline snaps times to this many seconds (0 = no snap; hold Alt while dragging to place freely).
+director_snap = 0.25
+
+# After a keyframe is added, the playhead moves on by this many seconds (the next shot goes after it).
+director_key_step = 2.0
+
+# ---- Export video (Director Mode) ----
+# The folder the videos go into, inside the game folder. "" = videos
+export_folder = ""
+
+# "auto" = ffmpeg when it is installed (best quality, with the scene's sound), else the built-in encoder
+# (H.264, no sound), else PNG frames. Or "ffmpeg", "java", "png".
+export_encoder = "auto"
+
+# Where ffmpeg is, e.g. "C:/ffmpeg/bin/ffmpeg.exe". "" = look for it on the PATH.
+ffmpeg_path = ""
+
+# The defaults of the export screen: "window", "720" or "1080"; 30 or 60; "high", "medium" or "low".
+export_resolution = "window"
+export_fps = 30
+export_quality = "high"
+
+# Limits: the longest scene that can be exported (seconds) and the largest file (MB); past it the export stops.
+export_max_seconds = 600
+export_max_mb = 2048

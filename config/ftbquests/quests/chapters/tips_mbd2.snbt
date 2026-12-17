@@ -1,0 +1,77 @@
+{
+	autofocus_id: "0000000000008203"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "tips_mbd2"
+	group: "0000000000000100"
+	icon: "mekanism:steel_casing"
+	id: "0000000000008200"
+	order_index: 2
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&b[机制百科 // 多方块工程]&r 本整合包的专属探测站与巨构均基于 Multiblocked2 (MBD2) 构建。"
+				""
+				"&e[工程指引]&r"
+				"- 放置控制器后，按 EMI / 多方块预览提示摆齐结构即可自动成型；"
+				"- 35–45 格大型巨构采用「外壳 + 解耦核心区」设计，实际校验通常仅框定中央核心区（约 11×11），避免跨区块卸载导致巨构失效。"
+			]
+			icon: "horizon:test_radar_controller"
+			id: "0000000000008201"
+			subtitle: "解耦核心区与成型校验"
+			tasks: [{
+				id: "0000000000008202"
+				title: "已阅：MBD2 成型与核心区机制"
+				type: "checkmark"
+			}]
+			title: "解耦核心区与成型排错"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008201"]
+			description: [
+				"&b[机制百科 // 多方块工程]&r 除常规物品/流体/FE 输入外，MBD2 机器还会检测所在世界维度。"
+				""
+				"&e[工程指引]&r"
+				"- 若高阶科研机器在主世界强行开机，受行星大气阻尼干扰可能会进入过载/异常输出分支；"
+				"- 留意 EMI 配方页右侧的条件图标（维度、电力、海拔），必要时将产线迁往地球轨道空间站或月球。"
+			]
+			icon: "horizon:t1_signal_decoded_core"
+			id: "0000000000008203"
+			subtitle: "留意维度与环境条件"
+			tasks: [{
+				id: "0000000000008204"
+				title: "已阅：维度条件与大气阻尼"
+				type: "checkmark"
+			}]
+			title: "维度条件与环境限制"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008203"]
+			description: [
+				"&b[机制百科 // 多方块工程]&r 巨构与精密终端成型/运行后会切换为 GeckoLib 3D 动态核心。"
+				""
+				"&e[工程指引]&r"
+				"- 若遇到核心贴图异常或未及时刷新，可尝试在游戏内按 &bFn + F3 + T&r 重载资源；"
+				"- 施工前请留意控制器朝向与能量输入仓接口位置，尽量把能量仓与输入输出总线摆在可交互甲板一侧。"
+			]
+			icon: "mekanism:steel_casing"
+			id: "0000000000008205"
+			subtitle: "动画核心与接口对齐"
+			tasks: [{
+				id: "0000000000008206"
+				title: "已阅：3D 核心与贴图重载"
+				type: "checkmark"
+			}]
+			title: "动态核心与接口摆放"
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["多方块巨构校验、维度条件与交互注意事项"]
+	title: "多方块巨构 (MBD2)"
+}

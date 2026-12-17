@@ -1,0 +1,46 @@
+{
+  "_comment": "Silent Horizon Opening Crash (WATERMeDIA Video Mode) — plays config/vitralcutscenes/videos/opening_crash.mp4 recorded in-game via Shaders + Replay Mod.",
+  "duration": 14.0,
+  "anchor": "trigger",
+  "from_player": false,
+  "to_player": false,
+  "skip": "always",
+  "invulnerable": true,
+  "hide_hud": true,
+  "mobs_ignore": true,
+  "letterbox": false,
+  "camera": [
+    { "t": 0.0, "pos": [0.0, 1.6, 0.0], "look_at": [0.0, 1.6, 1.0], "fov": 70 },
+    { "t": 14.0, "pos": [0.0, 1.6, 0.0], "look_at": [0.0, 1.6, 1.0], "fov": 70 }
+  ],
+  "video": [
+    {
+      "t": 0.0,
+      "end": 13.7,
+      "file": "opening_crash.mp4",
+      "fade_in": 0.25,
+      "fade_out": 0.5,
+      "volume": 100
+    }
+  ],
+  "fade": [
+    { "t": 0.0, "a": 1.0 },
+    { "t": 0.25, "a": 0.0 },
+    { "t": 13.5, "a": 0.0 },
+    { "t": 13.85, "a": 1.0 },
+    { "t": 14.0, "a": 1.0 }
+  ],
+  "text": [
+    {
+      "t": 12.5,
+      "end": 13.9,
+      "title": "应急维生舱弹射确认",
+      "subtitle": "PIONEER-01 // IMPACT DETECTED",
+      "color": "#4FDCFF",
+      "in": "fade",
+      "in_dur": 0.3,
+      "out": "fade",
+      "out_dur": 0.25
+    }
+  ]
+}

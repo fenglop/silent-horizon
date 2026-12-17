@@ -1,0 +1,78 @@
+{
+	autofocus_id: "0000000000008103"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "tips_ae2"
+	group: "0000000000000100"
+	icon: "ae2:controller"
+	id: "0000000000008100"
+	order_index: 1
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&b[机制百科 // 应用能源2]&r ME 网络通过「频道（Channel）」分配设备连接。"
+				""
+				"&e[工程指引]&r"
+				"- 无 ME 控制器时整网最多仅支持 8 个频道；"
+				"- 接入 &eME 控制器&r 后，普通玻璃线缆/包层线缆每条承载 8 频道，致密线缆每条承载 32 频道；"
+				"- 善用 P2P 通道可将多条 32 频道压缩穿线，大幅精简主干布线。"
+			]
+			icon: "ae2:controller"
+			id: "0000000000008101"
+			subtitle: "8 频道与 32 频道规划"
+			tasks: [{
+				id: "0000000000008102"
+				title: "已阅：频道上限与控制器"
+				type: "checkmark"
+			}]
+			title: "频道上限与 ME 控制器"
+			x: -2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008101"]
+			description: [
+				"&b[机制百科 // 应用能源2]&r 进入 T2–T3 后，手动搓高级电路与机械零件会迅速消耗耐心。"
+				""
+				"&e[工程指引]&r"
+				"- 用 &e样板编码终端&r 将配方写入空白样板，放入紧邻 &e分子装配室&r 的 ME 样板供应器即可自动合成；"
+				"- 加工类配方（如通用机械冶金灌注机）需把样板供应器贴在机器旁，并在机器面配置好自动弹出返回网络。"
+			]
+			icon: "ae2:molecular_assembler"
+			id: "0000000000008103"
+			subtitle: "彻底告别手搓套娃"
+			tasks: [{
+				id: "0000000000008104"
+				title: "已阅：样板编码与分子装配"
+				type: "checkmark"
+			}]
+			title: "样板编码与自动合成"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008103"]
+			description: [
+				"&b[机制百科 // 应用能源2]&r 跨星球发展时，无法直接拉普通线缆跨越维度。"
+				""
+				"&e[工程指引]&r"
+				"- 在两处基地各搭一座 3×3 &e量子环 + 量子链接舱&r，放入成对的量子缠绕奇点即可实现跨维度无损联网；"
+				"- T5 阶段可进一步使用 &e空间 IO 端口 + 空间塔&r 完成特定结构的「降维封装」试验。"
+			]
+			icon: "ae2:quantum_ring"
+			id: "0000000000008105"
+			subtitle: "T4–T5 跨维度互联"
+			tasks: [{
+				id: "0000000000008106"
+				title: "已阅：量子桥与空间封装"
+				type: "checkmark"
+			}]
+			title: "跨维度量子桥与空间塔"
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["频道规则、自动合成与跨星球量子互联"]
+	title: "AE2 网络与频道"
+}

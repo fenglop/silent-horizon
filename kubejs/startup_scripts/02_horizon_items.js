@@ -16,4 +16,11 @@ StartupEvents.registry('item', event => {
 
   // 3. 机械动力序列组装半成品（本包 kubejs-create 已支持该类型）
   event.create('horizon:incomplete_steam_core', 'create:sequenced_assembly')
+
+  // 4. T1 -> T2 时代过渡凭证（由深空信号接收器译码产出，用于解锁通用机械冶金灌注机）
+  event.create('horizon:t1_signal_decoded_core')
+    .maxStackSize(16)
+    .rarity('rare')
+    .glow(true)
+    .tooltip('§b从近地轨道背景噪点中分离出的首个规律脉冲记录')
 })

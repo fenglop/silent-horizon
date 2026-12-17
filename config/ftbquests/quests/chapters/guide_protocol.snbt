@@ -1,8 +1,9 @@
 {
+	autofocus_id: "0000000000001004"
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "guide_protocol"
-	group: "0000000000000100"
+	group: ""
 	icon: "ftbquests:book"
 	id: "0000000000001000"
 	order_index: 0
@@ -10,76 +11,290 @@
 	quests: [
 		{
 			description: [
-				"欢迎接入《寂静视界 (Silent Horizon)》工程协议终端。"
+				"&b[协议终端 // 启动自检]&r 检测到未知工程协议单元上线。"
 				""
-				"本整合包采用「时代接力」推进结构：前期以《机械动力》建立自动化与初步冶金，随后突破大气层背景噪声壁垒，进入《通用机械》、应用能源与深空巨构纪元。"
-				""
-				"提示：点击任务右侧或下方奖励图标即可领取奖励；重要节点会自动同步团队阶段。"
+				"本整合包《寂静视界 (Silent Horizon)》采用「时代接力」推进结构：自地表着陆舱残骸苏醒，经历蒸汽工业化、大气噪点突破、深空巨构奇观与高能物理，直至触及视界终局。"
+				"{@pagebreak}"
+				"&e[工程指引]&r 界面操作与推进说明："
+				"1. 悬停或点击任务图标查看终端档案与工艺要求；"
+				"2. 勾选标记型任务点击左上方对勾即可完成；"
+				"3. 本页左侧环形节点为全包时代与核心规则概览，向右则可进入正式指引与 T0 主线。"
 			]
+			icon: "horizon:monolith_fragment"
 			id: "0000000000001001"
 			rewards: [{
 				id: "0000000000001002"
 				type: "xp"
 				xp: 10
 			}]
-			shape: "hexagon"
-			size: 1.3d
-			subtitle: "工程协议终端上线"
+			shape: "octagon"
+			size: 2.2d
+			subtitle: "Silent Horizon · 工程协议总纲"
 			tasks: [{
 				id: "0000000000001003"
-				title: "确认接入协议"
+				title: "接入工程协议终端"
 				type: "checkmark"
 			}]
-			title: "接入协议与世界观简报"
-			x: -2.5d
+			title: "由此开始：寂静视界"
+			x: 0.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0000000000001001"]
 			description: [
-				"本整合包同时配置了 EMI 与 JEI 配方检索辅助："
+				"&b[时代档案 // T0–T1]&r 着陆舱迫降后的原始求生与机械动力起步。"
 				""
-				"1. 在背包右侧列表输入中文或英文关键词检索物品；"
-				"2. 鼠标悬停物品按 R 查合成配方，按 U 查用途；"
-				"3. 部分关键过渡配方经过魔改（例如 T1 末期土法炼钢），一切以游戏内 EMI/JEI 实际显示为准。"
+				"&e[工程指引]&r 依靠水车与烈焰人燃烧室完成序列组装「深空信号接收器」，并译码出首枚信号核心。"
 			]
+			hide_dependency_lines: true
+			icon: "create:water_wheel"
+			id: "0000000000001010"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "蒸汽与初号信号"
+			tasks: [{
+				id: "0000000000001011"
+				title: "阅览 T0–T1 纪元概览"
+				type: "checkmark"
+			}]
+			title: "T0–T1：着陆与蒸汽纪元"
+			x: 0.0d
+			y: -2.6d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[时代档案 // T2]&r 由机械应力跨入 Forge 能量（FE）与数字仓储。"
+				""
+				"&e[工程指引]&r 消耗 T1 译码核心解锁通用机械冶金灌注机，建立 AE2 网络并直面行星大气阻尼壁垒。"
+			]
+			hide_dependency_lines: true
+			icon: "mekanism:metallurgic_infuser"
+			id: "0000000000001012"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "电气与信息时代"
+			tasks: [{
+				id: "0000000000001013"
+				title: "阅览 T2 纪元概览"
+				type: "checkmark"
+			}]
+			title: "T2：电气与信息时代"
+			x: 1.85d
+			y: -1.85d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[时代档案 // T3]&r 冲出大气层，绕开地表背景噪点封锁。"
+				""
+				"&e[工程指引]&r 借助 Ad Astra 火箭登陆月球与火星，搭建首座 40 格大型多方块巨构「深空监听阵列」。"
+			]
+			hide_dependency_lines: true
+			icon: "ad_astra:tier_1_rocket"
+			id: "0000000000001014"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "太空与巨构时代"
+			tasks: [{
+				id: "0000000000001015"
+				title: "阅览 T3 纪元概览"
+				type: "checkmark"
+			}]
+			title: "T3：太空与巨构时代"
+			x: 1.85d
+			y: 1.85d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[时代档案 // T4]&r 裂变、可控核聚变、反物质合成与跨维度量子物流。"
+				""
+				"&e[工程指引]&r 用 AE2 量子网络桥串联外星前哨，点燃聚变堆并驱动超临界相移器（SPS）。"
+			]
+			hide_dependency_lines: true
+			icon: "mekanismgenerators:fusion_reactor_controller"
+			id: "0000000000001016"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "高能物理与跨星系"
+			tasks: [{
+				id: "0000000000001017"
+				title: "阅览 T4 纪元概览"
+				type: "checkmark"
+			}]
+			title: "T4：高能物理与跨星系"
+			x: 0.0d
+			y: 2.6d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[时代档案 // T5]&r 抵达格拉西奥极境，直面静默视界的最终答案。"
+				""
+				"&e[工程指引]&r 涉及强核稳态体、可控降维封装协议及《群星》式破壁或归隐终局抉择。"
+			]
+			hide_dependency_lines: true
+			icon: "ae2:singularity"
+			id: "0000000000001018"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "视界与终局协议"
+			tasks: [{
+				id: "0000000000001019"
+				title: "阅览 T5 纪元概览"
+				type: "checkmark"
+			}]
+			title: "T5：视界与终局协议"
+			x: -1.85d
+			y: 1.85d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[核心机制 // 观测阻尼]&r 行星大气层内存在人为设定的「基准噪点」。"
+				""
+				"&e[工程指引]&r 早期地表设备只够支撑机械与基础电学；随着科技推进，部分高阶实验必须迁移至无大气轨道或外星维度才能稳定运行。"
+			]
+			hide_dependency_lines: true
+			icon: "horizon:t1_signal_decoded_core"
+			id: "000000000000101A"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "为什么要离开地球"
+			tasks: [{
+				id: "000000000000101B"
+				title: "理解大气阻尼机制"
+				type: "checkmark"
+			}]
+			title: "核心机制：大气阻尼与太空建厂"
+			x: -2.6d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[联机协议 // 团队同步]&r 整合包内置 FTB Teams 与 FTB Chunks。"
+				""
+				"&e[工程指引]&r 多人联机时打开背包左上角小队图标组建或加入同一队伍，任务完成状态与阶段解锁（GameStages）将自动共享给全队成员。"
+			]
+			hide_dependency_lines: true
+			icon: "ftbquests:book"
+			id: "000000000000101C"
+			optional: true
+			shape: "circle"
+			size: 1.0d
+			subtitle: "多人协作必读"
+			tasks: [{
+				id: "000000000000101D"
+				title: "了解 FTB 队伍进度共享"
+				type: "checkmark"
+			}]
+			title: "联机协作：FTB 队伍进度共享"
+			x: -1.85d
+			y: -1.85d
+		}
+		{
+			dependencies: ["0000000000001001"]
+			description: [
+				"&b[协议终端 // 检索工具]&r 本整合包同时内置 &eEMI&r 与 &eJEI&r 合成检索系统。"
+				""
+				"&e[工程指引]&r"
+				"1. 打开背包后在右侧搜索框输入中英文关键词即可检索所有物品；"
+				"2. 鼠标悬停物品按 &bR&r 查看合成/加工配方（含 MBD2 与机械动力序列组装），按 &bU&r 查看用途；"
+				"3. 本包已重做部分关键卡点配方（如 T1 土法炼钢、冶金灌注机），一切以游戏内 EMI / JEI 实时显示为准。"
+			]
+			icon: "minecraft:crafting_table"
 			id: "0000000000001004"
 			rewards: [{
 				id: "0000000000001005"
 				type: "xp"
 				xp: 10
 			}]
-			subtitle: "合成表是唯一真相"
+			subtitle: "EMI / JEI 是唯一合成真相"
 			tasks: [{
 				id: "0000000000001006"
-				title: "了解 EMI / JEI 查阅方式"
+				title: "熟悉 EMI / JEI 检索按键"
 				type: "checkmark"
 			}]
-			title: "配方检索与工程工具"
-			x: 0.0d
+			title: "配方检索指南（EMI / JEI）"
+			x: 3.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0000000000001004"]
 			description: [
-				"当前任务书为 T0–T1 垂直切片白盒骨架版本，用于验证开局节奏、关键魔改配方及 MBD2 原型连接："
+				"&b[协议终端 // 调试备忘]&r 供工程与测试人员使用的热重载与开场演出指令："
 				""
-				"- 聊天栏执行 /ftbquests editing_mode 可开关编辑模式；"
-				"- 外部修改 SNBT 后执行 /ftbquests reload 即可热重载。"
+				"&e[常用指令]&r"
+				"- &b/ftbquests reload&r：从磁盘热重载任务书 SNBT；"
+				"- &b/ftbquests editing_mode&r：开关编辑模式（验收前务必关闭）；"
+				"- &b/horizon_intro lobby&r / &bplay&r / &bwakeup&r / &breset&r：测试黑屋集结、星空坠毁过场与苏醒；"
+				"- &bFn + F3 + T&r（或进资源包点完成）：客户端贴图与音频重载。"
 			]
-			id: "0000000000001007"
+			icon: "minecraft:command_block"
+			id: "000000000000101E"
 			optional: true
-			subtitle: "开发期测试说明"
+			subtitle: "开发与开场演出自测指令"
 			tasks: [{
-				id: "0000000000001008"
-				title: "已知悉当前为白盒骨架"
+				id: "000000000000101F"
+				title: "了解调试与过场指令"
 				type: "checkmark"
 			}]
-			title: "调试与热重载备忘（可跳过）"
-			x: 2.5d
+			title: "开发与开场演出调试指令"
+			x: 5.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000001004"]
+			description: [
+				"&b[协议终端 // 百科索引]&r 为保持时代主线清爽，各类模组的机制说明书已独立拆至左侧分组："
+				""
+				"&e[左侧分类]&r"
+				"- &b提示与技巧&r：机械动力应力、AE2 频道、MBD2 多方块巨构原理；"
+				"- &b资源获取&r：矿产提取、两代炼钢对比、外星矿物与科研译码物料清单。"
+			]
+			icon: "create:wrench"
+			id: "0000000000001020"
+			optional: true
+			subtitle: "遇卡点先翻左侧百科"
+			tasks: [{
+				id: "0000000000001021"
+				title: "知悉左侧百科分组"
+				type: "checkmark"
+			}]
+			title: "机制百科与资源表指引"
+			x: 5.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000001004"]
+			description: [
+				"&b[协议终端 // 初始化完毕]&r 基础检索与协作协议已完成核验。"
+				""
+				"&e[工程指引]&r 点击完成后，请打开左侧 &b「主线：寂静视界 → T0：坠毁与火种」&r，正式开始行星表面工业重建。"
+			]
+			icon: "horizon:salvaged_hull_plate"
+			id: "0000000000001007"
+			shape: "gear"
+			size: 1.3d
+			subtitle: "前往 T0：坠毁与火种"
+			tasks: [{
+				id: "0000000000001008"
+				title: "准备开启 T0 主线"
+				type: "checkmark"
+			}]
+			title: "启程协议：进入 T0 时代"
+			x: 5.5d
 			y: 0.0d
 		}
 	]
-	subtitle: ["先驱者号工程终端 · 基础操作与调试说明"]
-	title: "接入协议与操作指南"
+	subtitle: ["先驱者号工程协议终端 · 时代概览与核心守则"]
+	title: "由此开始"
 }

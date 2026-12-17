@@ -1,0 +1,75 @@
+# Story Cutscenes - server rules (also used in single player).
+# These win over what each scene file says. Read when the world starts and again on /reload.
+# "scene" = leave it to each scene; "always" / "never" = forced on every scene.
+
+# Master switch: false = no scene ever starts (triggers, blocks, commands, the API).
+enabled = true
+
+# Skipping (holding the skip key): "scene", "always" (every scene may be skipped) or "never".
+skip = "scene"
+
+# Seconds before a skippable scene may be skipped, for every scene. -1 = what each scene says.
+skip_after_seconds = -1
+
+# Black bars at the top and bottom: "scene", "always" or "never".
+letterbox = "scene"
+
+# Hide the HUD (hotbar, health...; chat stays) while watching: "scene", "always" or "never".
+hide_hud = "scene"
+
+# No damage while watching: "scene", "always" or "never".
+invulnerable = "scene"
+
+# Mobs do not target a player who is watching (and let go if they already did): "scene", "always" or "never".
+mobs_ignore_watcher = "scene"
+
+# Scenes that never play, by id. Example: ["mypack:intro", "othermod:boss_outro"]
+disabled_scenes = []
+
+# Triggers that never fire, by id (see /cutscene trigger list). Example: ["mypack:first_diamond"]
+disabled_triggers = []
+
+# Players in spectator mode also get scenes from triggers.
+spectators = false
+
+# Anti-chaining: a repeating trigger ("once": false, cooldown shorter than this) waits this many seconds after
+# the end of the scene it played before it fires again for the same player, so nobody can stay protected by
+# setting it off again and again (an item spammed, a Scene Trigger on a redstone clock). 0 = off (0.1.0).
+replay_gap_seconds = 0
+
+# ---- Director Mode (the Director's Clapperboard: make and edit scenes in the game) ----
+# false = the Clapperboard and /cutscene director do nothing on this server.
+director_enabled = true
+
+# Permission level needed to direct (2 = operators, like /cutscene play; 0 = everyone; 4 = owners only).
+# The server checks it again on every save; a save from anyone below it is refused.
+director_permission = 2
+
+# Where saved scenes go. "" = a data pack inside the world: <world>/datapacks/vitralcutscenes_director
+# (loaded with the world, kept with it). Or a folder relative to the server/game folder that is the root of a
+# data pack, e.g. "config/vitralcutscenes/director_pack" (then you add it to your packs yourself).
+director_save_dir = ""
+
+# Largest scene a save may send, in KB (at most 256).
+director_max_scene_kb = 256
+
+# The director's body (left standing where Director Mode began) takes no damage and mobs leave it alone.
+director_protect = true
+
+# ---- Virtual stages (a box of the world drawn only on the player's screen during a scene) ----
+# Largest box /cutscene stage save (and the Director's "Capture stage") may take, on each side (1 to 64).
+stage_max_size = 64
+
+# Largest stage file sent to a player, in KB (a 64x64x64 landscape is usually 50 to 300 KB). Bigger files
+# are refused at load.
+stage_max_kb = 2048
+
+# ---- The intro of a new world ----
+# true = a short scene plays once for each player the first time they enter a world (in single player: when a
+# new world is created), 2 seconds after they arrive, around the player. Off by default.
+play_intro_on_new_world = false
+
+# The scene it plays. The mod's own "vitralcutscenes:new_world_intro" (13 s: the camera circles the player in the
+# morning, "A New World"), or any scene id of a data pack every world has (a modpack's). A scene file put at
+# config/vitralcutscenes/new_world_intro.json replaces the mod's own scene (same id) without a data pack.
+new_world_intro_scene = "vitralcutscenes:new_world_intro"

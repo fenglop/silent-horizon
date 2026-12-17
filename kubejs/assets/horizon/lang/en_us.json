@@ -4,5 +4,6 @@
   "mbd2.recipe_type.horizon.test_radar": "Deep Space Signal Test",
   "item.horizon.salvaged_hull_plate": "Salvaged Hull Plate",
   "item.horizon.monolith_fragment": "Monolith Fragment",
-  "item.horizon.incomplete_steam_core": "Incomplete Steam Core"
+  "item.horizon.incomplete_steam_core": "Incomplete Steam Core",
+  "item.horizon.t1_signal_decoded_core": "T1 Decoded Signal Core"
 }

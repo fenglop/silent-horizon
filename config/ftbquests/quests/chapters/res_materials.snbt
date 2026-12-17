@@ -1,0 +1,101 @@
+{
+	autofocus_id: "0000000000008303"
+	default_hide_dependency_lines: false
+	default_quest_shape: "rsquare"
+	filename: "res_materials"
+	group: "0000000000000150"
+	icon: "minecraft:raw_iron"
+	id: "0000000000008300"
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			description: [
+				"&b[资源档案 // T0 阶段]&r 着陆初期核心自制物料均提供「遗迹探索 + 保底合成」双通道："
+				""
+				"&e[获取一览]&r"
+				"- &b回收船体装甲板&r：着陆舱废墟回收，或工作台以 &e2 铁锭 + 1 铜锭 + 1 安山岩&r 保底制作；"
+				"- &b黑碑残片&r：1:4:9 黑碑遗迹勘测，或机械动力工作盆加热搅拌 &e1 黑曜石 + 4 深板岩 + 1 红石&r 保底制取。"
+			]
+			icon: "horizon:salvaged_hull_plate"
+			id: "0000000000008301"
+			subtitle: "探索与保底合成双通道"
+			tasks: [{
+				id: "0000000000008302"
+				title: "已阅：T0 基础物料获取"
+				type: "checkmark"
+			}]
+			title: "T0 遗迹材料与保底通道"
+			x: -3.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008301"]
+			description: [
+				"&b[资源档案 // 冶金演进]&r 本包用 Almost Unified 统一了全部钢锭为 &e通用机械钢锭（mekanism:ingot_steel）&r。"
+				""
+				"&e[两代路线效率对比]&r"
+				"- &cT1 土法炼钢&r：Create 烈焰人加热搅拌 &e2 铁锭 + 4 煤/木炭 → 1 钢锭&r（刻意存在 50% 铁损）；"
+				"- &aT2 正式炼钢&r：用通用机械冶金灌注机以富集碳粉逐步灌注，恢复 &e1 铁 → 1 钢&r 标准效率。"
+			]
+			icon: "mekanism:ingot_steel"
+			id: "0000000000008303"
+			subtitle: "从 50% 铁损到 1:1 效率"
+			tasks: [{
+				id: "0000000000008304"
+				title: "已阅：两代炼钢效率对比"
+				type: "checkmark"
+			}]
+			title: "钢锭演进：土法 vs 冶金灌注"
+			x: -1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008303"]
+			description: [
+				"&b[资源档案 // 科研凭证]&r T1 末期不再仅靠攒普通金属跨时代。"
+				""
+				"&e[制备流程]&r"
+				"1. 通过机械动力 2 轮序列组装做出 &e深空信号接收器 (测试白盒)&r（消耗半成品蒸汽核心）；"
+				"2. 按多方块结构成型并供入 FE 电力，投入 &e电子管（create:electron_tube）&r 译码产出 &bT1 初号译码信号核心&r；"
+				"3. 用该核心即可合成 T2 的 &e冶金灌注机&r。"
+			]
+			icon: "horizon:t1_signal_decoded_core"
+			id: "0000000000008305"
+			subtitle: "T1 → T2 关键凭证制备"
+			tasks: [{
+				id: "0000000000008306"
+				title: "已阅：T1 译码信号核心制备"
+				type: "checkmark"
+			}]
+			title: "科研物料：初号译码信号核心"
+			x: 1.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000008305"]
+			description: [
+				"&b[资源档案 // 太阳系矿产]&r T3–T5 关键宇航金属按行星阶梯分布："
+				""
+				"&e[星球对应表]&r"
+				"- &b月球（1 阶火箭）&r：戴斯锭（Desh），解锁二阶火箭与初始星际设施；"
+				"- &c火星（2 阶火箭）&r：紫金锭（Ostrum），解锁三阶火箭与核聚变组件；"
+				"- &6金星 / 水星（3 阶火箭）&r：耐热合金（Calorite），解锁四阶火箭；"
+				"- &3格拉西奥星（4 阶火箭）&r：终局极境资源与奇点路线起点。"
+			]
+			icon: "ad_astra:desh_ingot"
+			id: "0000000000008307"
+			subtitle: "T3–T5 行星矿物阶梯"
+			tasks: [{
+				id: "0000000000008308"
+				title: "已阅：外星矿产分布"
+				type: "checkmark"
+			}]
+			title: "外星矿产：戴斯、紫金与耐热合金"
+			x: 3.0d
+			y: 0.0d
+		}
+	]
+	subtitle: ["核心材料双通道来源、两代炼钢对比与星际矿物分布"]
+	title: "原料提取与材料制备"
+}
