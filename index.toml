@@ -393,6 +393,22 @@ file = "kubejs/data/horizon/loot_tables/chests/monolith_cache.json"
 hash = "8dd9328a1016d9ca897866866e146e39fa3283a87fa037514ff140ded9110096"
 
 [[files]]
+file = "kubejs/data/horizon/structures/sh_starship_48.nbt"
+hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
+
+[[files]]
+file = "kubejs/data/horizon/structures/spawnpoint.nbt"
+hash = "d07bec0a04f88be54d1d4eb49ed693eec556d85feb888968957d83fecd3014e8"
+
+[[files]]
+file = "kubejs/data/horizon/structures/t0_escape_pod_crash.nbt"
+hash = "3e46d01325a5d921668535f5fea60b803d60abb96e3983f0dc0b8b801545d838"
+
+[[files]]
+file = "kubejs/data/horizon/structures/t0_monolith_149.nbt"
+hash = "f57c913edf895e339cecb46bac4fd188e45604665b5c886c8830f506aedcdf60"
+
+[[files]]
 file = "kubejs/data/mypack/loot_tables/chests/tech_cache.json"
 hash = "72962b8919ea86a5800138660a8ae5adaeb291e3d997bfca3e2606c46bfc0d13"
 
@@ -414,7 +430,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "71f3fce920228f10f7ca302542cf6d42e9619c5d6a7d916cd22165554880f5db"
+hash = "61ba3425716b5062f72107a99e4dc4da683a448e7fc1563d8c9dee8157febf71"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"

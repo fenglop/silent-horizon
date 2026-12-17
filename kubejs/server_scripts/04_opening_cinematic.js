@@ -35,9 +35,36 @@ const BUTTON_X = 0;
 const BUTTON_Y = 291;
 const BUTTON_Z = -2;
 
-// 地面着陆舱废墟与 1:4:9 黑碑基准平面坐标（自动探测安全地表高度）
-const CRASH_X = 16;
-const CRASH_Z = 16;
+// 地面着陆舱废墟与 1:4:9 黑碑回退基准坐标（优先从世界出生点向外自动搜索干燥平坦陆地）
+const DEFAULT_CRASH_X = 16;
+const DEFAULT_CRASH_Z = 16;
+
+const SKIP_SURFACE_IDS = {
+  'minecraft:air': true,
+  'minecraft:cave_air': true,
+  'minecraft:void_air': true,
+  'minecraft:snow': true,
+  'minecraft:grass': true,
+  'minecraft:tall_grass': true,
+  'minecraft:fern': true,
+  'minecraft:large_fern': true,
+  'minecraft:vine': true,
+  'minecraft:bamboo': true,
+  'minecraft:dead_bush': true,
+  'minecraft:sugar_cane': true
+};
+
+const LIQUID_OR_MARINE_IDS = {
+  'minecraft:water': true,
+  'minecraft:lava': true,
+  'minecraft:ice': true,
+  'minecraft:packed_ice': true,
+  'minecraft:blue_ice': true,
+  'minecraft:kelp': true,
+  'minecraft:kelp_plant': true,
+  'minecraft:seagrass': true,
+  'minecraft:tall_seagrass': true
+};
 
 function getIntroData(server) {
   const root = server.persistentData;
@@ -52,97 +79,235 @@ function getActiveSceneId(modeOverride) {
   return m === 'watermedia_video' ? SCENE_VIDEO_ID : SCENE_LIVE_ID;
 }
 
-function findSurfaceY(level, x, z) {
-  for (let y = 200; y >= 56; y--) {
+function probeDrySurface(level, x, z) {
+  for (let y = 200; y >= 62; y--) {
     const b = level.getBlock(x, y, z);
     const id = b.id;
     if (
-      id !== 'minecraft:air' &&
-      id !== 'minecraft:cave_air' &&
-      id !== 'minecraft:void_air' &&
-      id !== 'minecraft:water' &&
-      !b.hasTag('minecraft:leaves') &&
-      !b.hasTag('minecraft:logs')
+      SKIP_SURFACE_IDS[id] ||
+      b.hasTag('minecraft:leaves') ||
+      b.hasTag('minecraft:logs') ||
+      b.hasTag('minecraft:flowers') ||
+      b.hasTag('minecraft:saplings')
     ) {
-      return y + 1;
+      continue;
+    }
+    if (LIQUID_OR_MARINE_IDS[id]) {
+      return { ok: false, water: true, y: y + 1 };
+    }
+    return { ok: true, water: false, y: y + 1 };
+  }
+  return { ok: false, water: true, y: 64 };
+}
+
+function summarizeSamplePoints(level, points) {
+  let minY = 999;
+  let maxY = -999;
+  let waterCount = 0;
+  for (let i = 0; i < points.length; i++) {
+    const res = probeDrySurface(level, points[i][0], points[i][1]);
+    if (!res.ok || res.water) {
+      waterCount++;
+    }
+    if (res.y < minY) minY = res.y;
+    if (res.y > maxY) maxY = res.y;
+  }
+  return { minY: minY, maxY: maxY, waterCount: waterCount };
+}
+
+function evaluateCandidateSite(level, cx, cz) {
+  const mx = cx + 28;
+  const mz = cz - 2;
+  const crashStats = summarizeSamplePoints(level, [
+    [cx - 2, cz + 7],
+    [cx + 2, cz + 2],
+    [cx + 15, cz + 2],
+    [cx + 2, cz + 12],
+    [cx + 15, cz + 12],
+    [cx + 8, cz + 7]
+  ]);
+  const monoStats = summarizeSamplePoints(level, [
+    [mx + 2, mz + 1],
+    [mx + 6, mz + 5],
+    [mx + 11, mz + 9]
+  ]);
+
+  const crashSpan = crashStats.maxY - crashStats.minY;
+  const monoSpan = monoStats.maxY - monoStats.minY;
+  const heightDiff = Math.abs(monoStats.maxY - crashStats.maxY);
+  const ideal =
+    crashStats.waterCount === 0 &&
+    monoStats.waterCount === 0 &&
+    crashSpan <= 6 &&
+    monoSpan <= 8 &&
+    heightDiff <= 10;
+  const score =
+    (crashStats.waterCount + monoStats.waterCount) * 1000 +
+    crashSpan * 10 +
+    monoSpan * 10 +
+    heightDiff * 5;
+
+  return {
+    crashX: cx,
+    crashZ: cz,
+    baseY: Math.max(64, crashStats.maxY),
+    monoX: mx,
+    monoZ: mz,
+    monoY: Math.max(64, monoStats.maxY),
+    dry: ideal,
+    score: score
+  };
+}
+
+function findDryFlatCrashSite(overworld) {
+  const sp = overworld.getSharedSpawnPos();
+  const originX = sp ? sp.getX() : DEFAULT_CRASH_X;
+  const originZ = sp ? sp.getZ() : DEFAULT_CRASH_Z;
+  const radii = [0, 16, 32, 48, 64, 80, 96, 128];
+  let best = null;
+
+  for (let ri = 0; ri < radii.length; ri++) {
+    const r = radii[ri];
+    for (let dx = -r; dx <= r; dx += 16) {
+      for (let dz = -r; dz <= r; dz += 16) {
+        if (r > 0 && Math.abs(dx) !== r && Math.abs(dz) !== r) {
+          continue;
+        }
+        const cand = evaluateCandidateSite(overworld, originX + dx, originZ + dz);
+        if (cand.dry) {
+          return cand;
+        }
+        if (!best || cand.score < best.score) {
+          best = cand;
+        }
+      }
     }
   }
-  return 65;
+
+  return best || evaluateCandidateSite(overworld, DEFAULT_CRASH_X, DEFAULT_CRASH_Z);
 }
 
 function buildBlackLobby(server) {
+  server.runCommandSilent(
+    `execute in minecraft:overworld run forceload add ${LOBBY_X - 8} ${LOBBY_Z - 8} ${LOBBY_X + 8} ${LOBBY_Z + 8}`
+  );
   // 外壳 13x8x13 纯黑混凝土（x:-6..6, y:289..296, z:-6..6）
   server.runCommandSilent(
-    `fill ${LOBBY_X - 6} ${LOBBY_Y - 1} ${LOBBY_Z - 6} ${LOBBY_X + 6} ${LOBBY_Y + 6} ${LOBBY_Z + 6} minecraft:black_concrete`
+    `execute in minecraft:overworld run fill ${LOBBY_X - 6} ${LOBBY_Y - 1} ${LOBBY_Z - 6} ${LOBBY_X + 6} ${LOBBY_Y + 6} ${LOBBY_Z + 6} minecraft:black_concrete`
   );
   // 掏空内部 11x6x11
   server.runCommandSilent(
-    `fill ${LOBBY_X - 5} ${LOBBY_Y} ${LOBBY_Z - 5} ${LOBBY_X + 5} ${LOBBY_Y + 5} ${LOBBY_Z + 5} minecraft:air`
+    `execute in minecraft:overworld run fill ${LOBBY_X - 5} ${LOBBY_Y} ${LOBBY_Z - 5} ${LOBBY_X + 5} ${LOBBY_Y + 5} ${LOBBY_Z + 5} minecraft:air`
   );
   // 控制台底座与微弱警戒光源（保持整体极暗压抑氛围同时看得清按钮）
-  server.runCommandSilent(`setblock ${BUTTON_X} ${LOBBY_Y} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
-  server.runCommandSilent(`setblock ${BUTTON_X} ${LOBBY_Y + 1} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
-  server.runCommandSilent(`setblock ${BUTTON_X} ${LOBBY_Y + 2} ${BUTTON_Z - 1} minecraft:soul_lantern`);
+  server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
+  server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y + 1} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
+  server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y + 2} ${BUTTON_Z - 1} minecraft:soul_lantern`);
   server.runCommandSilent(
-    `setblock ${BUTTON_X} ${BUTTON_Y} ${BUTTON_Z} minecraft:polished_blackstone_button[face=wall,facing=south]`
+    `execute in minecraft:overworld run setblock ${BUTTON_X} ${BUTTON_Y} ${BUTTON_Z} minecraft:polished_blackstone_button[face=wall,facing=south]`
   );
   server.runCommandSilent(
-    `setblock ${BUTTON_X} ${LOBBY_Y + 2} ${BUTTON_Z} minecraft:oak_wall_sign[facing=south]{front_text:{messages:['{"text":"[ 先驱者号简报 ]","color":"aqua"}','{"text":"全员到齐后","color":"white"}','{"text":"请按下方黑石按钮"}','{"text":"启动降落程序","color":"gold"}']}}`
+    `execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y + 2} ${BUTTON_Z} minecraft:oak_wall_sign[facing=south]{front_text:{messages:['{"text":"[ 先驱者号简报 ]","color":"aqua"}','{"text":"全员到齐后","color":"white"}','{"text":"请按下方黑石按钮"}','{"text":"启动降落程序","color":"gold"}']}}`
+  );
+  server.runCommandSilent(
+    `execute in minecraft:overworld run forceload remove ${LOBBY_X - 8} ${LOBBY_Z - 8} ${LOBBY_X + 8} ${LOBBY_Z + 8}`
   );
 }
 
 function buildGroundCrashSite(server, data) {
   const overworld = server.overworld();
-  const baseY = findSurfaceY(overworld, CRASH_X + 8, CRASH_Z + 7);
+  const site = findDryFlatCrashSite(overworld);
+  const crashX = site.crashX;
+  const baseY = site.baseY;
+  const crashZ = site.crashZ;
+  const monoX = site.monoX;
+  const monoY = site.monoY;
+  const monoZ = site.monoZ;
 
-  // 清理坠毁区上方障碍并垫实着陆台地基（范围 18x15，含前方安全落脚点）
+  // 强制加载施工与结构放置区域，避免区块未加载导致 place template 静默失败
   server.runCommandSilent(
-    `fill ${CRASH_X - 4} ${baseY - 4} ${CRASH_Z - 2} ${CRASH_X + 19} ${baseY - 1} ${CRASH_Z + 16} minecraft:coarse_dirt`
+    `execute in minecraft:overworld run forceload add ${crashX - 8} ${crashZ - 8} ${monoX + 16} ${crashZ + 20}`
   );
+
+  // 垫实 6 格深着陆台地基（范围 24x19，含前方安全落脚点），避免坡地边缘悬空
   server.runCommandSilent(
-    `fill ${CRASH_X - 4} ${baseY} ${CRASH_Z - 2} ${CRASH_X + 19} ${baseY + 12} ${CRASH_Z + 16} minecraft:air`
+    `execute in minecraft:overworld run fill ${crashX - 4} ${baseY - 6} ${crashZ - 2} ${crashX + 19} ${baseY - 1} ${crashZ + 16} minecraft:coarse_dirt`
   );
+  // 分两层清理上方 37 格天空空间（每层 8664 格 <= 32768 上限），防止山坡/树冠掩埋结构
+  const crashTop1 = Math.min(319, baseY + 18);
+  const crashTop2 = Math.min(319, baseY + 36);
+  server.runCommandSilent(
+    `execute in minecraft:overworld run fill ${crashX - 4} ${baseY} ${crashZ - 2} ${crashX + 19} ${crashTop1} ${crashZ + 16} minecraft:air`
+  );
+  if (crashTop2 > crashTop1) {
+    server.runCommandSilent(
+      `execute in minecraft:overworld run fill ${crashX - 4} ${crashTop1 + 1} ${crashZ - 2} ${crashX + 19} ${crashTop2} ${crashZ + 16} minecraft:air`
+    );
+  }
 
   // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表
-  server.runCommandSilent(`place template horizon:t0_escape_pod_crash ${CRASH_X} ${baseY} ${CRASH_Z}`);
   server.runCommandSilent(
-    `execute in minecraft:overworld run data merge block ${CRASH_X + 11} ${baseY + 3} ${CRASH_Z + 5} {LootTable:"horizon:chests/escape_pod"}`
+    `execute in minecraft:overworld run place template horizon:t0_escape_pod_crash ${crashX} ${baseY} ${crashZ}`
   );
   server.runCommandSilent(
-    `execute in minecraft:overworld run data merge block ${CRASH_X + 11} ${baseY + 3} ${CRASH_Z + 9} {LootTable:"horizon:chests/escape_pod"}`
+    `execute in minecraft:overworld run data merge block ${crashX + 11} ${baseY + 3} ${crashZ + 5} {LootTable:"horizon:chests/escape_pod"}`
+  );
+  server.runCommandSilent(
+    `execute in minecraft:overworld run data merge block ${crashX + 11} ${baseY + 3} ${crashZ + 9} {LootTable:"horizon:chests/escape_pod"}`
   );
 
-  // 清理舱外苏醒点 (CRASH_X - 2, baseY, CRASH_Z + 7) 并垫稳泥土底座
-  const safeX = CRASH_X - 2;
+  // 清理舱外苏醒点 (crashX - 2, baseY, crashZ + 7) 并垫稳深板岩落脚点
+  const safeX = crashX - 2;
   const safeY = baseY;
-  const safeZ = CRASH_Z + 7;
-  server.runCommandSilent(`setblock ${safeX} ${safeY - 1} ${safeZ} minecraft:cobbled_deepslate`);
-  server.runCommandSilent(`fill ${safeX - 1} ${safeY} ${safeZ - 1} ${safeX + 1} ${safeY + 2} ${safeZ + 1} minecraft:air`);
+  const safeZ = crashZ + 7;
+  server.runCommandSilent(
+    `execute in minecraft:overworld run setblock ${safeX} ${safeY - 1} ${safeZ} minecraft:cobbled_deepslate`
+  );
+  server.runCommandSilent(
+    `execute in minecraft:overworld run fill ${safeX - 1} ${safeY} ${safeZ - 1} ${safeX + 1} ${safeY + 2} ${safeZ + 1} minecraft:air`
+  );
 
-  // 在着陆舱东偏北约 28 格地平线方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
-  const monoX = CRASH_X + 28;
-  const monoZ = CRASH_Z - 2;
-  const monoY = findSurfaceY(overworld, monoX + 6, monoZ + 5);
+  // 在着陆舱东偏北约 28 格方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
   server.runCommandSilent(
-    `fill ${monoX} ${monoY - 4} ${monoZ} ${monoX + 13} ${monoY - 1} ${monoZ + 11} minecraft:deepslate`
+    `execute in minecraft:overworld run fill ${monoX} ${monoY - 6} ${monoZ} ${monoX + 13} ${monoY - 1} ${monoZ + 11} minecraft:deepslate`
   );
   server.runCommandSilent(
-    `fill ${monoX} ${monoY} ${monoZ} ${monoX + 13} ${monoY + 22} ${monoZ + 11} minecraft:air`
+    `execute in minecraft:overworld run fill ${monoX} ${monoY} ${monoZ} ${monoX + 13} ${Math.min(319, monoY + 36)} ${monoZ + 11} minecraft:air`
   );
-  server.runCommandSilent(`place template horizon:t0_monolith_149 ${monoX} ${monoY} ${monoZ}`);
+  server.runCommandSilent(
+    `execute in minecraft:overworld run place template horizon:t0_monolith_149 ${monoX} ${monoY} ${monoZ}`
+  );
   server.runCommandSilent(
     `execute in minecraft:overworld run setblock ${monoX + 2} ${monoY + 1} ${monoZ + 4} minecraft:barrel[facing=west]{LootTable:"horizon:chests/monolith_cache",CustomName:'{"text":"1:4:9 勘测样本箱","color":"aqua"}'}`
   );
 
-  data.putInt('crash_x', CRASH_X);
+  // 放置结果实机校验
+  const podOk = overworld.getBlock(crashX + 11, baseY + 3, crashZ + 5).id === 'minecraft:chest';
+  const monoOk = overworld.getBlock(monoX + 6, monoY + 5, monoZ + 5).id === 'minecraft:black_concrete';
+  console.info(
+    `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry}`
+  );
+  if (!podOk || !monoOk) {
+    console.error(
+      `[Silent Horizon Intro] Structure verification failed (podOk=${podOk}, monoOk=${monoOk}). Check whether kubejs/data/horizon/structures/t0_escape_pod_crash.nbt and t0_monolith_149.nbt exist in the modpack.`
+    );
+  }
+
+  data.putInt('crash_x', crashX);
   data.putInt('crash_y', baseY);
-  data.putInt('crash_z', CRASH_Z);
+  data.putInt('crash_z', crashZ);
   data.putInt('safe_x', safeX);
   data.putInt('safe_y', safeY);
   data.putInt('safe_z', safeZ);
   data.putInt('mono_x', monoX);
   data.putInt('mono_y', monoY);
   data.putInt('mono_z', monoZ);
+  data.putBoolean('pod_ok', podOk);
+  data.putBoolean('mono_ok', monoOk);
+
+  server.runCommandSilent(
+    `execute in minecraft:overworld run forceload remove ${crashX - 8} ${crashZ - 8} ${monoX + 16} ${crashZ + 20}`
+  );
 }
 
 function ensureIntroBuilt(server) {
@@ -320,7 +485,7 @@ ServerEvents.commandRegistry(event => {
           const data = getIntroData(ctx.source.server);
           ctx.source.sendSuccess(
             Text.of(
-              `[Horizon Intro] enabled=${INTRO_ENABLED} | mode=${INTRO_MODE} (${getActiveSceneId()}) | built=${data.getBoolean('built')} | playing=${data.getBoolean('playing')} | intro_done=${data.getBoolean('intro_done')} | safe=(${data.getInt('safe_x')},${data.getInt('safe_y')},${data.getInt('safe_z')})`
+              `[Horizon Intro] enabled=${INTRO_ENABLED} | mode=${INTRO_MODE} (${getActiveSceneId()}) | built=${data.getBoolean('built')} | playing=${data.getBoolean('playing')} | intro_done=${data.getBoolean('intro_done')} | crash=(${data.getInt('crash_x')},${data.getInt('crash_y')},${data.getInt('crash_z')}) | mono=(${data.getInt('mono_x')},${data.getInt('mono_y')},${data.getInt('mono_z')}) | safe=(${data.getInt('safe_x')},${data.getInt('safe_y')},${data.getInt('safe_z')}) | podOk=${data.getBoolean('pod_ok')} | monoOk=${data.getBoolean('mono_ok')}`
             ),
             false
           );

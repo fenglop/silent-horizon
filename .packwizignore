@@ -4,7 +4,9 @@
 .packwizignore
 README.md
 docs/
-structures/
+/structures/
+!kubejs/data/horizon/structures/
+!kubejs/data/horizon/structures/*.nbt
 **/.gitkeep
 *.mrpack
 *.zip
@@ -17,3 +19,6 @@ config/embeddium-options.json
 config/embeddium-fingerprint.json
 config/worldedit/.archive-unpack/
 ldlib/assets/mbd2/kinetic_machine/shengkong.km
+config/MouseTweaks.cfg
+config/imblocker.json
+config/lithium.properties

@@ -26,6 +26,9 @@ servers.dat
 servers.dat_old
 config/embeddium-options.json
 config/embeddium-fingerprint.json
+config/MouseTweaks.cfg
+config/imblocker.json
+config/lithium.properties
 
 # 导出压缩包与系统临时文件
 *.mrpack
