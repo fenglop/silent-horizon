@@ -6,6 +6,11 @@
 
 ## [未打标签 / dev 最新] - 2026-12-17
 
+### 2026-12-18 · 补齐 FTB XMod Compat 与封堵 Ad Astra 炼钢逃课
+- **修复任务书点击查配方与 Game Stages 桥接（#2）**：通过 Packwiz 新增 `ftb-xmod-compat`（`ftb-xmod-compat-forge-2.1.3.jar`）并同步至 `dev-server` 与本地客户端，恢复 `FTB Quests` 悬停/点击跳查配方的 `RecipeModHelper` 桥接（经 EMI `JemiRecipesGui` 接管），同时打通 `FTB Library` 与 `KubeJS Stages` 联动。
+- **封堵 Ad Astra 电力高炉廉价炼钢逃课（+3）**：在 `kubejs/server_scripts/02_era1_steel.js` 中移除 `ad_astra:alloying/steel_ingot_from_alloying_iron_ingot_and_coals`（1 铁 + 1 煤 → 1 钢），保留 T1「土法炼钢」与 T2 通用机械冶金灌注机标准炼钢路线，同时保留电力高炉其余烧炼功能。
+- **排查 ++9（FTB Chunks 小地图花屏）**：确认当前 `ftb-chunks-forge-2001.3.9` 已为最新 1.20.1 版本，待测试端实机确认触发条件后再决定采用配置调优或切换 Xaero 地图。
+
 ### 2026-12-17 · 开场轨道演播室与地面坠毁选址大合并
 - **保留新版近地轨道实机演出**：将玩家传入 `ad_astra:earth_orbit` `(10000, 200, 10000)` 演播室，加载飞船 `horizon:sh_starship_48` 与自定义深空星云背景（`earth_orbit.json` + `deep_space_nebula.png`），配合 6 引擎/爆炸实时粒子与混音音效（`04_opening_cinematic.js`、`opening_crash_live.json`）。
 - **主世界绝不刷出主船**：移除测试包里误入主世界的 `buildStarshipWreckage()`，主世界仅保留着陆舱废墟（`t0_escape_pod_crash`）与 1:4:9 黑碑（`t0_monolith_149`）。

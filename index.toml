@@ -173,6 +173,10 @@ file = "config/ftbquests/quests/data.snbt"
 hash = "110f30ece46c287cb61f54ffaa392a0982d0264a5505e05bee3e2b7eacd37292"
 
 [[files]]
+file = "config/ftbxmodcompat.snbt"
+hash = "9abe2c7f784810cac3ca71c74d02aacd5fe6861d744cb143d077a525a2b42e76"
+
+[[files]]
 file = "config/guideme.toml"
 hash = "89a3f43b3cb90476c75121fecdd5f77375e6a95bfbd7f8bb057574e70cec660c"
 
@@ -329,6 +333,10 @@ file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "4ce84f0da35036f810959086ea1043062993bf34ae704fc9cd4f1a67810090a6"
 
 [[files]]
+file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
+hash = "9e5046ac0b9f6d27945b689657835bff24310aec7b11f7461c972b514d0e0658"
+
+[[files]]
 file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
@@ -430,7 +438,7 @@ hash = "22e9fa08efb4565cdd7095f7d955019a41c485d0619d26d467a065560432c1bc"
 
 [[files]]
 file = "kubejs/server_scripts/02_era1_steel.js"
-hash = "d4dda9354dc430b7a36b8b95e886f82d359c7af94c193f431fc1498f06bd6aa8"
+hash = "5bf0ba181bea233ac287e7f4797712f13bcb0c57d2ead264d04cf261c67e8eba"
 
 [[files]]
 file = "kubejs/server_scripts/03_t1_radar_recipes.js"
@@ -555,6 +563,11 @@ metafile = true
 [[files]]
 file = "mods/ftb-teams-forge.pw.toml"
 hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
+metafile = true
+
+[[files]]
+file = "mods/ftb-xmod-compat.pw.toml"
+hash = "39e65bf3c47517cdb2f9b4b49c6632dd56db797744faaf8b1a3726b1b95aacb4"
 metafile = true
 
 [[files]]

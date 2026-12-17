@@ -7,4 +7,7 @@ ServerEvents.recipes(event => {
   )
     .heated()                                       // 门槛：工作盆下方必须有加热状态的烈焰人燃烧室
     .id('horizon:create/mixing/early_steel')        // 专属配方 ID，方便以后排查或用 Recipe Stages 上锁
+
+  // 堵死 Ad Astra 电力高炉廉价 1 铁 + 1 煤 -> 1 钢逃课配方（保留电力高炉普通电熔炉/高炉烧矿功能）
+  event.remove({ id: 'ad_astra:alloying/steel_ingot_from_alloying_iron_ingot_and_coals' })
 })
