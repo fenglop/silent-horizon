@@ -103,8 +103,14 @@ function buildGroundCrashSite(server, data) {
     `fill ${CRASH_X - 4} ${baseY} ${CRASH_Z - 2} ${CRASH_X + 19} ${baseY + 12} ${CRASH_Z + 16} minecraft:air`
   );
 
-  // 放置地面着陆舱废墟 (18x9x15)
+  // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表
   server.runCommandSilent(`place template horizon:t0_escape_pod_crash ${CRASH_X} ${baseY} ${CRASH_Z}`);
+  server.runCommandSilent(
+    `execute in minecraft:overworld run data merge block ${CRASH_X + 11} ${baseY + 3} ${CRASH_Z + 5} {LootTable:"horizon:chests/escape_pod"}`
+  );
+  server.runCommandSilent(
+    `execute in minecraft:overworld run data merge block ${CRASH_X + 11} ${baseY + 3} ${CRASH_Z + 9} {LootTable:"horizon:chests/escape_pod"}`
+  );
 
   // 清理舱外苏醒点 (CRASH_X - 2, baseY, CRASH_Z + 7) 并垫稳泥土底座
   const safeX = CRASH_X - 2;
@@ -113,7 +119,7 @@ function buildGroundCrashSite(server, data) {
   server.runCommandSilent(`setblock ${safeX} ${safeY - 1} ${safeZ} minecraft:cobbled_deepslate`);
   server.runCommandSilent(`fill ${safeX - 1} ${safeY} ${safeZ - 1} ${safeX + 1} ${safeY + 2} ${safeZ + 1} minecraft:air`);
 
-  // 在着陆舱东偏北约 28 格地平线方向放置 1:4:9 黑碑遗迹 (14x20x12)
+  // 在着陆舱东偏北约 28 格地平线方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
   const monoX = CRASH_X + 28;
   const monoZ = CRASH_Z - 2;
   const monoY = findSurfaceY(overworld, monoX + 6, monoZ + 5);
@@ -124,6 +130,9 @@ function buildGroundCrashSite(server, data) {
     `fill ${monoX} ${monoY} ${monoZ} ${monoX + 13} ${monoY + 22} ${monoZ + 11} minecraft:air`
   );
   server.runCommandSilent(`place template horizon:t0_monolith_149 ${monoX} ${monoY} ${monoZ}`);
+  server.runCommandSilent(
+    `execute in minecraft:overworld run setblock ${monoX + 2} ${monoY + 1} ${monoZ + 4} minecraft:barrel[facing=west]{LootTable:"horizon:chests/monolith_cache",CustomName:'{"text":"1:4:9 勘测样本箱","color":"aqua"}'}`
+  );
 
   data.putInt('crash_x', CRASH_X);
   data.putInt('crash_y', baseY);

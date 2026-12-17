@@ -10,7 +10,7 @@
    - 新玩家进入后自动传入高空纯黑密闭集结室（`(0, 290, 0)`，冒险模式防摔防饿），直到按下正前方 **黑石按钮** 才触发全员开演，防止联机队友尚未加载完就错过演出。
    - 若整队已经演完开场，晚进服的新队友会自动跳过小黑屋并直达地面着陆舱营地。
 2. **星空坠毁演出（Stage 2 —— 支持两种无缝模式）**：
-   - **`live_studio`（默认立即可用）**：调用 [opening_crash_live.json](file:///D:/MC-Modpack/silent-horizon/kubejs/data/horizon/cutscenes/opening_crash_live.json)，通过 `Story Cutscenes` 原生 `stage` 虚空夜空演播室加载你们自己的 [sh_starship_48.nbt](file:///D:/MC-Modpack/silent-horizon/structures/sh_starship_48.nbt)，带 `2.39:1` 电影黑边、相机抖动、闪白切镜与中文字幕。
+   - **`live_studio`（默认立即可用）**：调用 [opening_crash_live.json](file:///D:/MC-Modpack/silent-horizon/kubejs/data/horizon/cutscenes/opening_crash_live.json)，通过 `Story Cutscenes` 原生 `stage` 虚空夜空演播室加载你们自己的 [spawnpoint.nbt](file:///D:/MC-Modpack/silent-horizon/structures/spawnpoint.nbt)，带 `2.39:1` 电影黑边、相机抖动、闪白切镜与中文字幕。
    - **`watermedia_video`（最终 Replay Mod + 光影电影短片位）**：调用 [opening_crash_video.json](file:///D:/MC-Modpack/silent-horizon/kubejs/data/horizon/cutscenes/opening_crash_video.json)，由 `WATERMeDIA 3.0.4` 全屏播放 **`config/vitralcutscenes/videos/opening_crash.mp4`**。
 3. **爆炸黑屏 → 地面着陆舱第一人称苏醒（Stage 3）**：
    - 过场末尾切黑瞬间（`278 tick / ~13.9s`），服务端将全员传送至已预生成的 [t0_escape_pod_crash.nbt](file:///D:/MC-Modpack/silent-horizon/structures/t0_escape_pod_crash.nbt) 安全落点（远处地平线同步立有 [t0_monolith_149.nbt](file:///D:/MC-Modpack/silent-horizon/structures/t0_monolith_149.nbt)），触发火烟粒子与 `2.8~3.1` 秒「失明渐退 + 视线由地面缓慢抬起」的第一人称苏醒。

@@ -22,14 +22,15 @@ ServerEvents.recipes(event => {
     .id('horizon:create/mixing/monolith_fragment_fallback')
 
   // 3) T1 终局控制器：机械动力序列组装（2 轮循环）
+  //    monolith_fragment 当前为 unstackable(1)，故作为单次基底输入避免多轮机械手卡堆叠
   const inter = 'horizon:incomplete_steam_core'
   event.recipes.create.sequenced_assembly(
     ['horizon:test_radar_controller'],
-    'create:brass_casing',
+    'horizon:monolith_fragment',
     [
+      event.recipes.create.deploying(inter, [inter, 'horizon:salvaged_hull_plate']),
       event.recipes.create.deploying(inter, [inter, 'mekanism:ingot_steel']),
       event.recipes.create.deploying(inter, [inter, 'create:electron_tube']),
-      event.recipes.create.deploying(inter, [inter, 'create:copper_sheet']),
       event.recipes.create.pressing(inter, inter)
     ]
   )

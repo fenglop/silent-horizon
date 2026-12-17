@@ -130,15 +130,15 @@ hash = "9e25002574ae1b60a1367fdff1bd29c0ac75931cbef271c24975c7c377c843ed"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/res_materials.snbt"
-hash = "c8847cbb06c35cb4de4921a8b35e403fbc59a00795c7ba4c48f1d95bbb6906b3"
+hash = "8fdcc1dbe5d5f8b93eea8e4e467388846b8e94d262a1eeb8b9c2ec507d776b82"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "e98ed5ccc29161615803b976127fde9956d560ae368e806102666eafb613b940"
+hash = "2b740d6e06019ace198d296eb8c7bafd33e316a4b7d71cef27d54628d889611a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "d72477d6298bb12f2bcd642e16a189de50d1520df050596650a0c290563a6903"
+hash = "9a0163a673c72ac1a3f44d79cf417f7abb9c04be0b4d311966fc236f90430b1d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
@@ -373,12 +373,28 @@ file = "kubejs/data/horizon/cutscene_stages/sh_starship_48.nbt"
 hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
 
 [[files]]
+file = "kubejs/data/horizon/cutscene_stages/spawnpoint.nbt"
+hash = "d07bec0a04f88be54d1d4eb49ed693eec556d85feb888968957d83fecd3014e8"
+
+[[files]]
 file = "kubejs/data/horizon/cutscenes/opening_crash_live.json"
-hash = "db19980831278d4187841b61a9dd96b38a4788ff2e79f03343fdbda8ba36acce"
+hash = "3824f57adfda32cc922d97c8fff766f419eaa34c28578c666f469484f5222d1e"
 
 [[files]]
 file = "kubejs/data/horizon/cutscenes/opening_crash_video.json"
 hash = "1f71af5ada139c417d75d9650a6eb9130b7d47e8e0816a70494320d18daff6bc"
+
+[[files]]
+file = "kubejs/data/horizon/loot_tables/chests/escape_pod.json"
+hash = "eaff75fd6478ea697b6af545f4e055837b8b97f08568f9de4d946f366092ae48"
+
+[[files]]
+file = "kubejs/data/horizon/loot_tables/chests/monolith_cache.json"
+hash = "8dd9328a1016d9ca897866866e146e39fa3283a87fa037514ff140ded9110096"
+
+[[files]]
+file = "kubejs/data/mypack/loot_tables/chests/tech_cache.json"
+hash = "72962b8919ea86a5800138660a8ae5adaeb291e3d997bfca3e2606c46bfc0d13"
 
 [[files]]
 file = "kubejs/server_scripts/00_horizon_init.js"
@@ -394,11 +410,11 @@ hash = "d4dda9354dc430b7a36b8b95e886f82d359c7af94c193f431fc1498f06bd6aa8"
 
 [[files]]
 file = "kubejs/server_scripts/03_t1_radar_recipes.js"
-hash = "690835bcc0612fa94b4c4e8e4bacaf20bc325c322515d1be46e399b26f5bb0cc"
+hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "4045f8183038ab73c98160556c3cfafe840236a9a4566bc65886c2538d5436bf"
+hash = "71f3fce920228f10f7ca302542cf6d42e9619c5d6a7d916cd22165554880f5db"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"

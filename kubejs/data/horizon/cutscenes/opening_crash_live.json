@@ -1,8 +1,8 @@
 {
-  "_comment": "Silent Horizon Opening Crash (Live In-Game Stage Studio Mode) — uses structures/sh_starship_48.nbt inside Story Cutscenes virtual stage (time=18000, extend=0).",
+  "_comment": "Silent Horizon Opening Crash (Live In-Game Stage Studio Mode) — uses structures/spawnpoint.nbt (25x16x48) inside Story Cutscenes virtual stage (time=18000, extend=0).",
   "duration": 14.0,
   "stage": {
-    "id": "horizon:sh_starship_48",
+    "id": "horizon:spawnpoint",
     "time": 18000,
     "weather": "clear",
     "extend": 0,
@@ -19,54 +19,54 @@
   "camera": [
     {
       "t": 0.0,
-      "pos": [54.0, 23.0, -8.0],
-      "look_at": [24.0, 12.0, 22.0],
-      "fov": 54,
-      "ease": "in_out_sine"
-    },
-    {
-      "t": 3.4,
-      "pos": [46.0, 19.5, 5.0],
-      "look_at": [23.0, 12.0, 22.0],
+      "pos": [38.0, 19.0, 56.0],
+      "look_at": [11.5, 7.5, 23.0],
       "fov": 52,
       "ease": "in_out_sine"
     },
     {
+      "t": 3.4,
+      "pos": [34.0, 15.5, 38.0],
+      "look_at": [11.5, 7.5, 21.0],
+      "fov": 50,
+      "ease": "in_out_sine"
+    },
+    {
       "t": 3.5,
-      "pos": [-6.0, 15.0, 46.0],
-      "look_at": [12.0, 10.0, 34.0],
+      "pos": [-11.0, 11.0, 4.0],
+      "look_at": [10.0, 7.5, 14.0],
       "roll": 8,
-      "fov": 62,
+      "fov": 60,
       "cut": true
     },
     {
       "t": 7.4,
-      "pos": [-2.0, 22.0, 22.0],
-      "look_at": [22.0, 12.0, 24.0],
+      "pos": [-9.0, 16.5, 26.0],
+      "look_at": [11.5, 7.5, 23.0],
       "roll": 24,
-      "fov": 56,
+      "fov": 55,
       "ease": "linear"
     },
     {
       "t": 7.5,
-      "pos": [42.0, 2.5, -12.0],
-      "look_at": [24.0, 13.0, 22.0],
+      "pos": [24.0, 1.5, 58.0],
+      "look_at": [11.5, 7.0, 24.0],
       "roll": -14,
       "fov": 66,
       "cut": true
     },
     {
       "t": 11.8,
-      "pos": [30.0, 7.0, -2.0],
-      "look_at": [24.0, 13.0, 22.0],
+      "pos": [18.5, 5.5, 51.0],
+      "look_at": [11.5, 7.5, 23.0],
       "roll": -22,
       "fov": 60,
       "ease": "linear"
     },
     {
       "t": 14.0,
-      "pos": [30.0, 7.0, -2.0],
-      "look_at": [24.0, 13.0, 22.0],
+      "pos": [18.5, 5.5, 51.0],
+      "look_at": [11.5, 7.5, 23.0],
       "roll": -22,
       "fov": 60,
       "ease": "linear"
