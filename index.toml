@@ -333,12 +333,20 @@ file = "kubejs/README.txt"
 hash = "989f3737ae4621b8ff6730bce4cbeeee756921e7e510e0c281c8a350501d98af"
 
 [[files]]
+file = "kubejs/assets/ad_astra/planet_renderers/earth_orbit.json"
+hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
+
+[[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
 hash = "c14cc07e7b0ad146d6b962c758fdd3a3185a04bf02e4831c1d5c09cefc255a8d"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
 hash = "82a3eb62f011280feaa5857aa22bac56da55f43d2eef83181332cf4c8790a603"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
+hash = "73b37ac085ae821ae9ffe39e2b4caa2c309f78828dac3422b2184b55e2d863d6"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/incomplete_steam_core.png"
@@ -378,7 +386,7 @@ hash = "d07bec0a04f88be54d1d4eb49ed693eec556d85feb888968957d83fecd3014e8"
 
 [[files]]
 file = "kubejs/data/horizon/cutscenes/opening_crash_live.json"
-hash = "3824f57adfda32cc922d97c8fff766f419eaa34c28578c666f469484f5222d1e"
+hash = "6e35af3daa525d39d5696bbfa1585156f4dea84549f67a454db5d70e39f43a6f"
 
 [[files]]
 file = "kubejs/data/horizon/cutscenes/opening_crash_video.json"
@@ -430,7 +438,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "61ba3425716b5062f72107a99e4dc4da683a448e7fc1563d8c9dee8157febf71"
+hash = "d8618d6754f804eb7d83ce12389ee006782dc384f96c81c93a20c6eed17cb058"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"

@@ -3,6 +3,7 @@
 .gitattributes
 .packwizignore
 README.md
+CHANGELOG.md
 docs/
 /structures/
 !kubejs/data/horizon/structures/

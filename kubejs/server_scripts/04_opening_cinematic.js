@@ -3,21 +3,23 @@
  * -----------------------------------------------------------------------------
  * 测试与切换方式（改完本文件后在游戏内执行 /reload 即可生效）：
  *   1. INTRO_ENABLED = true / false       ：是否启用新人进服自动传入黑色集结小屋
- *   2. INTRO_MODE = 'live_studio'         ：默认使用 Story Cutscenes 星空演播室实机运镜（100% 游戏真实材质与光影）
+ *   2. INTRO_MODE = 'live_studio'         ：默认将飞船置于 Ad Astra 近地轨道 (ad_astra:earth_orbit) 真实演播区，
+ *                                            配合自定义深空星云贴图、18,000 颗彩色恒星、地球弧线及飞船实时粒子喷焰/爆炸，
+ *                                            以及 Ad Astra + Mekanism + CreateAddition 混音音效。
  *      INTRO_MODE = 'watermedia_video'    ：改为此项后，将自动全屏播放队友用光影+Replay Mod录制的外部 MP4：
  *                                            <游戏目录>/config/vitralcutscenes/videos/opening_crash.mp4
  *
  * 管理员 / 测试常用指令（OP 权限 2）：
  *   /horizon_intro status   —— 查看当前配置模式、建造进度、演播状态与坠毁坐标
- *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱废墟(t0_escape_pod_crash) + 1:4:9黑碑(t0_monolith_149)
+ *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱(t0_escape_pod_crash) + 黑碑(t0_monolith_149) + 轨道飞船(sh_starship_48)
  *   /horizon_intro lobby    —— 把自己传送进黑色集结小屋测试按钮触发
- *   /horizon_intro play     —— 立即为你自己触发完整开场播片并自动衔接第3阶段坠毁苏醒
+ *   /horizon_intro play     —— 立即为你自己触发完整开场播片（轨道实机粒子+音效）并自动衔接第3阶段坠毁苏醒
  *   /horizon_intro wakeup   —— 跳过播片，直接测试地面着陆舱废墟 + 火烟粒子 + 2.8秒缓慢睁眼苏醒
  *   /horizon_intro reset    —— 重置全服已演完标记，方便重复从头联机试跑
  *
  * 安全限制：
  *   - 联机防掉队：未开演前新进玩家统一进入黑色集结小屋（冒险模式+抗性/饱和保护）；开演完成后晚进队友自动直达着陆舱并切换生存模式，不会被锁在小黑屋。
- *   - 防连点/防破坏：按钮触发带播放锁保护；集结小屋与地面着陆舱仅在初次触发时放置一次。
+ *   - 轨道防护：live_studio 在 ad_astra:earth_orbit (10000, 200, 10000) 演播期间，玩家处于隐身+创造无敌+屏障托台，彻底免疫真空缺氧与虚空坠落，且远离开拓轨道空间站原点 (0, y, 0)。
  */
 
 const INTRO_ENABLED = true;
@@ -26,8 +28,9 @@ const INTRO_MODE = 'live_studio'; // 可选: 'live_studio' | 'watermedia_video'
 const SCENE_LIVE_ID = 'horizon:opening_crash_live';
 const SCENE_VIDEO_ID = 'horizon:opening_crash_video';
 const CUTSCENE_TICKS = 278; // ~13.9s：卡在 14.0s 黑屏结尾瞬间完成传送与睁眼衔接
+const PREP_TICKS = 16; // 跨维度传到 ad_astra:earth_orbit 后等客户端加载区块再开播
 
-// 黑色集结小屋（高空 y=290 避开一切地形）
+// 黑色集结小屋（主世界高空 y=290 避开一切地形）
 const LOBBY_X = 0;
 const LOBBY_Y = 290;
 const LOBBY_Z = 0;
@@ -65,6 +68,64 @@ const LIQUID_OR_MARINE_IDS = {
   'minecraft:seagrass': true,
   'minecraft:tall_seagrass': true
 };
+
+// Ad Astra 近地轨道演播室（放置 48x26x48 先驱者号，远离地球轨道原点 0,0）
+const ORBIT_DIM = 'ad_astra:earth_orbit';
+const SHIP_X = 10000;
+const SHIP_Y = 200;
+const SHIP_Z = 10000;
+const SHIP_CENTER_X = SHIP_X + 24;
+const SHIP_CENTER_Y = SHIP_Y + 13;
+const SHIP_CENTER_Z = SHIP_Z + 24;
+
+// 6 个尾部海晶灯推进口在先驱者号世界坐标里的偏移（相对 SHIP_X/Y/Z）
+const ENGINE_PORTS = [
+  [8.5, 8.5, 44.6],
+  [18.3, 9.5, 43.6],
+  [20.5, 9.5, 43.6],
+  [29.3, 9.5, 43.6],
+  [31.5, 9.5, 43.6],
+  [39.5, 8.5, 44.6],
+];
+
+function getPlayerName(player) {
+  if (!player) return '';
+  if (player.profile && player.profile.name) return String(player.profile.name);
+  if (player.username) return String(player.username);
+  return String(player.name.string);
+}
+
+function resolveCallerPlayer(ctx) {
+  try {
+    return ctx.source.player;
+  } catch (e) {
+    return null;
+  }
+}
+
+function formatError(err) {
+  if (!err) return 'Unknown error';
+  let msg = String(err);
+  try {
+    if (err.javaException) {
+      msg += ' | Java: ' + String(err.javaException);
+    }
+  } catch (ignored) {}
+  return msg;
+}
+
+function safeCommand(ctx, label, fn) {
+  try {
+    return fn();
+  } catch (err) {
+    console.error('[Silent Horizon Intro] Command error in ' + label + ': ' + formatError(err));
+    if (err && err.stack) {
+      console.error(String(err.stack));
+    }
+    ctx.source.sendFailure(Text.of('§c[Horizon Intro 异常][' + label + '] ' + String(err)));
+    return 0;
+  }
+}
 
 function getIntroData(server) {
   const root = server.persistentData;
@@ -191,15 +252,12 @@ function buildBlackLobby(server) {
   server.runCommandSilent(
     `execute in minecraft:overworld run forceload add ${LOBBY_X - 8} ${LOBBY_Z - 8} ${LOBBY_X + 8} ${LOBBY_Z + 8}`
   );
-  // 外壳 13x8x13 纯黑混凝土（x:-6..6, y:289..296, z:-6..6）
   server.runCommandSilent(
     `execute in minecraft:overworld run fill ${LOBBY_X - 6} ${LOBBY_Y - 1} ${LOBBY_Z - 6} ${LOBBY_X + 6} ${LOBBY_Y + 6} ${LOBBY_Z + 6} minecraft:black_concrete`
   );
-  // 掏空内部 11x6x11
   server.runCommandSilent(
     `execute in minecraft:overworld run fill ${LOBBY_X - 5} ${LOBBY_Y} ${LOBBY_Z - 5} ${LOBBY_X + 5} ${LOBBY_Y + 5} ${LOBBY_Z + 5} minecraft:air`
   );
-  // 控制台底座与微弱警戒光源（保持整体极暗压抑氛围同时看得清按钮）
   server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
   server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y + 1} ${BUTTON_Z - 1} minecraft:polished_blackstone`);
   server.runCommandSilent(`execute in minecraft:overworld run setblock ${BUTTON_X} ${LOBBY_Y + 2} ${BUTTON_Z - 1} minecraft:soul_lantern`);
@@ -245,7 +303,7 @@ function buildGroundCrashSite(server, data) {
     );
   }
 
-  // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表
+  // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表（主世界绝不生成主船 sh_starship_48）
   server.runCommandSilent(
     `execute in minecraft:overworld run place template horizon:t0_escape_pod_crash ${crashX} ${baseY} ${crashZ}`
   );
@@ -267,7 +325,7 @@ function buildGroundCrashSite(server, data) {
     `execute in minecraft:overworld run fill ${safeX - 1} ${safeY} ${safeZ - 1} ${safeX + 1} ${safeY + 2} ${safeZ + 1} minecraft:air`
   );
 
-  // 在着陆舱东偏北约 28 格方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
+  // 在着陆舱东偏北约 28 格地平线方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
   server.runCommandSilent(
     `execute in minecraft:overworld run fill ${monoX} ${monoY - 6} ${monoZ} ${monoX + 13} ${monoY - 1} ${monoZ + 11} minecraft:deepslate`
   );
@@ -310,23 +368,125 @@ function buildGroundCrashSite(server, data) {
   );
 }
 
+function buildOrbitStudio(server, data) {
+  // 清空轨道演播区、铺隐藏屏障观演托台，并放置真实先驱者号 sh_starship_48
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload add ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run fill ${SHIP_CENTER_X - 2} 155 ${SHIP_CENTER_Z - 2} ${SHIP_CENTER_X + 2} 155 ${SHIP_CENTER_Z + 2} minecraft:barrier`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run fill ${SHIP_X - 1} ${SHIP_Y - 1} ${SHIP_Z - 1} ${SHIP_X + 48} ${SHIP_Y + 27} ${SHIP_Z + 48} minecraft:air`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run place template horizon:sh_starship_48 ${SHIP_X} ${SHIP_Y} ${SHIP_Z}`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload remove ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
+  data.putBoolean('orbit_built', true);
+}
+
 function ensureIntroBuilt(server) {
   const data = getIntroData(server);
-  if (data.getBoolean('built')) return data;
-  buildBlackLobby(server);
-  buildGroundCrashSite(server, data);
-  data.putBoolean('built', true);
-  console.info('[Silent Horizon Intro] Black assembly lobby and ground crash site built.');
+  if (!data.getBoolean('built')) {
+    buildBlackLobby(server);
+    buildGroundCrashSite(server, data);
+    data.putBoolean('built', true);
+    console.info('[Silent Horizon Intro] Black assembly lobby and ground crash site built.');
+  }
+  if (!data.getBoolean('orbit_built')) {
+    buildOrbitStudio(server, data);
+    console.info('[Silent Horizon Intro] Orbital starship studio built in ad_astra:earth_orbit.');
+  }
   return data;
 }
 
 function sendPlayerToLobby(server, player) {
-  const name = player.username;
+  const name = getPlayerName(player);
   server.runCommandSilent(`execute in minecraft:overworld run tp ${name} ${LOBBY_X + 0.5} ${LOBBY_Y} ${LOBBY_Z + 2.5} 180 0`);
   server.runCommandSilent(`gamemode adventure ${name}`);
   server.runCommandSilent(`effect give ${name} minecraft:resistance 300 4 true`);
   server.runCommandSilent(`effect give ${name} minecraft:saturation 300 4 true`);
   player.tell('§b[ 先驱者号 // 集结舱 ] §7等待全员就位，按下前方 §f黑石按钮 §7即可触发开场坠毁演出。');
+}
+
+function spawnStarshipCutsceneParticles(server) {
+  // 14 秒实时太空特效演出（每 3 tick 一帧，精准对齐 0-3.5s / 3.5-7.5s / 7.5-11.8s 三个镜头）
+  for (let tick = 0; tick <= 236; tick += 3) {
+    ((t) => {
+      server.scheduleInTicks(t, () => {
+        // 阶段 1 (0 - 3.5s, tick 0..69)：全引擎稳定青焰喷射 + 2.75s 1:4:9 异常高压电弧
+        if (t < 70) {
+          for (let i = 0; i < ENGINE_PORTS.length; i++) {
+            const p = ENGINE_PORTS[i];
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run particle minecraft:soul_fire_flame ${SHIP_X + p[0]} ${SHIP_Y + p[1]} ${SHIP_Z + p[2] + 1.5} 0.35 0.35 1.8 0.04 6 force`
+            );
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run particle minecraft:end_rod ${SHIP_X + p[0]} ${SHIP_Y + p[1]} ${SHIP_Z + p[2] + 2.2} 0.25 0.25 2.4 0.03 3 force`
+            );
+          }
+          if (t >= 54) {
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run particle minecraft:electric_spark ${SHIP_X + 12} ${SHIP_Y + 10} ${SHIP_Z + 32} 6.0 3.0 6.0 0.25 24 force`
+            );
+            if (t === 57 || t === 63) {
+              server.runCommandSilent(
+                `execute in ${ORBIT_DIM} run particle minecraft:flash ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 0 0 0 0 1 force`
+              );
+            }
+          }
+          return;
+        }
+
+        // 阶段 2 (3.5 - 7.5s, tick 70..149)：左舷推进器爆裂起火、熔岩火星与滚滚浓烟拖尾
+        if (t < 150) {
+          if (t === 72) {
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run particle minecraft:explosion_emitter ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 2.0 1.5 2.0 0 4 force`
+            );
+          }
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 10} ${SHIP_Y + 9.5} ${SHIP_Z + 37} 1.8 1.5 3.8 0.08 26 force`
+          );
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:lava ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 1.5 1.2 2.5 0.1 8 force`
+          );
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:large_smoke ${SHIP_X + 10} ${SHIP_Y + 11} ${SHIP_Z + 40} 2.2 1.8 4.8 0.06 18 force`
+          );
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:campfire_cosy_smoke ${SHIP_X + 10} ${SHIP_Y + 11.5} ${SHIP_Z + 42} 2.5 2.0 5.5 0.04 12 force`
+          );
+          // 其余未损坏引擎不稳定闪烁喷射
+          for (let i = 1; i < ENGINE_PORTS.length; i++) {
+            const p = ENGINE_PORTS[i];
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run particle minecraft:soul_fire_flame ${SHIP_X + p[0]} ${SHIP_Y + p[1]} ${SHIP_Z + p[2] + 1.5} 0.45 0.45 2.2 0.06 5 force`
+            );
+          }
+          return;
+        }
+
+        // 阶段 3 (7.5 - 11.8s, tick 150..236)：卡门线再入大气，全舰艏与双翼裹挟烈焰等离子冲击
+        server.runCommandSilent(
+          `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 24} ${SHIP_Y + 11} ${SHIP_Z + 3} 8.0 4.0 3.0 0.18 42 force`
+        );
+        server.runCommandSilent(
+          `execute in ${ORBIT_DIM} run particle minecraft:soul_fire_flame ${SHIP_X + 24} ${SHIP_Y + 10} ${SHIP_Z + 1} 6.0 3.0 2.0 0.15 16 force`
+        );
+        server.runCommandSilent(
+          `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 10} ${SHIP_Y + 9.5} ${SHIP_Z + 30} 3.0 2.0 6.0 0.12 24 force`
+        );
+        server.runCommandSilent(
+          `execute in ${ORBIT_DIM} run particle minecraft:large_smoke ${SHIP_X + 24} ${SHIP_Y + 14} ${SHIP_Z + 22} 9.0 4.5 14.0 0.12 26 force`
+        );
+        server.runCommandSilent(
+          `execute in ${ORBIT_DIM} run particle minecraft:ash ${SHIP_X + 24} ${SHIP_Y + 12} ${SHIP_Z + 12} 14.0 8.0 18.0 0.25 40 force`
+        );
+        if (t >= 234) {
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:explosion_emitter ${SHIP_X + 24} ${SHIP_Y + 12} ${SHIP_Z + 8} 6.0 3.0 6.0 0 6 force`
+          );
+          server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run particle minecraft:flash ${SHIP_X + 24} ${SHIP_Y + 12} ${SHIP_Z + 5} 0 0 0 0 1 force`
+          );
+        }
+      });
+    })(tick);
+  }
 }
 
 function spawnCrashWreckageParticles(server, cx, cy, cz) {
@@ -354,39 +514,36 @@ function executeWakeupForTargets(server, targetNames) {
   const cy = data.getInt('crash_y');
   const cz = data.getInt('crash_z');
 
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload remove ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
   server.runCommandSilent(`setworldspawn ${Math.floor(safeX)} ${Math.floor(safeY)} ${Math.floor(safeZ)}`);
 
-  // 先在地面铺好火焰与浓烟粒子
   spawnCrashWreckageParticles(server, cx, cy, cz);
 
-  // 传送至着陆舱废墟外：初始低头 62° 面向冒烟着陆舱 (yaw=-90)，随后 2.5~3 秒缓慢睁眼仰起
   targetNames.forEach(name => {
+    server.runCommandSilent(`effect clear ${name} minecraft:invisibility`);
+    server.runCommandSilent(`effect clear ${name} minecraft:resistance`);
     server.runCommandSilent(`execute in minecraft:overworld run tp ${name} ${safeX} ${safeY} ${safeZ} -90 62`);
     server.runCommandSilent(`spawnpoint ${name} ${Math.floor(safeX)} ${Math.floor(safeY)} ${Math.floor(safeZ)}`);
     server.runCommandSilent(`gamemode survival ${name}`);
-    server.runCommandSilent(`effect clear ${name} minecraft:resistance`);
     server.runCommandSilent(`effect give ${name} minecraft:blindness 3 0 true`);
     server.runCommandSilent(`effect give ${name} minecraft:slowness 3 3 true`);
     server.runCommandSilent(`playsound minecraft:entity.player.hurt master ${name} ${safeX} ${safeY} ${safeZ} 0.45 0.7`);
     server.runCommandSilent(`title ${name} actionbar {"text":"[ 应急维生舱 // 冲击缓冲完成 · 生命体征恢复中... ]","color":"aqua"}`);
   });
 
-  // 1.1s：微弱抬眼（俯角 62° -> 32°）
   server.scheduleInTicks(22, () => {
     targetNames.forEach(name => {
       server.runCommandSilent(`execute in minecraft:overworld run tp ${name} ${safeX} ${safeY} ${safeZ} -88 32`);
-      server.runCommandSilent(`playsound minecraft:block.beacon.ambient master ${name} ${safeX} ${safeY} ${safeZ} 0.35 0.6`);
+      server.runCommandSilent(`playsound ad_astra:oxygen_intake master ${name} ${safeX} ${safeY} ${safeZ} 0.45 0.9`);
     });
   });
 
-  // 2.2s：失明渐退，平视着陆舱废墟与远方黑碑方向（俯角 32° -> 8°）
   server.scheduleInTicks(44, () => {
     targetNames.forEach(name => {
       server.runCommandSilent(`execute in minecraft:overworld run tp ${name} ${safeX} ${safeY} ${safeZ} -84 8`);
     });
   });
 
-  // 3.1s：完全恢复第一人称控制，标定玩家已苏醒
   server.scheduleInTicks(62, () => {
     targetNames.forEach(name => {
       const p = server.getPlayer(name);
@@ -405,23 +562,65 @@ function triggerCutsceneSequence(server, targetNames, modeOverride) {
   const data = ensureIntroBuilt(server);
   if (targetNames.length === 0) return;
 
+  const activeMode = modeOverride || INTRO_MODE;
   data.putBoolean('playing', true);
-  const sceneId = getActiveSceneId(modeOverride);
+  console.info(`[Silent Horizon Intro] Triggering cutscene mode=${activeMode}, targets=${targetNames.join(',')}`);
 
-  targetNames.forEach(name => {
-    server.runCommandSilent(`cutscene play ${name} ${sceneId}`);
-  });
-
-  // 播片结尾黑屏瞬间无缝切换至地面着陆舱第一人称苏醒
-  server.scheduleInTicks(CUTSCENE_TICKS, () => {
-    executeWakeupForTargets(server, targetNames);
-  });
+  if (activeMode === 'watermedia_video') {
+    targetNames.forEach(name => {
+      const ok = server.runCommandSilent(`cutscene play ${name} ${SCENE_VIDEO_ID}`);
+      console.info(`[Silent Horizon Intro] cutscene play ${SCENE_VIDEO_ID} for ${name} -> ${ok}`);
+      if (ok === 0) {
+        console.warn(`[Silent Horizon Intro] cutscene play ${SCENE_VIDEO_ID} failed for ${name}`);
+      }
+    });
+    server.scheduleInTicks(CUTSCENE_TICKS, () => {
+      try {
+        executeWakeupForTargets(server, targetNames);
+      } catch (err) {
+        console.error('[Silent Horizon Intro] Scheduled wakeup error (video): ' + formatError(err));
+      }
+    });
+  } else {
+    // 实机轨道演播室模式：先短暂失明遮罩并加载区块 -> 传至地球轨道 -> 16 tick 等客户端加载维度后以飞船中心坐标锚定播片 + 粒子演出
+    server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload add ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
+    targetNames.forEach(name => {
+      server.runCommandSilent(`effect give ${name} minecraft:blindness 2 0 true`);
+      server.runCommandSilent(`gamemode creative ${name}`);
+      server.runCommandSilent(`effect give ${name} minecraft:invisibility 22 0 true`);
+      server.runCommandSilent(`execute in ${ORBIT_DIM} run tp ${name} ${SHIP_CENTER_X + 0.5} 156 ${SHIP_CENTER_Z + 0.5} 0 0`);
+    });
+    server.scheduleInTicks(PREP_TICKS, () => {
+      try {
+        targetNames.forEach(name => {
+          server.runCommandSilent(`effect clear ${name} minecraft:blindness`);
+          const ok = server.runCommandSilent(
+            `execute in ${ORBIT_DIM} run cutscene play ${name} ${SCENE_LIVE_ID} ${SHIP_CENTER_X} ${SHIP_CENTER_Y} ${SHIP_CENTER_Z}`
+          );
+          console.info(`[Silent Horizon Intro] cutscene play ${SCENE_LIVE_ID} for ${name} -> ${ok}`);
+          if (ok === 0) {
+            console.warn(`[Silent Horizon Intro] cutscene play ${SCENE_LIVE_ID} failed for ${name}`);
+          }
+        });
+        spawnStarshipCutsceneParticles(server);
+      } catch (err) {
+        console.error('[Silent Horizon Intro] Scheduled orbit cutscene error: ' + formatError(err));
+      }
+    });
+    server.scheduleInTicks(PREP_TICKS + CUTSCENE_TICKS, () => {
+      try {
+        executeWakeupForTargets(server, targetNames);
+      } catch (err) {
+        console.error('[Silent Horizon Intro] Scheduled wakeup error (live): ' + formatError(err));
+      }
+    });
+  }
 }
 
-// 玩家首次进服分流：开演前入黑色集结小屋；开演完成后晚进队友直接安全唤醒在地面
 PlayerEvents.loggedIn(event => {
   if (!INTRO_ENABLED) return;
   const { player, server } = event;
+  const pName = getPlayerName(player);
   const pData = player.persistentData;
   if (pData.getBoolean('horizon_woken')) return;
 
@@ -433,8 +632,8 @@ PlayerEvents.loggedIn(event => {
       const safeX = data.getInt('safe_x') + 0.5;
       const safeY = data.getInt('safe_y');
       const safeZ = data.getInt('safe_z') + 0.5;
-      server.runCommandSilent(`execute in minecraft:overworld run tp ${player.username} ${safeX} ${safeY} ${safeZ} -84 8`);
-      server.runCommandSilent(`gamemode survival ${player.username}`);
+      server.runCommandSilent(`execute in minecraft:overworld run tp ${pName} ${safeX} ${safeY} ${safeZ} -84 8`);
+      server.runCommandSilent(`gamemode survival ${pName}`);
       player.tell('§b[ 应急维生舱 ] §7队伍已完成迫降，你已直接空降至着陆舱营地。');
     } else {
       sendPlayerToLobby(server, player);
@@ -442,7 +641,6 @@ PlayerEvents.loggedIn(event => {
   });
 });
 
-// 点击黑色集结小屋内的黑石按钮触发全员开场播片
 BlockEvents.rightClicked('minecraft:polished_blackstone_button', event => {
   if (!INTRO_ENABLED) return;
   const { block, level, server, player } = event;
@@ -462,18 +660,17 @@ BlockEvents.rightClicked('minecraft:polished_blackstone_button', event => {
       const dy = p.y - LOBBY_Y;
       const dz = p.z - LOBBY_Z;
       if (dx * dx + dy * dy + dz * dz <= 20 * 20) {
-        targets.push(p.username);
+        targets.push(getPlayerName(p));
       }
     }
   });
   if (targets.length === 0) {
-    targets.push(player.username);
+    targets.push(getPlayerName(player));
   }
 
   triggerCutsceneSequence(server, targets);
 });
 
-// 注册 /horizon_intro 测试与运维指令
 ServerEvents.commandRegistry(event => {
   const { commands: Commands, arguments: Arguments } = event;
 
@@ -481,75 +678,139 @@ ServerEvents.commandRegistry(event => {
     Commands.literal('horizon_intro')
       .requires(src => src.hasPermission(2))
       .then(
-        Commands.literal('status').executes(ctx => {
-          const data = getIntroData(ctx.source.server);
-          ctx.source.sendSuccess(
-            Text.of(
-              `[Horizon Intro] enabled=${INTRO_ENABLED} | mode=${INTRO_MODE} (${getActiveSceneId()}) | built=${data.getBoolean('built')} | playing=${data.getBoolean('playing')} | intro_done=${data.getBoolean('intro_done')} | crash=(${data.getInt('crash_x')},${data.getInt('crash_y')},${data.getInt('crash_z')}) | mono=(${data.getInt('mono_x')},${data.getInt('mono_y')},${data.getInt('mono_z')}) | safe=(${data.getInt('safe_x')},${data.getInt('safe_y')},${data.getInt('safe_z')}) | podOk=${data.getBoolean('pod_ok')} | monoOk=${data.getBoolean('mono_ok')}`
-            ),
-            false
-          );
-          return 1;
-        })
+        Commands.literal('status').executes(ctx =>
+          safeCommand(ctx, 'status', () => {
+            const data = getIntroData(ctx.source.server);
+            ctx.source.sendSuccess(
+              Text.of(
+                `[Horizon Intro] enabled=${INTRO_ENABLED} | mode=${INTRO_MODE} (${getActiveSceneId()}) | built=${data.getBoolean('built')} | orbit=${data.getBoolean('orbit_built')} | playing=${data.getBoolean('playing')} | intro_done=${data.getBoolean('intro_done')} | crash=(${data.getInt('crash_x')},${data.getInt('crash_y')},${data.getInt('crash_z')}) | mono=(${data.getInt('mono_x')},${data.getInt('mono_y')},${data.getInt('mono_z')}) | safe=(${data.getInt('safe_x')},${data.getInt('safe_y')},${data.getInt('safe_z')}) | podOk=${data.getBoolean('pod_ok')} | monoOk=${data.getBoolean('mono_ok')}`
+              ),
+              false
+            );
+            return 1;
+          })
+        )
       )
       .then(
-        Commands.literal('build').executes(ctx => {
-          const server = ctx.source.server;
-          const data = getIntroData(server);
-          buildBlackLobby(server);
-          buildGroundCrashSite(server, data);
-          data.putBoolean('built', true);
-          ctx.source.sendSuccess(
-            Text.of(
-              `[Horizon Intro] 已建造黑色集结小屋(${LOBBY_X},${LOBBY_Y},${LOBBY_Z})、着陆舱(${data.getInt('crash_x')},${data.getInt('crash_y')},${data.getInt('crash_z')})与1:4:9黑碑(${data.getInt('mono_x')},${data.getInt('mono_y')},${data.getInt('mono_z')})。`
-            ),
-            false
-          );
-          return 1;
-        })
+        Commands.literal('build').executes(ctx =>
+          safeCommand(ctx, 'build', () => {
+            const server = ctx.source.server;
+            const data = getIntroData(server);
+            buildBlackLobby(server);
+            buildGroundCrashSite(server, data);
+            buildOrbitStudio(server, data);
+            data.putBoolean('built', true);
+            ctx.source.sendSuccess(
+              Text.of(
+                `[Horizon Intro] 已建造黑色集结小屋(${LOBBY_X},${LOBBY_Y},${LOBBY_Z})、轨道演播飞船(${ORBIT_DIM} ${SHIP_X},${SHIP_Y},${SHIP_Z})、着陆舱(${data.getInt('crash_x')},${data.getInt('crash_y')},${data.getInt('crash_z')})与黑碑(${data.getInt('mono_x')},${data.getInt('mono_y')},${data.getInt('mono_z')})。`
+              ),
+              false
+            );
+            return 1;
+          })
+        )
       )
       .then(
-        Commands.literal('lobby').executes(ctx => {
-          const p = ctx.source.playerOrException;
-          ensureIntroBuilt(ctx.source.server);
-          sendPlayerToLobby(ctx.source.server, p);
-          return 1;
-        })
+        Commands.literal('lobby').executes(ctx =>
+          safeCommand(ctx, 'lobby', () => {
+            const p = resolveCallerPlayer(ctx);
+            if (!p) {
+              ctx.source.sendFailure(Text.of('[Horizon Intro] 该子命令需由游戏内玩家执行。'));
+              return 0;
+            }
+            ensureIntroBuilt(ctx.source.server);
+            sendPlayerToLobby(ctx.source.server, p);
+            return 1;
+          })
+        )
       )
       .then(
         Commands.literal('play')
-          .executes(ctx => {
-            const p = ctx.source.playerOrException;
-            triggerCutsceneSequence(ctx.source.server, [p.username]);
-            return 1;
-          })
-          .then(
-            Commands.argument('mode', Arguments.WORD.create(event)).executes(ctx => {
-              const p = ctx.source.playerOrException;
-              const modeArg = Arguments.WORD.getResult(ctx, 'mode');
-              const mapped = modeArg === 'video' ? 'watermedia_video' : 'live_studio';
-              triggerCutsceneSequence(ctx.source.server, [p.username], mapped);
+          .executes(ctx =>
+            safeCommand(ctx, 'play', () => {
+              const p = resolveCallerPlayer(ctx);
+              if (!p) {
+                ctx.source.sendFailure(Text.of('[Horizon Intro] 该子命令需由游戏内玩家执行。'));
+                return 0;
+              }
+              triggerCutsceneSequence(ctx.source.server, [getPlayerName(p)]);
               return 1;
             })
           )
+          .then(
+            Commands.argument('mode', Arguments.WORD.create(event)).executes(ctx =>
+              safeCommand(ctx, 'play <mode>', () => {
+                const p = resolveCallerPlayer(ctx);
+                if (!p) {
+                  ctx.source.sendFailure(Text.of('[Horizon Intro] 该子命令需由游戏内玩家执行。'));
+                  return 0;
+                }
+                const modeArg = Arguments.WORD.getResult(ctx, 'mode');
+                const mapped = modeArg === 'video' ? 'watermedia_video' : 'live_studio';
+                triggerCutsceneSequence(ctx.source.server, [getPlayerName(p)], mapped);
+                return 1;
+              })
+            )
+          )
       )
       .then(
-        Commands.literal('wakeup').executes(ctx => {
-          const p = ctx.source.playerOrException;
-          executeWakeupForTargets(ctx.source.server, [p.username]);
-          return 1;
-        })
+        Commands.literal('wakeup').executes(ctx =>
+          safeCommand(ctx, 'wakeup', () => {
+            const p = resolveCallerPlayer(ctx);
+            if (!p) {
+              ctx.source.sendFailure(Text.of('[Horizon Intro] 该子命令需由游戏内玩家执行。'));
+              return 0;
+            }
+            executeWakeupForTargets(ctx.source.server, [getPlayerName(p)]);
+            return 1;
+          })
+        )
       )
       .then(
-        Commands.literal('reset').executes(ctx => {
-          const server = ctx.source.server;
-          const data = getIntroData(server);
-          data.putBoolean('intro_done', false);
-          data.putBoolean('playing', false);
-          server.players.forEach(p => p.persistentData.putBoolean('horizon_woken', false));
-          ctx.source.sendSuccess(Text.of('[Horizon Intro] 已重置首开演播状态。'), false);
-          return 1;
-        })
+        Commands.literal('reset').executes(ctx =>
+          safeCommand(ctx, 'reset', () => {
+            const server = ctx.source.server;
+            const data = getIntroData(server);
+            data.putBoolean('intro_done', false);
+            data.putBoolean('playing', false);
+            server.players.forEach(p => p.persistentData.putBoolean('horizon_woken', false));
+            ctx.source.sendSuccess(Text.of('[Horizon Intro] 已重置首开演播状态。'), false);
+            return 1;
+          })
+        )
+      )
+      .then(
+        Commands.literal('selftest').executes(ctx =>
+          safeCommand(ctx, 'selftest', () => {
+            const server = ctx.source.server;
+            ensureIntroBuilt(server);
+            server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run forceload add ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`
+            );
+            const ok = server.runCommandSilent(
+              `execute in ${ORBIT_DIM} run cutscene play @a ${SCENE_LIVE_ID} ${SHIP_CENTER_X} ${SHIP_CENTER_Y} ${SHIP_CENTER_Z}`
+            );
+            let scheduledOk = false;
+            server.scheduleInTicks(PREP_TICKS, () => {
+              try {
+                scheduledOk = true;
+                server.runCommandSilent(
+                  `execute in ${ORBIT_DIM} run forceload remove ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`
+                );
+                console.info(
+                  `[Silent Horizon Intro] selftest scheduled callback passed (scheduledOk=${scheduledOk}, cutsceneCmdRet=${ok}).`
+                );
+              } catch (err) {
+                console.error('[Silent Horizon Intro] selftest scheduled callback error: ' + formatError(err));
+              }
+            });
+            ctx.source.sendSuccess(
+              Text.of(`[Horizon Intro] selftest executed cleanly (cutsceneCmdRet=${ok}, scheduled PREP_TICKS=${PREP_TICKS}).`),
+              false
+            );
+            return 1;
+          })
+        )
       )
   );
 });
