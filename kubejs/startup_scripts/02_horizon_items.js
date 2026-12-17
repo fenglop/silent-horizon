@@ -23,4 +23,11 @@ StartupEvents.registry('item', event => {
     .rarity('rare')
     .glow(true)
     .tooltip('§b从近地轨道背景噪点中分离出的首个规律脉冲记录')
+
+  // 5. T2 电子工业过渡件（串联 AE2 赛特斯硅与机械动力冲压，替代基础控制电路原先消耗的锇锭）
+  event.create('horizon:silicon_substrate')
+    .maxStackSize(64)
+    .rarity('uncommon')
+    .tooltip('§7经赛特斯硅与铜板压合的原型微电路基板')
+    .tag('horizon:era2_materials')
 })

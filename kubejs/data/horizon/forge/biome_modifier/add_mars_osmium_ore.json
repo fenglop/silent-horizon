@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "ad_astra:martian_wastelands",
+    "ad_astra:martian_canyon_creek",
+    "ad_astra:martian_polar_caps"
+  ],
+  "features": [
+    "horizon:mars_osmium_ore"
+  ],
+  "step": "underground_ores"
+}

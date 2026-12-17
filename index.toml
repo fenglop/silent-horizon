@@ -42,7 +42,7 @@ hash = "c9bac7a9ff512efaf495ce5d89299a5c6533cecae11d3c87c9bc2a28595db77e"
 
 [[files]]
 file = "config/Mekanism/world.toml"
-hash = "544ac46d6c31a23a028f6b871ff187fdf13aae57050c5d8b7dac3be5e10353b3"
+hash = "6eceb99c95f3c13bb9c8eec1841eecab85fe26a408d989c4ced11cd609c1d95a"
 
 [[files]]
 file = "config/ad_astra-client.jsonc"
@@ -130,7 +130,7 @@ hash = "9e25002574ae1b60a1367fdff1bd29c0ac75931cbef271c24975c7c377c843ed"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/res_materials.snbt"
-hash = "8fdcc1dbe5d5f8b93eea8e4e467388846b8e94d262a1eeb8b9c2ec507d776b82"
+hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
@@ -142,7 +142,7 @@ hash = "9a0163a673c72ac1a3f44d79cf417f7abb9c04be0b4d311966fc236f90430b1d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "697b4ad213b1a1260b24514f81c1a7c2619b15b04672163619a0af68a1d9eccc"
+hash = "41541dcc5cd0549c473a9af140975e20b6f0c65cbf5b379fcf6a13bb3406c06f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
@@ -226,7 +226,7 @@ hash = "2e5119684366f75bc8a6df871381c6094a812cadd0d5ed0547405b5f1353f9e1"
 
 [[files]]
 file = "config/jei/client/recipe-category-sort-order.ini"
-hash = "4605d667dcac067e14382ec555fe425b7c40b70a3bb62ebfce4ddf22b71a72df"
+hash = "28944a9df82e38fdd42a635d718745a9dd15cc21a20b6bd727557e7b2c597eb0"
 
 [[files]]
 file = "config/jei/server/world/default/jei-server.ini"
@@ -346,11 +346,11 @@ hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "c14cc07e7b0ad146d6b962c758fdd3a3185a04bf02e4831c1d5c09cefc255a8d"
+hash = "379c6416175454d8d620a780e4d0b6f040ab5a3f95b692919888fca8014a8d56"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "82a3eb62f011280feaa5857aa22bac56da55f43d2eef83181332cf4c8790a603"
+hash = "c6e579d264803b997ca167361caab795df072f09f61f9df187ba57c87dc58008"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
@@ -367,6 +367,10 @@ hash = "e75e44a5d1a071ce7dcf62ccac897419749367601ce052d70caafc80bc1b1a05"
 [[files]]
 file = "kubejs/assets/horizon/textures/item/salvaged_hull_plate.png"
 hash = "05ccca6e7efba261e5e87868535302fd0310aa4baf99ce8665bfe5fa920efc2d"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/silicon_substrate.png"
+hash = "5f60c2d76dd362f551419ee093fc2a78351499341fb28c7b74950a52d2397509"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t1_signal_decoded_core.png"
@@ -401,6 +405,10 @@ file = "kubejs/data/horizon/cutscenes/opening_crash_video.json"
 hash = "1f71af5ada139c417d75d9650a6eb9130b7d47e8e0816a70494320d18daff6bc"
 
 [[files]]
+file = "kubejs/data/horizon/forge/biome_modifier/add_mars_osmium_ore.json"
+hash = "c4f71de2101c6ea1a14b1b65da0daebc03663253d394a9c23bae3bcb33e85a97"
+
+[[files]]
 file = "kubejs/data/horizon/loot_tables/chests/escape_pod.json"
 hash = "eaff75fd6478ea697b6af545f4e055837b8b97f08568f9de4d946f366092ae48"
 
@@ -423,6 +431,14 @@ hash = "3e46d01325a5d921668535f5fea60b803d60abb96e3983f0dc0b8b801545d838"
 [[files]]
 file = "kubejs/data/horizon/structures/t0_monolith_149.nbt"
 hash = "f57c913edf895e339cecb46bac4fd188e45604665b5c886c8830f506aedcdf60"
+
+[[files]]
+file = "kubejs/data/horizon/worldgen/configured_feature/mars_osmium_ore.json"
+hash = "b671d9d71a9e0c7ee3ebbe4816af09bc8f59787d064e36a38c946590cf03f5fe"
+
+[[files]]
+file = "kubejs/data/horizon/worldgen/placed_feature/mars_osmium_ore.json"
+hash = "7e698ec8c440e0a92e1572068a367d7a8683324ba4eb453d037bde92e3675e73"
 
 [[files]]
 file = "kubejs/data/mypack/loot_tables/chests/tech_cache.json"
@@ -449,6 +465,10 @@ file = "kubejs/server_scripts/04_opening_cinematic.js"
 hash = "d8618d6754f804eb7d83ce12389ee006782dc384f96c81c93a20c6eed17cb058"
 
 [[files]]
+file = "kubejs/server_scripts/05_t2_silicon_osmium_gate.js"
+hash = "926eb5930937beab6d391f92564f45280b7289dae5de6b3a159224b5e6c8c2e1"
+
+[[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
 hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"
 
@@ -458,7 +478,7 @@ hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
 
 [[files]]
 file = "kubejs/startup_scripts/02_horizon_items.js"
-hash = "2be5c79ee21159388510fa79ff5d1eb048aab0c15ffa278267fd7d05879fd134"
+hash = "2de8fe537b1596aa28920bbf3d198423a1b43b6a2802608662159289465d0923"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
