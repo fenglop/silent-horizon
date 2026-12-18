@@ -27,6 +27,12 @@
 					xp: 15
 				}
 				{
+					exclude_from_claim_all: true
+					id: "00000000000020A1"
+					table_id: 36865L
+					type: "choice"
+				}
+				{
 					auto: "enabled"
 					description: "生命维持系统在线，工程协议已接管。"
 					id: "0000000000002003"
@@ -57,11 +63,19 @@
 			]
 			id: "0000000000002005"
 			optional: true
-			rewards: [{
-				id: "0000000000002006"
-				type: "xp"
-				xp: 20
-			}]
+			rewards: [
+				{
+					id: "0000000000002006"
+					type: "xp"
+					xp: 20
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000020A2"
+					table_id: 36865L
+					type: "random"
+				}
+			]
 			subtitle: "着陆舱废墟回收 / 保底合成"
 			tasks: [{
 				id: "0000000000002007"
@@ -83,11 +97,19 @@
 			]
 			id: "000000000000200F"
 			optional: true
-			rewards: [{
-				id: "0000000000002010"
-				type: "xp"
-				xp: 40
-			}]
+			rewards: [
+				{
+					id: "0000000000002010"
+					type: "xp"
+					xp: 40
+				}
+				{
+					count: 2
+					id: "00000000000020A3"
+					item: "minecraft:obsidian"
+					type: "item"
+				}
+			]
 			shape: "diamond"
 			subtitle: "1:4:9 异常样本 / 保底制备"
 			tasks: [{
@@ -102,16 +124,24 @@
 		{
 			dependencies: ["0000000000002001"]
 			description: [
-				"&b[协议终端 // 基础冶金]&r 建立原始高炉/熔炉，提炼首批可用铁锭。"
+				"&b[协议终端 // 基础冶金]&r 建立原始熔炉并提炼首批可用铁锭。"
 				""
 				"&e[工程指引]&r 除了制作工具与铁桶外，后续 T1 末期「土法炼钢」还将以 2 铁换 1 钢的比例大量消耗铁锭，建议提前多挖一组铁矿。"
 			]
 			id: "0000000000002008"
-			rewards: [{
-				id: "0000000000002009"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "0000000000002009"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 4
+					id: "00000000000020A4"
+					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+			]
 			subtitle: "第一步：基础冶金"
 			tasks: [{
 				count: 8L
@@ -133,11 +163,19 @@
 				"- &b海带&r：熔炉烤成干海带后用于制作机械动力传送带（用于后续序列组装）。"
 			]
 			id: "000000000000200B"
-			rewards: [{
-				id: "000000000000200C"
-				type: "xp"
-				xp: 25
-			}]
+			rewards: [
+				{
+					id: "000000000000200C"
+					type: "xp"
+					xp: 25
+				}
+				{
+					count: 8
+					id: "00000000000020A5"
+					item: "minecraft:dried_kelp"
+					type: "item"
+				}
+			]
 			subtitle: "收集工业前驱材料"
 			tasks: [
 				{
@@ -174,6 +212,12 @@
 					xp: 50
 				}
 				{
+					exclude_from_claim_all: true
+					id: "00000000000020A6"
+					table_id: 36866L
+					type: "choice"
+				}
+				{
 					auto: "no_toast"
 					id: "0000000000002015"
 					remove: false
@@ -200,6 +244,229 @@
 			title: "初号安山合金"
 			x: 2.5d
 			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000002001"]
+			description: [
+				"&b[野外生存 // 能源与照明]&r 夜间野外与矿洞极其危险，尽快烧制木炭或挖掘煤矿，确保火把与燃料不断档。"
+			]
+			id: "0000000000002020"
+			optional: true
+			rewards: [
+				{
+					count: 16
+					id: "00000000000020A7"
+					item: "minecraft:torch"
+					type: "item"
+				}
+				{
+					count: 6
+					id: "00000000000020A8"
+					item: "minecraft:cooked_beef"
+					type: "item"
+				}
+			]
+			subtitle: "早期燃料与安全照明"
+			tasks: [
+				{
+					count: 8L
+					id: "00000000000020B1"
+					item: "minecraft:coal"
+					type: "item"
+				}
+				{
+					count: 16L
+					id: "00000000000020B2"
+					item: "minecraft:torch"
+					type: "item"
+				}
+			]
+			title: "火种与矿洞照明"
+			x: -3.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000002008"]
+			description: [
+				"&b[地质勘测 // 有色金属]&r 机械动力流体管道、电子管、蒸汽锅炉与电线线圈均大量消耗铜锭；深层红石则是电子管与通用机械电路的刚需。"
+			]
+			id: "0000000000002021"
+			optional: true
+			rewards: [
+				{
+					id: "00000000000020A9"
+					item: "sophisticatedstorage:basic_to_iron_tier_upgrade"
+					type: "item"
+				}
+				{
+					id: "00000000000020AA"
+					type: "xp"
+					xp: 20
+				}
+			]
+			subtitle: "为 T1 电气与流体线备料"
+			tasks: [
+				{
+					count: 16L
+					id: "00000000000020B3"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "00000000000020B4"
+					item: "minecraft:redstone"
+					type: "item"
+				}
+			]
+			title: "铜矿与红石储备"
+			x: -1.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000002021"]
+			description: [
+				"&b[装备支持 // 移动仓储]&r 制作一个精妙背包（Sophisticated Backpacks），外出采集黑碑、下矿与打捞残骸时可大幅减轻背包压力。"
+				""
+				"&e[实用奖励]&r 完成后直接赠送一个 &b拾取升级（Pickup Upgrade）&r，装入背包后即可自动吸取地面掉落物。"
+			]
+			id: "0000000000002022"
+			optional: true
+			rewards: [
+				{
+					id: "00000000000020AB"
+					item: "sophisticatedbackpacks:pickup_upgrade"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000020AC"
+					table_id: 36865L
+					type: "random"
+				}
+			]
+			subtitle: "前期探索减负神器"
+			tasks: [{
+				id: "00000000000020B5"
+				item: "sophisticatedbackpacks:backpack"
+				type: "item"
+			}]
+			title: "便携行军：精妙背包"
+			x: 0.5d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000002021"]
+			description: [
+				"&b[基地后勤 // 精妙存储]&r 合成升级基底，配合前一步获赠的铁级升级可把普通木箱原地升级为大容量铁箱，搬家时使用打包胶带还能连同物品一起搬走。"
+			]
+			id: "0000000000002023"
+			optional: true
+			rewards: [
+				{
+					id: "00000000000020AD"
+					item: "sophisticatedstorage:packing_tape"
+					type: "item"
+				}
+				{
+					id: "00000000000020AE"
+					type: "xp"
+					xp: 20
+				}
+			]
+			subtitle: "早期基地仓库升级"
+			tasks: [{
+				id: "00000000000020B6"
+				item: "sophisticatedstorage:upgrade_base"
+				type: "item"
+			}]
+			title: "基地仓储扩容"
+			x: -1.5d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0000000000002008"]
+			description: [
+				"&b[地质勘测 // 锌矿]&r 锌是合成机械动力黄铜（铜 + 锌）的另一半核心金属，也可以拿锌粒代替铁粒制作安山合金。"
+			]
+			id: "0000000000002024"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "00000000000020AF"
+					item: "create:andesite_alloy"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000020B0"
+					table_id: 36865L
+					type: "random"
+				}
+			]
+			subtitle: "为 T1 黄铜合金准备原料"
+			tasks: [{
+				count: 8L
+				id: "00000000000020B7"
+				item: "create:zinc_ingot"
+				type: "item"
+			}]
+			title: "锌矿勘探与冶炼"
+			x: 0.5d
+			y: -2.0d
+		}
+		{
+			dependencies: [
+				"0000000000002020"
+				"0000000000002022"
+			]
+			description: [
+				"&b[外勤整备 // 下界前哨]&r 备齐铁制镐与护甲，后续进入 T1 捕获烈焰人燃烧室、采集黑曜石时可大幅降低战损。"
+			]
+			id: "0000000000002025"
+			optional: true
+			rewards: [
+				{
+					id: "00000000000020C1"
+					type: "xp"
+					xp: 30
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000020C2"
+					table_id: 36865L
+					type: "choice"
+				}
+			]
+			subtitle: "基础矿洞与战斗武装（可选）"
+			tasks: [
+				{
+					id: "00000000000020B8"
+					item: {
+						Count: 1
+						id: "minecraft:iron_pickaxe"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+				{
+					id: "00000000000020B9"
+					item: {
+						Count: 1
+						id: "minecraft:iron_chestplate"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+			]
+			title: "外勤生存整备"
+			x: 2.5d
+			y: 2.0d
 		}
 	]
 	subtitle: ["先驱者号着陆后第 0 小时 · 原始生存与异常初现"]

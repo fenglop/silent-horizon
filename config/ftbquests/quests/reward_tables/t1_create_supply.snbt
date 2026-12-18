@@ -1,0 +1,14 @@
+{
+	id: "0000000000009002"
+	loot_size: 1
+	order_index: 1
+	rewards: [
+		{ count: 12, item: "create:andesite_alloy" }
+		{ count: 6, item: "create:brass_ingot" }
+		{ count: 8, item: "create:cogwheel" }
+		{ count: 6, item: "create:belt_connector" }
+		{ count: 4, item: "create:electron_tube" }
+		{ count: 8, item: "create:copper_sheet" }
+	]
+	title: "T1 机械动力工业补给"
+}

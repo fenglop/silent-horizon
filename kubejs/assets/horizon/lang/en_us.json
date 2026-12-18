@@ -6,5 +6,10 @@
   "item.horizon.monolith_fragment": "Monolith Fragment",
   "item.horizon.incomplete_steam_core": "Incomplete Steam Core",
   "item.horizon.t1_signal_decoded_core": "T1 Decoded Signal Core",
-  "item.horizon.silicon_substrate": "Prototype Silicon Substrate"
+  "item.horizon.silicon_substrate": "Silicon Substrate",
+  "item.horizon.t1_mechanical_core": "T1 Precision Mechanical Core",
+  "item.horizon.electromagnetic_rotor": "Electromagnetic Rotor",
+  "item.horizon.t2_logic_core": "T2 Integrated Logic Core",
+  "item.horizon.atmospheric_noise_residue": "Atmospheric Noise Residue",
+  "item.horizon.orbital_spectrum_key": "Orbital Spectrum Key"
 }

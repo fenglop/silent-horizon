@@ -45,14 +45,22 @@
 			description: [
 				"&b[协议终端 // 金属成型]&r 动力冲压机可将铁、铜、金锭压制成标准工业板材。"
 				""
-				"&e[工程指引]&r 后续工作盆、蒸汽锅炉以及「深空信号接收器」序列组装都需要大量铜板与铁板。"
+				"&e[工程指引]&r 后续工作盆、蒸汽锅炉、电磁转子以及「深空信号接收器」序列组装都需要大量金属板材。"
 			]
 			id: "0000000000003005"
-			rewards: [{
-				id: "0000000000003006"
-				type: "xp"
-				xp: 30
-			}]
+			rewards: [
+				{
+					id: "0000000000003006"
+					type: "xp"
+					xp: 30
+				}
+				{
+					count: 8
+					id: "00000000000030A1"
+					item: "create:copper_sheet"
+					type: "item"
+				}
+			]
 			subtitle: "板材标准化"
 			tasks: [{
 				id: "0000000000003007"
@@ -71,11 +79,19 @@
 				"&e[工程指引]&r 制作空烈焰人燃烧室后，前往下界右键烈焰人（或烈焰人刷怪笼）将其捕获，即可用于加热工作盆与蒸汽锅炉。"
 			]
 			id: "0000000000003008"
-			rewards: [{
-				id: "0000000000003009"
-				type: "xp"
-				xp: 35
-			}]
+			rewards: [
+				{
+					id: "0000000000003009"
+					type: "xp"
+					xp: 35
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030A2"
+					table_id: 36866L
+					type: "random"
+				}
+			]
 			subtitle: "捕获热源核心"
 			tasks: [{
 				id: "000000000000300A"
@@ -93,11 +109,19 @@
 			]
 			id: "000000000000300F"
 			optional: true
-			rewards: [{
-				id: "0000000000003010"
-				type: "xp"
-				xp: 50
-			}]
+			rewards: [
+				{
+					id: "0000000000003010"
+					type: "xp"
+					xp: 50
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030A3"
+					table_id: 36866L
+					type: "choice"
+				}
+			]
 			subtitle: "高阶应力升级（可选）"
 			tasks: [{
 				id: "0000000000003011"
@@ -151,6 +175,12 @@
 					id: "0000000000003013"
 					type: "xp"
 					xp: 80
+				}
+				{
+					count: 4
+					id: "00000000000030A4"
+					item: "mekanism:ingot_steel"
+					type: "item"
 				}
 				{
 					auto: "no_toast"
@@ -210,12 +240,15 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0000000000003016"]
+			dependencies: [
+				"0000000000003016"
+				"0000000000003037"
+			]
 			description: [
 				"&b[异常记录 #001]&r 接收器捕捉到了穿透近地轨道背景噪点的首个规律性脉冲序列——这是打开电气化时代精密控制电路的密钥。"
 				"{@pagebreak}"
 				"&e[时代出口指引]&r"
-				"1. 先在 T2 章节首节点做出 &b交流发电机（createaddition:alternator）&r 将机械动力应力转化为 FE 电力；"
+				"1. 先用前面做好的 &b初代电磁转子&r 在 T2 章节首节点做出 &b交流发电机（createaddition:alternator）&r 将机械动力应力转化为 FE 电力；"
 				"2. 把 FE 电力接入成型的「深空信号接收器」多方块能量仓，并在输入槽投入 &b电子管（create:electron_tube）&r；"
 				"3. 译码产出的 &bT1 初号译码信号核心&r 是合成通用机械 &e冶金灌注机&r 的必需核心部件。"
 			]
@@ -225,6 +258,12 @@
 					id: "0000000000003022"
 					type: "xp"
 					xp: 150
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030A5"
+					table_id: 36867L
+					type: "choice"
 				}
 				{
 					auto: "no_toast"
@@ -252,6 +291,274 @@
 			title: "初号信号译码：脉冲核心"
 			x: 4.0d
 			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000003001"]
+			description: [
+				"&b[仪表监测 // 应力可读化]&r 佩戴工程师护目镜后，准星指向任何齿轮、水车或机器都能直接看到精确的转速（RPM）与应力（SU）负载，排障必备。"
+			]
+			id: "0000000000003030"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "00000000000030A6"
+					item: "create:shaft"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "00000000000030A7"
+					item: "create:cogwheel"
+					type: "item"
+				}
+			]
+			subtitle: "机械动力排障神器（可选）"
+			tasks: [{
+				id: "00000000000030B0"
+				item: "create:goggles"
+				type: "item"
+			}]
+			title: "工程师护目镜"
+			x: -4.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000003005"]
+			description: [
+				"&b[产线输送 // 物流起步]&r 制作传送带与溜槽是搭建序列组装流水线的前提，T2 还将沿用这套流水线批量压印 AE2 半导体芯片。"
+			]
+			id: "0000000000003031"
+			optional: true
+			rewards: [
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030A8"
+					table_id: 36866L
+					type: "random"
+				}
+				{
+					id: "00000000000030A9"
+					type: "xp"
+					xp: 25
+				}
+			]
+			subtitle: "搭建自动化序列流水线"
+			tasks: [
+				{
+					count: 4L
+					id: "00000000000030B1"
+					item: "create:belt_connector"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "00000000000030B2"
+					item: "create:chute"
+					type: "item"
+				}
+			]
+			title: "流水线基石：传送带与溜槽"
+			x: -2.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000003005"]
+			description: [
+				"&b[无耗加工 // 鼓风机]&r 鼓风机前方放置水、岩浆或灵魂火可实现整组物品的批量洗涤、熔炼与缠魂，无需燃料即可大幅增产黏土、铁粒与石英。"
+			]
+			id: "0000000000003032"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "00000000000030AA"
+					item: "create:iron_sheet"
+					type: "item"
+				}
+				{
+					id: "00000000000030AB"
+					type: "xp"
+					xp: 20
+				}
+			]
+			subtitle: "免燃料批量洗涤与熔炼（可选）"
+			tasks: [{
+				id: "00000000000030B3"
+				item: "create:encased_fan"
+				type: "item"
+			}]
+			title: "无耗加工：鼓风机"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000003001"]
+			description: [
+				"&b[林木采集 // 动力锯]&r 动力锯砍伐任意一棵树的底部原木即可一键连锁放倒整棵树，早期烧制木炭与建造木质支架非常省力。"
+			]
+			id: "0000000000003033"
+			optional: true
+			rewards: [{
+				exclude_from_claim_all: true
+				id: "00000000000030AC"
+				table_id: 36866L
+				type: "random"
+			}]
+			subtitle: "一键砍树与自动加工（可选）"
+			tasks: [{
+				id: "00000000000030B4"
+				item: "create:mechanical_saw"
+				type: "item"
+			}]
+			title: "林木工业化：动力锯"
+			x: -4.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["000000000000300B"]
+			description: [
+				"&b[合金与真空管]&r 用加热工作盆将铜锭与锌锭合成为黄铜锭，并结合玫瑰石英制作首批电子管，用于搭建机械手与精密机械机芯。"
+			]
+			id: "0000000000003034"
+			rewards: [
+				{
+					count: 4
+					id: "00000000000030AD"
+					item: "create:brass_casing"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030AE"
+					table_id: 36866L
+					type: "choice"
+				}
+			]
+			subtitle: "黄铜时代与电子元件起步"
+			tasks: [
+				{
+					count: 4L
+					id: "00000000000030B5"
+					item: "create:brass_ingot"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "00000000000030B6"
+					item: "create:electron_tube"
+					type: "item"
+				}
+			]
+			title: "黄铜合金与电子管"
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0000000000003034"]
+			description: [
+				"&b[精密装配 // 机械手]&r 机械手配合传送带与动力冲压机不仅用于组装接收器与精密机芯，在 T2 还能以「压印模板不消耗」的方式批量压印 AE2 电路板！"
+				""
+				"&e[实用奖励]&r 直接获赠一台 &b转速控制器（Rotation Speed Controller）&r，方便任意调节产线转速。"
+			]
+			id: "0000000000003035"
+			rewards: [
+				{
+					id: "00000000000030AF"
+					item: "create:rotation_speed_controller"
+					type: "item"
+				}
+				{
+					id: "00000000000030C1"
+					type: "xp"
+					xp: 35
+				}
+			]
+			subtitle: "序列组装与 T2 批量压印核心"
+			tasks: [{
+				id: "00000000000030B7"
+				item: "create:deployer"
+				type: "item"
+			}]
+			title: "序列组装主力：机械手"
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["0000000000003035"]
+			description: [
+				"&b[核心部件 // T1 机械机芯]&r 通过机械动力 2 轮序列组装，将黄铜机壳加工为成对的 &bT1 精密机械机芯&r。"
+				"{@pagebreak}"
+				"&e[本包魔改枢纽]&r"
+				"- 基底：&b黄铜机壳&r → 部署 &b齿轮&r → 部署 &b电子管&r → &b动力冲压&r（2 轮 → &b2× 机芯&r）；"
+				"- 它是后续合成 &b初代电磁转子&r、&b通用机械钢质机壳&r 与 &bT2 集成逻辑主板&r 的统一机械底座。"
+			]
+			id: "0000000000003036"
+			rewards: [
+				{
+					id: "00000000000030C2"
+					type: "xp"
+					xp: 45
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030C3"
+					table_id: 36866L
+					type: "random"
+				}
+			]
+			subtitle: "T1→T2 通用机械底座（每次产出 2 个）"
+			tasks: [{
+				count: 2L
+				id: "00000000000030B8"
+				item: "horizon:t1_mechanical_core"
+				type: "item"
+			}]
+			title: "标准化机电：T1 精密机械机芯"
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"0000000000003012"
+				"0000000000003036"
+			]
+			description: [
+				"&b[机电前驱 // 电磁感应]&r 用《创想附加》轧机将铜板拉制成铜线并绕成 &b铜线圈&r，再与钢锭、传动杆及 T1 机械机芯合成为成对的 &b初代电磁转子&r。"
+				""
+				"&e[工程指引]&r 交流发电机（Alternator）配方已接入初代电磁转子，做出它才能点亮「深空信号接收器」进行译码！"
+			]
+			id: "0000000000003037"
+			rewards: [
+				{
+					count: 4
+					id: "00000000000030C4"
+					item: "createaddition:copper_spool"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000030C5"
+					table_id: 36866L
+					type: "choice"
+				}
+			]
+			subtitle: "解锁交流发电机的核心转子"
+			tasks: [
+				{
+					id: "00000000000030B9"
+					item: "createaddition:rolling_mill"
+					type: "item"
+				}
+				{
+					id: "00000000000030BA"
+					item: "horizon:electromagnetic_rotor"
+					type: "item"
+				}
+			]
+			title: "电磁耦合前驱：轧机与转子"
+			x: 4.0d
+			y: 2.0d
 		}
 	]
 	subtitle: ["机械动力工业化 · 土法炼钢与首次深空信号译码"]

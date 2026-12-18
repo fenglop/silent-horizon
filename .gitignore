@@ -20,7 +20,7 @@ kubejs/jsconfig.json
 kubejs/startup_scripts/@recipes/
 
 # 本地个人客户端配置（不覆盖队友按键、音量、画质与 Embeddium 面板选项）
-options.txt
+/options.txt
 optionsof.txt
 servers.dat
 servers.dat_old
@@ -38,3 +38,16 @@ config/oculus.properties
 Thumbs.db
 config/worldedit/.archive-unpack/
 ldlib/assets/mbd2/kinetic_machine/shengkong.km
+
+# FancyMenu / Konkrete 运行期自动生成缓存与本地原始垫图
+config/fancymenu/options.txt
+config/fancymenu/custom_gui_screens.txt
+config/fancymenu/legacy_checklist.txt
+config/fancymenu/normalized_scroll_screens.json
+config/fancymenu/user_variables.db
+config/fancymenu/layout_editor/
+config/fancymenu/ui_themes/
+config/fancymenu/assets/1.jpeg
+config/fancymenu/assets/2.jpeg
+config/fancymenu/assets/title_bg_horizon_2x.png
+config/konkrete/

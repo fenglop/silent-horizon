@@ -1,0 +1,14 @@
+{
+	id: "0000000000009003"
+	loot_size: 1
+	order_index: 2
+	rewards: [
+		{ count: 12, item: "mekanism:ingot_tin" }
+		{ count: 8, item: "mekanism:ingot_steel" }
+		{ count: 12, item: "mekanism:enriched_redstone" }
+		{ count: 12, item: "mekanism:enriched_carbon" }
+		{ count: 6, item: "mekanism:alloy_infused" }
+		{ count: 12, item: "mekanism:basic_universal_cable" }
+	]
+	title: "T2 通用机械化工补给"
+}

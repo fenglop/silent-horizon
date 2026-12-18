@@ -6,6 +6,20 @@
 
 ## [未打标签 / dev 最新] - 2026-12-18
 
+### 2026-12-18 · T1–T2 工业枢纽联动、任务扩充（44 任务 + 4 奖励池）与主界面终端 UI
+- **T1–T2 自制枢纽物品与配方联动（`02_horizon_items.js`、`00_anti_cheese_bans.js`、`02_era1_steel.js`、`05_t1_t2_industrial_hub.js`、`lang/{zh_cn,en_us}.json`）**：
+  - 新增注册 5 件 T1–T2 枢纽物品（`t1_mechanical_core`、`electromagnetic_rotor`、`t2_logic_core`、`atmospheric_noise_residue`、`orbital_spectrum_key`，已注册总数达 10 件），并为 `horizon:silicon_substrate` 补充 `#forge:silicon` 标签；
+  - 将 `ad_astra:alloying/steel_ingot_from_alloying_iron_ingot_and_coals` 禁用逻辑统一收口至 `00_anti_cheese_bans.js`；
+  - 实装 Create 机械手 `.keepHeldItem()` 批量压印 + 工作盆冲压 AE2 处理器、富集仓 `1× ae2:silicon → 2× horizon:silicon_substrate` 提纯倍增、`t2_logic_core` 枢纽门锁（ME 控制器 / NASA 工作台），以及与 `05_t2_silicon_osmium_gate.js` 对齐的零锇 `2× 钢质机壳` 量产配方（`horizon:shaped/mekanism_steel_casing_hub`），同步修复重复配方 ID `horizon:create/compacting/silicon_substrate` 冲突。
+- **FTB Quests 任务扩充与 CTI 风格奖励表**：
+  - 扩充 T0（6 → 12）、T1（8 → 16）、T2（7 → 16）共 44 个任务（全包任务总计 87 个），新增 4 张时代补给奖励表（`t0_survival_supply.snbt`、`t1_create_supply.snbt`、`t2_mek_supply.snbt`、`t2_ae2_supply.snbt`）；
+  - 严守 T3 火星锁锇约束：`t2_mek_supply.snbt` 保持零锇（改用锡锭），T2 任务将 `upgrade_speed` 替换为地球可造的 `能量与消音升级` 并保留风力/速度升级锁锇提示。
+- **设计文档**：新增 `docs/progression_and_recipes_spec.md`，梳理 T0–T5 共 24 件自制物品全时代流向、枢纽卡点与后续 T3–T5 任务扩充草案。
+- **标题主界面与加载界面 UI 配置及资源入库**：
+  - 新增 FancyMenu 冷灰终端风布局（`config/fancymenu/customizablemenus.txt`、`customization/silent_horizon_{title,loading}.txt`、11 张独立材质含 `2560×1440` 背景图与图标按钮）及 `config/drippyloadingscreen/options.txt`；
+  - `.gitignore` 与 `.packwizignore` 将 `options.txt` 锚定为 `/options.txt` 并忽略 FancyMenu/Konkrete 运行缓存及原始垫图（注：4 个客户端 UI 模组 `FancyMenu` / `Drippy Loading Screen` / `Konkrete` / `Melody` 当前为本地测试装入，尚未纳入 Packwiz `.pw.toml`；加载背景图 `loading_bg_horizon.png` 待后续定稿替换）。
+- **静态校验**：通过脚本校验 KubeJS 服务端 22 个配方 ID 无重复、FTB Quests 17 份 SNBT 括号闭合与 351 个 16 位十六进制 ID 唯一、修改文件均为 UTF-8 无 BOM + LF。
+
 ### 2026-12-18 · 玩家体验（QoL）核心模组补全与物品贴图资源入库
 - **通过 Packwiz 新增 6 个玩家体验模组（追踪模组总计 51 个）**：
   - `Sophisticated Core`（`sophisticatedcore-1.20.1-1.5.47.2523.jar`，`side = "both"`）：精妙系列共享前置库；

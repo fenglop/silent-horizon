@@ -89,12 +89,72 @@ file = "config/createaddition-common.toml"
 hash = "1f45a741dc79ba3ad0000884a5677bd76f0235ccb81d99957a181247e416cae6"
 
 [[files]]
+file = "config/drippyloadingscreen/options.txt"
+hash = "10cac1a2d0844f2416564905a642e4dfc7493068a57a3176e1fc81f82f36305f"
+
+[[files]]
 file = "config/embeddium-mixins.properties"
 hash = "09ff183e061d93b79514bc171bf9118497578757e7a5c45946039487656e2619"
 
 [[files]]
 file = "config/emi.css"
 hash = "b2fefce8b997851759990d1ec0c71d4be631e435857eb7b19516e4806986ac34"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_access_hover.png"
+hash = "0e2ddc81c7179ae40bd6261216b381dd8c5755f414f4762026b95a06b18a4af6"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_access_normal.png"
+hash = "be86fc772989f819a811bab57e4071b4e6a7276983defd1291c6b4d107e5e710"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_hover.png"
+hash = "1d2a69b356428fb230a2d612b88d26c01353a03c1ac5519635fa345a39c490e5"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_icon_hover.png"
+hash = "29a8f02922caf5441285baa0fe184b946bff4ea8431100e4221aad8b3481847d"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_icon_normal.png"
+hash = "9c525a29e7f96dd2782b62ef16353a0696c5a0f084cd0bdf56ff4eccf6583bf1"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_inactive.png"
+hash = "81c1bc692ef135f01ea149093c572e71478b23d1d12ad136d1920dad1abf97e1"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_lang_hover.png"
+hash = "ccb460682ceb78e0f4170c8529194aa7e13fa93c1bc013833fdaf7a50909cc9e"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_lang_normal.png"
+hash = "b10abae92418270f782f66752337070d016537a2463f26207a4ecbca54237460"
+
+[[files]]
+file = "config/fancymenu/assets/btn_horizon_normal.png"
+hash = "379c186acf830f11b9a23ada0ba1e762fdefd9ffec3957157b5b200b08589492"
+
+[[files]]
+file = "config/fancymenu/assets/silent_horizon_logo.png"
+hash = "3a5b9d867eaae16987c93ea58679217eb295d95ebbc5b6a65a67ea6ddb3da395"
+
+[[files]]
+file = "config/fancymenu/assets/title_bg_2560x1440.png"
+hash = "95266f5cb7b4cba7cfc4a88d3bac2666dd45985e04ff5757e004f0ef87ae3b0c"
+
+[[files]]
+file = "config/fancymenu/customizablemenus.txt"
+hash = "a474ea7af5a5f1e5b18ebf6838cf75db9fbad4227460e4572f2bfd9838d276d9"
+
+[[files]]
+file = "config/fancymenu/customization/silent_horizon_loading.txt"
+hash = "3c994245f75bda3c642a6d6b1d379fcce73413e5dd7750928f560901c373b8c6"
+
+[[files]]
+file = "config/fancymenu/customization/silent_horizon_title.txt"
+hash = "911854428f215cc55c8741c81eddd551a92ba14c86a9eaefd75a2f63f9b1a8df"
 
 [[files]]
 file = "config/ferritecore-mixin.toml"
@@ -134,15 +194,15 @@ hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "2b740d6e06019ace198d296eb8c7bafd33e316a4b7d71cef27d54628d889611a"
+hash = "89b900ae44ead75233178293ecfaba3074218eae97d4a0f658660ce6bdd51bbd"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "9a0163a673c72ac1a3f44d79cf417f7abb9c04be0b4d311966fc236f90430b1d"
+hash = "f0fb132558855d7b41be05b02ed774c434e529bce8aa2acbdd7961b4e763d95c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "41541dcc5cd0549c473a9af140975e20b6f0c65cbf5b379fcf6a13bb3406c06f"
+hash = "a798ed080686b772b2fe8594040ee3d196dbd09b43f5c2c5ea1f40cd53866266"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
@@ -171,6 +231,22 @@ hash = "aebe1d5292999a2b1fe4e2495387fe9054dd6ab5bedf2802c1c52d43837937a1"
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "110f30ece46c287cb61f54ffaa392a0982d0264a5505e05bee3e2b7eacd37292"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/t0_survival_supply.snbt"
+hash = "2db0c001b2602ee3cd6453d02d3c4d9d079a549966039b6d5dded20754437a78"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/t1_create_supply.snbt"
+hash = "390e1bfc0d8926a141f9fce968d5ad46fc58f9d858b0adf4e2b7d984feee8f86"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/t2_ae2_supply.snbt"
+hash = "83c1e8e37ebf0f75645aad3ec57af69386f5d5fd232261fd9ea934da85c57420"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/t2_mek_supply.snbt"
+hash = "b9ad4a081bd9f0899990413990a52f2d275c1bb813e1967813fad9a342d0cdf7"
 
 [[files]]
 file = "config/ftbxmodcompat.snbt"
@@ -382,11 +458,11 @@ hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "379c6416175454d8d620a780e4d0b6f040ab5a3f95b692919888fca8014a8d56"
+hash = "649169b1a6fe971eb2f7e97ae3aba650edb9f8b3ba06681a461e432a93a5a1d9"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "c6e579d264803b997ca167361caab795df072f09f61f9df187ba57c87dc58008"
+hash = "3a60b8fd422034a9cba73701b8f90aad7c66f6ed384cb7c94563a8f4c72b2dbc"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
@@ -557,6 +633,10 @@ file = "kubejs/data/mypack/loot_tables/chests/tech_cache.json"
 hash = "72962b8919ea86a5800138660a8ae5adaeb291e3d997bfca3e2606c46bfc0d13"
 
 [[files]]
+file = "kubejs/server_scripts/00_anti_cheese_bans.js"
+hash = "f555265f957c98b087bcbc98fa1b703639faae0a958603a18dd09736c11aad6c"
+
+[[files]]
 file = "kubejs/server_scripts/00_horizon_init.js"
 hash = "3ff1b503f968d1c07c8cacee7233907438c3e8f4b0c3dac16b9138e400342dd6"
 
@@ -566,7 +646,7 @@ hash = "22e9fa08efb4565cdd7095f7d955019a41c485d0619d26d467a065560432c1bc"
 
 [[files]]
 file = "kubejs/server_scripts/02_era1_steel.js"
-hash = "5bf0ba181bea233ac287e7f4797712f13bcb0c57d2ead264d04cf261c67e8eba"
+hash = "428a99a89732c565016157979646c30074b61fa25f9ab3da978a7aedbf7a4ed8"
 
 [[files]]
 file = "kubejs/server_scripts/03_t1_radar_recipes.js"
@@ -575,6 +655,10 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
 hash = "d8618d6754f804eb7d83ce12389ee006782dc384f96c81c93a20c6eed17cb058"
+
+[[files]]
+file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"
+hash = "5bf363dd1b077822398c870920fc803804794784ec1c29928e205cb943fea7d1"
 
 [[files]]
 file = "kubejs/server_scripts/05_t2_silicon_osmium_gate.js"
@@ -590,7 +674,7 @@ hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
 
 [[files]]
 file = "kubejs/startup_scripts/02_horizon_items.js"
-hash = "2de8fe537b1596aa28920bbf3d198423a1b43b6a2802608662159289465d0923"
+hash = "723f44941c004caac4115995761089caa3d9604f523ed20106968acf1be3f038"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
