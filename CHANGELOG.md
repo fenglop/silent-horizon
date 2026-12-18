@@ -6,6 +6,20 @@
 
 ## [未打标签 / dev 最新] - 2026-12-18
 
+### 2026-12-18 · 玩家体验（QoL）核心模组补全与物品贴图资源入库
+- **通过 Packwiz 新增 6 个玩家体验模组（追踪模组总计 51 个）**：
+  - `Sophisticated Core`（`sophisticatedcore-1.20.1-1.5.47.2523.jar`，`side = "both"`）：精妙系列共享前置库；
+  - `Sophisticated Backpacks`（`sophisticatedbackpacks-1.20.1-3.26.27.2293.jar`，`side = "both"`）：可升级、支持快捷键与功能插件的背包系统；
+  - `Sophisticated Storage`（`sophisticatedstorage-1.20.1-1.5.29.2277.jar`，`side = "both"`）：木桶、箱子与多级升级仓储系统；
+  - `Inventory Tweaks: ReFoxed`（`invtweaks-1.20.1-1.2.0.jar`，`side = "both"`）：一键整理与自动补货；
+  - `JustEnoughCharacters`（`jecharacters-1.20.1-forge-4.6.12.jar`，`side = "client"`）：中文拼音 / 全拼 / 首字母搜索适配（仅客户端）；
+  - `FTB Ultimine (Forge)`（`ftb-ultimine-forge-2001.1.8.jar`，`side = "both"`）：连锁挖矿 / 砍树与形状切换。
+- **QoL 初始配置入库与双端验证**：纳入上述模组生成的基础配置（`config/invtweaks-client.toml`、`config/jecharacters.toml`、`config/sophisticatedcore-*.toml`、`config/sophisticatedbackpacks-common.toml`、`config/sophisticatedstorage-*.toml`、`defaultconfigs/ftbultimine/*.snbt`，统一 UTF-8 无 BOM + LF）。6 个 JAR 全部通过哈希校验并同步至本地 PCL2 客户端 `mods/`，其中 5 个 `both` 端模组已同步至 `dev-server/mods/`；`dev-server` 无头启动 `Done (3.098s)!` 并正常 `stop`，KubeJS startup `3/3`、server `6/6` 均为 `0 errors and 0 warnings`，配方事件 `Added 8 recipes, removed 4 recipes, modified 1 recipes, with 0 failed recipes in 62.19 ms`，FTB Quests 加载 `4 chapter groups, 11 chapters, 64 quests, 0 reward tables`。
+- **自定义物品贴图资源入库（`kubejs/assets/horizon/textures/item/`）**：
+  - 更新 4 张既有物品贴图：`incomplete_steam_core.png`、`salvaged_hull_plate.png`、`silicon_substrate.png`、`t1_signal_decoded_core.png`；
+  - 新增 19 张后续阶段物品贴图：`anomaly_signal_data.png`、`antimatter_containment_cell.png`、`atmospheric_noise_residue.png`、`damaged_blackbox_module.png`、`dimensional_foil_capsule.png`、`dyson_collector_lens.png`、`electromagnetic_rotor.png`、`emergency_beacon_chip.png`、`horizon_protocol_sigil.png`、`listening_array_transceiver.png`、`lunar_beacon_core.png`、`matter_decompressor_kernel.png`、`orbital_spectrum_key.png`、`t1_mechanical_core.png`、`t2_logic_core.png`、`t3_aerospace_core.png`、`t4_singularity_core.png`、`t5_strong_interaction_core.png`、`two_dimensional_remnant.png`。
+- **忽略规则与防回退校验**：将本地测试生成的 `config/oculus.properties` 加入 `.gitignore` 与 `.packwizignore`（保留本地磁盘文件），确认 `config/Mekanism/world.toml` 维持 `shouldGenerate = false`（火星独占锇矿不回退）。
+
 ### 2026-12-18 · 火星独占锇矿与 T2 原型硅基基板过渡方案（方案 A）
 - **新增自制物品 `horizon:silicon_substrate`（原型硅基基板）**：于 `02_horizon_items.js` 注册、补齐 16×16 贴图（`silicon_substrate.png`）与中英文名，配方为机械动力工作盆冲压 `ae2:silicon + #forge:plates/copper`（串联 AE2 陨石探索）。
 - **替换 T2 两个核心母节点配方（`05_t2_silicon_osmium_gate.js`）**：

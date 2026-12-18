@@ -42,7 +42,7 @@ hash = "c9bac7a9ff512efaf495ce5d89299a5c6533cecae11d3c87c9bc2a28595db77e"
 
 [[files]]
 file = "config/Mekanism/world.toml"
-hash = "6eceb99c95f3c13bb9c8eec1841eecab85fe26a408d989c4ced11cd609c1d95a"
+hash = "8d3f9313b0189090b4bc961051dea5dde9075649f9add02f7943f000b71b31e5"
 
 [[files]]
 file = "config/ad_astra-client.jsonc"
@@ -181,6 +181,10 @@ file = "config/guideme.toml"
 hash = "89a3f43b3cb90476c75121fecdd5f77375e6a95bfbd7f8bb057574e70cec660c"
 
 [[files]]
+file = "config/invtweaks-client.toml"
+hash = "b8fe6eae4049eca6d13528b1c521b2cfe4ec4925311a99f98fbec8afc10047a5"
+
+[[files]]
 file = "config/jade/hide-blocks.json"
 hash = "247df2699ebb5a0d4c9585aeeb267ef9388cd5bee2b13ca340f35124a135b35b"
 
@@ -203,6 +207,10 @@ hash = "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
 [[files]]
 file = "config/jade/sort-order.json"
 hash = "d8622b68fc89d51433def193dee19e985ba9f7101fd67784b83ff71832688437"
+
+[[files]]
+file = "config/jecharacters.toml"
+hash = "db1fdd1a26060b72dd5126b639b763be17ec9e6b1dbb8434e208c040c981a140"
 
 [[files]]
 file = "config/jei/blacklist.json"
@@ -269,6 +277,26 @@ file = "config/sidebar_buttons.json"
 hash = "ce7365ee4adaa38d674b7bda5ac8f302a56b3851536dcfa0b2ad1777f68c02c4"
 
 [[files]]
+file = "config/sophisticatedbackpacks-common.toml"
+hash = "b377e97ca3d8ae8560448b92ab820872d7c11bef0ca52dcf3f4901b44c6ddca7"
+
+[[files]]
+file = "config/sophisticatedcore-client.toml"
+hash = "4d77564fb4509f9ee615aab4d07a0d524dc63b6671c8afdb60b194f8529bac65"
+
+[[files]]
+file = "config/sophisticatedcore-common.toml"
+hash = "309e3b69a05a1cb4e0b7d2cfdbcaabc8e0b2b6f1d351f67d95055e54cd75af9f"
+
+[[files]]
+file = "config/sophisticatedstorage-client.toml"
+hash = "908873dd92d8295837f6385b26b0dd4788af995899a509f7b482685934b624c2"
+
+[[files]]
+file = "config/sophisticatedstorage-common.toml"
+hash = "3e099cc38328a99fc77c36067ff14d270f30963e203e597906e7af31c7fc3805"
+
+[[files]]
 file = "config/spark/config.json"
 hash = "992ba9f3a4a7ce3de112eb95575328956fdc3ce6781c455ebce7b23db7e7da42"
 
@@ -333,6 +361,14 @@ file = "defaultconfigs/ftbquests/client-config.snbt"
 hash = "4ce84f0da35036f810959086ea1043062993bf34ae704fc9cd4f1a67810090a6"
 
 [[files]]
+file = "defaultconfigs/ftbultimine/ftbultimine-client.snbt"
+hash = "29b00fa9efa03679a1743cad71b994decd0f79a597aaac22994e38278079d226"
+
+[[files]]
+file = "defaultconfigs/ftbultimine/ftbultimine-server.snbt"
+hash = "44cff95331fd5bd31465402bc71c606fadd2cc16f7d5ab3a8650a3cf0cacb403"
+
+[[files]]
 file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
 hash = "9e5046ac0b9f6d27945b689657835bff24310aec7b11f7461c972b514d0e0658"
 
@@ -357,24 +393,100 @@ file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
 hash = "73b37ac085ae821ae9ffe39e2b4caa2c309f78828dac3422b2184b55e2d863d6"
 
 [[files]]
+file = "kubejs/assets/horizon/textures/item/anomaly_signal_data.png"
+hash = "52e7a1b32229e292498aab4deabf0422a2870e4aa7ff62dbac080873b443d28d"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/antimatter_containment_cell.png"
+hash = "a466807d605540b2ebb1e55ddaba97adfb1b0b5587a4d78265cd5f000887f8a3"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/atmospheric_noise_residue.png"
+hash = "1bb9f0358670ea8c34bd281cf36cc95a7bc431db6b4ccff6111885e8a2c83eba"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/damaged_blackbox_module.png"
+hash = "9f84bcf9f27ccf672e15125356e268a7793183e3d12abe1dbf86d12b928910f8"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/dimensional_foil_capsule.png"
+hash = "8716f63d572318f4604326031e729068d16418126357f45d027650c57f127dc7"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/dyson_collector_lens.png"
+hash = "f135f02b5f88ee77a1a99e855a1772903eb02269f06df46ec9105a348871e051"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/electromagnetic_rotor.png"
+hash = "6d51994be1d92e48e35f1c06cc51c4393cd734c127906acfb1de19fe6e73303b"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/emergency_beacon_chip.png"
+hash = "a92317d7b208b769e73407931e329fbe70643ea03c8f4a0d290e26c892824818"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/horizon_protocol_sigil.png"
+hash = "8ce6d877922b488f20f8a590613baccd6f6593f88bfcc5a54d0dc1554342d4c6"
+
+[[files]]
 file = "kubejs/assets/horizon/textures/item/incomplete_steam_core.png"
-hash = "d32bdab8836a0f8208384c87bdd5f304ed5999aea3d67d4d64c38fadbba02449"
+hash = "ddc1721de3bd9a065abb91efb943fbdd87cc0e985030d201b1b080f339c07693"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/listening_array_transceiver.png"
+hash = "8681fd12b8226c92a355778f160f2175f3c778347e5276d31ed1853272705691"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/lunar_beacon_core.png"
+hash = "72cac5752be7990def308ef21bd10437bab697aa33a86d5af7fd816956df47e8"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/matter_decompressor_kernel.png"
+hash = "47ba25fcb424bf7660e27e578b91d781295eee9899dc019275e39106d0684a57"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/monolith_fragment.png"
 hash = "e75e44a5d1a071ce7dcf62ccac897419749367601ce052d70caafc80bc1b1a05"
 
 [[files]]
+file = "kubejs/assets/horizon/textures/item/orbital_spectrum_key.png"
+hash = "d0494c91dd0ea80c1fa0f235959ee778d7a13378104bc99136e06ffe7f79acf8"
+
+[[files]]
 file = "kubejs/assets/horizon/textures/item/salvaged_hull_plate.png"
-hash = "05ccca6e7efba261e5e87868535302fd0310aa4baf99ce8665bfe5fa920efc2d"
+hash = "972347cdd66561eca747c7ae48207376c5c06d53bac432fdb7128e92c7dfefe3"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/silicon_substrate.png"
-hash = "5f60c2d76dd362f551419ee093fc2a78351499341fb28c7b74950a52d2397509"
+hash = "a837e280746d6ab768945fc36e1a3c9c8b979d4618d18a7dca622d555d1c9bd8"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t1_mechanical_core.png"
+hash = "5cec4f305005e143ae58aefc33fb4c91ed295489ae0d49cddf3d68b733e9f351"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t1_signal_decoded_core.png"
-hash = "229ffdd78d81b95ae0d1a66610d3e341a21d32e15a0fe574772cbe43c2302183"
+hash = "70b6b94c481950828ec05a2907de6112766104fc60b9d46cf736624e83322667"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t2_logic_core.png"
+hash = "07f9d4a4cbe6565ea1b9cc2eef1a071009528d4f1ab87ed75bbe1b200cb1b083"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t3_aerospace_core.png"
+hash = "5e6cc928f6a72e924fe6078681c4425c8abd5abfcbf08351954cc33ca13dadae"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t4_singularity_core.png"
+hash = "cf5823df47a7caf5fc8683c56e1063298a3780956948e14a66d3f5563d1a51fb"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t5_strong_interaction_core.png"
+hash = "b0b94523d68ce48bd7ab4b05d52533a7406b663d5ca8ad85d4a7f8ac62941c6f"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/two_dimensional_remnant.png"
+hash = "3e988df26aa105bb7d64446be17975620d825a6c14e65580ccb1769ccd9653b4"
 
 [[files]]
 file = "kubejs/config/client.properties"
@@ -586,6 +698,11 @@ hash = "efda76423b21f9bfab4ad8d0411f0b06a199ab7e3e12ca16dc0586c1828b8f07"
 metafile = true
 
 [[files]]
+file = "mods/ftb-ultimine-forge.pw.toml"
+hash = "95b3a27eadc2854462de996ddce5ff2468771e13ac97c46ed96d41a6edaa056e"
+metafile = true
+
+[[files]]
 file = "mods/ftb-xmod-compat.pw.toml"
 hash = "39e65bf3c47517cdb2f9b4b49c6632dd56db797744faaf8b1a3726b1b95aacb4"
 metafile = true
@@ -606,6 +723,11 @@ hash = "7cbc557e23729a2ab1a0dfa8832359edb640a9c4b2f1919e7c43cd5c7ccfdf3c"
 metafile = true
 
 [[files]]
+file = "mods/inventory-tweaks-refoxed.pw.toml"
+hash = "dc6f321ebe3d5c3dad851d7b10ca049bc9664ba80c53b57748a2bc5aed4d08af"
+metafile = true
+
+[[files]]
 file = "mods/item-filters.pw.toml"
 hash = "ff92eddb2bf6f1afe9fa7fc73d63ea9419e0cff77fbd4fd2936b51525fe9340c"
 metafile = true
@@ -618,6 +740,11 @@ metafile = true
 [[files]]
 file = "mods/jei.pw.toml"
 hash = "3800e75f8e663c44bb5714d3400d0edfb751163494eaf1db05b57ebd7af46e93"
+metafile = true
+
+[[files]]
+file = "mods/justenoughcharacters.pw.toml"
+hash = "cf8ae3e50e7244a84c3558bcdd15f2d56b5f3009e386cce6d58f0d6fc4ca9841"
 metafile = true
 
 [[files]]
@@ -693,6 +820,21 @@ metafile = true
 [[files]]
 file = "mods/rhino.pw.toml"
 hash = "5b92406160d9ea8a61ddf111caaecb7f6283678e2c40b08b72dce3eeaf20dc96"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-backpacks.pw.toml"
+hash = "86a8342a11a6d7a0d5333ea6a2c80ff3d6aafc61ac4c950ba8313f950f74bf42"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-core.pw.toml"
+hash = "be28847a25d31cddc4bf0ab97d1495178e91c15b2c713f8cd365f60ca450fd0d"
+metafile = true
+
+[[files]]
+file = "mods/sophisticated-storage.pw.toml"
+hash = "c8905e18986496fe07c28732e44b3d9fe678e9e3cf636fbbcc6db4fb967dd8fa"
 metafile = true
 
 [[files]]
