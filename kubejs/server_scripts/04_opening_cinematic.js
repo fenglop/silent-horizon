@@ -141,7 +141,22 @@ function getActiveSceneId(modeOverride) {
   return m === 'watermedia_video' ? SCENE_VIDEO_ID : SCENE_LIVE_ID;
 }
 
+let chunkLoadErrorLogged = false;
+
+function ensureChunkLoaded(level, x, z) {
+  // Level#getBlockState 使用 load=false，未加载区块会返回空气；先显式加载区块再探测地形。
+  try {
+    level.getChunk(x >> 4, z >> 4);
+  } catch (err) {
+    if (!chunkLoadErrorLogged) {
+      chunkLoadErrorLogged = true;
+      console.error('[Silent Horizon Intro] Failed to load chunk for terrain probe: ' + formatError(err));
+    }
+  }
+}
+
 function probeDrySurface(level, x, z) {
+  ensureChunkLoaded(level, x, z);
   for (let y = 200; y >= 62; y--) {
     const b = level.getBlock(x, y, z);
     const id = b.id;
@@ -309,6 +324,11 @@ function buildGroundCrashSite(server, data) {
   // probeDrySurface 返回最高实体方块上方一层，因此底边再下压 POD_EMBED_DEPTH 格；
   // 既避免在坡地/凹地边缘切出深坑，也保证着陆舱只比地表低约 1-2 层。
   const PAD_MARGIN = 2;
+  // 先用无副作用的 fill（空气→空气，保留非空气方块）强制服务端加载并生成施工区块，
+  // 避免登录阶段地形探测在区块尚未就绪时读到空气而把 baseY 锁死在 64。
+  server.runCommandSilent(
+    `execute in minecraft:overworld run fill ${crashX - 4 - PAD_MARGIN} 300 ${crashZ - 2 - PAD_MARGIN} ${crashX + 19 + PAD_MARGIN} 300 ${crashZ + 16 + PAD_MARGIN} minecraft:air keep`
+  );
   const padStats = scanPadSurface(
     overworld,
     crashX - 4 - PAD_MARGIN,
@@ -374,7 +394,7 @@ function buildGroundCrashSite(server, data) {
   const podOk = overworld.getBlock(crashX + 11, baseY + 3, crashZ + 5).id === 'minecraft:chest';
   const monoOk = overworld.getBlock(monoX + 6, monoY + 5, monoZ + 5).id === 'minecraft:black_concrete';
   console.info(
-    `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry} | padMaxY=${padStats.maxY}`
+    `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry} | padMinY=${padStats.minY} | padMaxY=${padStats.maxY} | padWater=${padStats.waterCount}`
   );
   if (!podOk || !monoOk) {
     console.error(

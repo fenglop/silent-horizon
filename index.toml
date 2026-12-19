@@ -194,7 +194,7 @@ hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "997f14a82e565a6e011fbf6dd170830f6645fa37d750bd1f5b449b10157b1669"
+hash = "78ce0b59c10278f44fd0a0785ec29dd2da08c90df29d510a78a0990194899a85"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
@@ -630,7 +630,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "05d562764adcd42b5b4b138e60d61e20e80ff8aaa9093c7e0d82aceb63701c28"
+hash = "6e524ba17210d2355a747a0de947adad2782dd3d7bbc77860dadc9628ee7c8ab"
 
 [[files]]
 file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"
