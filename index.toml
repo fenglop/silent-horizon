@@ -2,43 +2,43 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/Mekanism/client.toml"
-hash = "096303223e1f1cb384f3fca3d0a825857aab63608013d4300d21486e2ea8e53a"
+hash = "76132360abda99a40eccbead1433ccb688f5cca9b39cae1f568eb823947b576c"
 
 [[files]]
 file = "config/Mekanism/common.toml"
-hash = "aded0937dff550c18f0656661333ad9f37990cc5d38e6840497cab3ff7a266fc"
+hash = "dab6dbae43bb67fd6a10438c0cbf997c70560c6af3493b60330ac9248587905d"
 
 [[files]]
 file = "config/Mekanism/gear.toml"
-hash = "02d464d81e33020e6ad28e0021829f1727f02821014c251afef14cfc85c99660"
+hash = "04a7c6e344d9f60ee95a5ddc4dfeccf7aab98df7120eb7a29d7f7dbb69ca4d08"
 
 [[files]]
 file = "config/Mekanism/general.toml"
-hash = "930408c80a41c9e7e39b2c31f7764b85e61d88b382f8bff3992404585f1d0bc2"
+hash = "ed3012efc424ba4ea7555eb9c65eee84cbb7d07d0a74f2f7fef5b3cc2c51f694"
 
 [[files]]
 file = "config/Mekanism/generator-storage.toml"
-hash = "c28e7cc320f69327d5f2affdd2d3cbb85ffee6ba577a75a98618cedd02e564f4"
+hash = "db6aa0b38e4dadfe9fae3970599c415d96058e1a47363180d63c647ccd20d084"
 
 [[files]]
 file = "config/Mekanism/generators-gear.toml"
-hash = "9dfdefd08e85a5089eb6ba33478913e1c96d984e18a5edcf9b5310616fee18c9"
+hash = "b3c50755f421aff5ba6b23a9b1aa8dddf9be0d200b363635134db3ee68e11338"
 
 [[files]]
 file = "config/Mekanism/generators.toml"
-hash = "dc3b90dacbb87a5ac278007bf806e63100e47f419492a5a390a55471f6724c08"
+hash = "c861d7b1b9438b6950d503a80e9e16cf64b010bf2688d2c3e003410590682560"
 
 [[files]]
 file = "config/Mekanism/machine-storage.toml"
-hash = "5762af5926b2312aaff9bda0cbbb44748d6ad2ed1b12a5d19af28407bc604dc6"
+hash = "ade378e93c7dd046ee9317c424a3675784034ef23602b9d25a57c8a048face5f"
 
 [[files]]
 file = "config/Mekanism/machine-usage.toml"
-hash = "331ae2bd0031e3d8c65f3572f17bf81af186363c4a4a630e4184f6d427d2f136"
+hash = "9b8b7a7532f4f5bfaa17613677a904a48b1503db660e22084949192b1945eb86"
 
 [[files]]
 file = "config/Mekanism/tiers.toml"
-hash = "b5fb9d3325f776146cd6d891be2ff373a406494fe51e4cf2551b360241210d26"
+hash = "c9bac7a9ff512efaf495ce5d89299a5c6533cecae11d3c87c9bc2a28595db77e"
 
 [[files]]
 file = "config/Mekanism/world.toml"
@@ -78,15 +78,23 @@ hash = "d4e28237c33f1f5d5da5f683b9c054ce2f05473d01f0aef4ec4ff9d386abb1c9"
 
 [[files]]
 file = "config/create-client.toml"
-hash = "5b9ee8bee23d0f12b926567309802eed6f1f46a195726b2b034d692deb833b65"
+hash = "7c40bc004ba478b13d0c99c2b644e50cf3a1d2d60d9b40df15822da8d8ad710c"
 
 [[files]]
 file = "config/create-common.toml"
-hash = "6c0f6254798808bce8079a1cfafe4d6c082cead42c51d1e3121f3580f8a44eca"
+hash = "36a4d9f5da68f6801b83ce0c4a1a8805fbeffb0dd997f2d405465d7774522296"
 
 [[files]]
 file = "config/createaddition-common.toml"
-hash = "1d28b40d466308be422d511bcd662b26807a9616144055591ccabb53b42fad92"
+hash = "1f45a741dc79ba3ad0000884a5677bd76f0235ccb81d99957a181247e416cae6"
+
+[[files]]
+file = "config/curios-client.toml"
+hash = "3903cd1fcf402a8c155f21bb581eb78d26e067537cb8af0b24bb8b8be63b3b30"
+
+[[files]]
+file = "config/curios-common.toml"
+hash = "541ee90994c1cf3d4e132df2ac3ff74004bc3952d3914ae843b5089a4dda8a95"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -138,11 +146,11 @@ hash = "379c186acf830f11b9a23ada0ba1e762fdefd9ffec3957157b5b200b08589492"
 
 [[files]]
 file = "config/fancymenu/assets/silent_horizon_logo.png"
-hash = "3a5b9d867eaae16987c93ea58679217eb295d95ebbc5b6a65a67ea6ddb3da395"
+hash = "79d7e35df7e33d428419ce6fa22bb2994106d482b63613ce7475c1aaf2e9a222"
 
 [[files]]
 file = "config/fancymenu/assets/title_bg_2560x1440.png"
-hash = "95266f5cb7b4cba7cfc4a88d3bac2666dd45985e04ff5757e004f0ef87ae3b0c"
+hash = "229e1bf61b0681b57c5e331e3993511285bd4671b6067071a3513032314f8291"
 
 [[files]]
 file = "config/fancymenu/customizablemenus.txt"
@@ -154,31 +162,31 @@ hash = "3c994245f75bda3c642a6d6b1d379fcce73413e5dd7750928f560901c373b8c6"
 
 [[files]]
 file = "config/fancymenu/customization/silent_horizon_title.txt"
-hash = "911854428f215cc55c8741c81eddd551a92ba14c86a9eaefd75a2f63f9b1a8df"
+hash = "8bed137c2d5d9e655e8f900227c419ebeef419ba804c338ece6cb0f5f4a5698c"
 
 [[files]]
 file = "config/ferritecore-mixin.toml"
-hash = "e3ca99e0f233e3bcf8b6762a85b1139f716bf96644318fe9cb022c270461b287"
+hash = "c164439c632aa7c95c07edec5cfef74b8e2d5671a8445a781deeb4de7ad0c8b6"
 
 [[files]]
 file = "config/flywheel-client.toml"
-hash = "2c7195f67d51df85e9af2edb5915b0af09fcc20f60ba00aba1785a1f2609712a"
+hash = "77b5b58e59686f9b15018cff229cd49946a2120f39acc9573a73704ab50d5366"
 
 [[files]]
 file = "config/fml.toml"
-hash = "1ed9280977d03a3e6d0661ae5c7217b49a4c40e255c88c6811b12b1b28f69ea5"
+hash = "eb6e8b8eda9682889a83d55262ef96cf37153d58fe7f0fa5d5cb1da5d9f7dd9b"
 
 [[files]]
 file = "config/forge-client.toml"
-hash = "a8448518860cd8b542dadf75521bfab981451775212ee1b51ddc646d998f9311"
+hash = "0b1b3c45343435184c9dde3149b38afcdb97953e287686ecda54385f53ebcddc"
 
 [[files]]
 file = "config/framedblocks-client.toml"
-hash = "43823345ce41ecad85fabe5f3d264b4e9aebdcd274a18a381eae5926a3bbe16d"
+hash = "973a9e319c877b509ba81b548700217034d7d3c75c242ec6673ce004abfcf6cb"
 
 [[files]]
 file = "config/framedblocks-common.toml"
-hash = "599df95790d200ac55689c0885eba9dc1cdacaae3a4b2649092271173dabff51"
+hash = "3df7937868159c8c2570d09c9ef9e0a1127dfbab70c3404c8fd069c7390d39ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
@@ -250,11 +258,11 @@ hash = "b9ad4a081bd9f0899990413990a52f2d275c1bb813e1967813fad9a342d0cdf7"
 
 [[files]]
 file = "config/ftbxmodcompat.snbt"
-hash = "774631c740366a8dfef9c646d5f60a9939299f3627180ab9ac4d540c76af4081"
+hash = "9abe2c7f784810cac3ca71c74d02aacd5fe6861d744cb143d077a525a2b42e76"
 
 [[files]]
 file = "config/guideme.toml"
-hash = "82bcfdf8624ec94cf4cfe30b1def3a0f3d562561b31a0ccef7468657f48e0987"
+hash = "89a3f43b3cb90476c75121fecdd5f77375e6a95bfbd7f8bb057574e70cec660c"
 
 [[files]]
 file = "config/invtweaks-client.toml"
@@ -294,39 +302,39 @@ hash = "3ca754fefc49ea02e5203353bc3390e520e6717dd8b148aa07042f0b48a78621"
 
 [[files]]
 file = "config/jei/client/default/jei-client.ini"
-hash = "08c99b0664902e0d5e003c1596f756a67da47feb0d0c1dd0d42e2f457061aaf3"
+hash = "cdadcf027b25930a10d7aa888883e78d0e3b1b46fb75b7982022130d9bb75d54"
 
 [[files]]
 file = "config/jei/client/default/jei-colors.ini"
-hash = "1372b094bf8f1d444f04cf4da7f9dc05c445d7ab5b3f73ecd7cfbef79ccad1d7"
+hash = "c6d4ae48280627d04a7ae2b6d3db65e71d73670a72732f5aed9f4cfaac3837c7"
 
 [[files]]
 file = "config/jei/client/default/jei-debug.ini"
-hash = "6fbae6db21c604fa008d2e4a696789c1fd2fccdbc741194c8fdfb3f1cd8bdc05"
+hash = "376cc883cac002d07792f209f7bc1915ea7fa8822effc67734f1589bab9bb806"
 
 [[files]]
 file = "config/jei/client/default/jei-mod-id-format.ini"
-hash = "e64349cae34367965848d7fb390dcd6a52d23c012c4711005a70084d958cee67"
+hash = "2e5119684366f75bc8a6df871381c6094a812cadd0d5ed0547405b5f1353f9e1"
 
 [[files]]
 file = "config/jei/client/recipe-category-sort-order.ini"
-hash = "7c8a30e2efafd6ba99ffdf78db032822f09cbc995b6c1e54db038f1ef2c34ee5"
+hash = "28944a9df82e38fdd42a635d718745a9dd15cc21a20b6bd727557e7b2c597eb0"
 
 [[files]]
 file = "config/jei/server/world/default/jei-server.ini"
-hash = "5a2d40849247bc9722960e8fe8ad70239c73b85225163fd175424af36f7fd177"
+hash = "9114cba2f00af4cb002a9b198fe6c2f65a8cb267bda6c6bfc34ca6b5aa66164a"
 
 [[files]]
 file = "config/mbd2-common.toml"
-hash = "dae51024cae66c2e334767f338ff1ec9e0719d36a5618c0299305246a5b99187"
+hash = "e7faca740e446892c2b651633d7b949042f409a536a6fedfa612ee2d03d3c9f9"
 
 [[files]]
 file = "config/mezz_config/client/default/settings.ini"
-hash = "1ea4410cacf1baa6ee372daf59d4c5989ad944c0eaf26f043d702f13bad204b1"
+hash = "1febf6ff1d35f4ffe34d6e5444e3c9496155a6abf3f49eb4ef5650d102645249"
 
 [[files]]
 file = "config/modernfix-common.toml"
-hash = "d40a0510a5eaf56e3c48e881348d7d826c5a1f61aa29b69cf0fc33dd96d6fdcd"
+hash = "fad9aea710ec3508eab562cd8f2b5f8e2dda6ee1c5fb1fe818f90ce253017f66"
 
 [[files]]
 file = "config/modernfix-mixins.properties"
@@ -342,7 +350,7 @@ hash = "d0aaf3172f34275479f0669aa5b0a94b85788ae638f3062b948ec49d31c38293"
 
 [[files]]
 file = "config/ponder-client.toml"
-hash = "7508f3f5ceed80c7c606d01ee2dc93e2c72a8afa199ccb691fc5225c894d5bbd"
+hash = "56291af4bc3506692c79f5c0155c47cce8577d0aae6ed5930c9074d5cb9bc5c8"
 
 [[files]]
 file = "config/resourceful-config-web.json"
@@ -393,24 +401,52 @@ file = "config/watermedia.toml"
 hash = "6750cfbf1fb1e579baf786362c453834d82293a9080ae98668823949be12d041"
 
 [[files]]
+file = "config/worldedit/schematics/sh_orbital_ring_200.schem"
+hash = "2bc1c981cfeb98f11b55ffdbb509c6a5ca6fb64528e3a1e8c7736cf1abb54a04"
+
+[[files]]
+file = "config/worldedit/schematics/sh_starship_48.schem"
+hash = "ccb07e4c7f356c1e57bbf02b1a2c5914cd147f8ec75b5a7c6f1ef61bb1be7c29"
+
+[[files]]
+file = "config/worldedit/schematics/t0_escape_pod_crash.schem"
+hash = "f0aea3c222b676fbabb5a0602c9db86471b7ad1ff964aab33d48823d0d98aa24"
+
+[[files]]
+file = "config/worldedit/schematics/t0_escape_pod_create.schem"
+hash = "01873d1895809edabbe39f032247b04c57c74a4e03f2e7813c6fe09c7de33d09"
+
+[[files]]
+file = "config/worldedit/schematics/t0_monolith_149.schem"
+hash = "8cbe819fd53cb4cf85df2608ce2354cfbda833407210f92b70e43ae340cb28b2"
+
+[[files]]
+file = "config/worldedit/schematics/t3_deep_space_array.schem"
+hash = "5653a6e733d98878c278f725fd9a34864c2a28c3121726385274cb148c83ac5f"
+
+[[files]]
+file = "config/worldedit/schematics/t3_deep_space_array_v2.schem"
+hash = "e51d1f454fd5a051933dbb66a791e76ac0665098e229e74f835d521c55ce661d"
+
+[[files]]
 file = "config/worldedit/worldedit.properties"
 hash = "53ef12192dc9f570ff48c40e04f7b42d1c914085dce72eefbf40cab35cb0bc85"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/client-config.snbt"
-hash = "b170593af4096fcf59a09cfc547045351d3aa65d307983eae0a593a57987c277"
+hash = "6d5592c9b61ca156d7901a1b2a626d9c1f5401ec6988e73fe01fab57c7df2260"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/ftbchunks-world.snbt"
-hash = "b49b2dd1d878c881ca8b33d84dae4d5afcc8571ea4a8d25552e44bbc38b18f94"
+hash = "92dd71570bdf957f39b27b3f7f80b3f13793311d23a5c766edc1102ca596e2b5"
 
 [[files]]
 file = "defaultconfigs/ftblibrary/ftblibrary-client.snbt"
-hash = "d9370c264daed232a167d23424db1d1ae8c01ac00377700fdd345a8a1b7afd75"
+hash = "ab6bcad040f138406197f70cfe9a041832feaddf7e87954d9a5f4b13b6a962f9"
 
 [[files]]
 file = "defaultconfigs/ftbquests/client-config.snbt"
-hash = "b882485f06e840273d3d289b6040442b9a93f0c3a7ea01d730e0fea76d246c22"
+hash = "4ce84f0da35036f810959086ea1043062993bf34ae704fc9cd4f1a67810090a6"
 
 [[files]]
 file = "defaultconfigs/ftbultimine/ftbultimine-client.snbt"
@@ -422,7 +458,7 @@ hash = "44cff95331fd5bd31465402bc71c606fadd2cc16f7d5ab3a8650a3cf0cacb403"
 
 [[files]]
 file = "defaultconfigs/ftbxmodcompat/ftbxmodcompat.snbt"
-hash = "e30478d4a52c37ab82e44e49f02c191a37822994046ecf5b02014f0bf55ffd97"
+hash = "9e5046ac0b9f6d27945b689657835bff24310aec7b11f7461c972b514d0e0658"
 
 [[files]]
 file = "kubejs/README.txt"
@@ -542,11 +578,11 @@ hash = "3e988df26aa105bb7d64446be17975620d825a6c14e65580ccb1769ccd9653b4"
 
 [[files]]
 file = "kubejs/config/client.properties"
-hash = "a20e7662675364fa04e680df02c1ab80914f01bf00223d3e28da4f4e9ac3adca"
+hash = "ff49f556ff8009faeb2e4aed1e54413ecda8e9cdd0e09be1bdf5961b68108d07"
 
 [[files]]
 file = "kubejs/config/common.properties"
-hash = "8e36aa78b47477c73165907c38ce65102ba0bbe17f480be6cab03c0a8d29d7ca"
+hash = "46e417f71b31c3f22a72c70bb1fe62e034278d4e346541c834cc6311fc2532eb"
 
 [[files]]
 file = "kubejs/config/probejs.json"
@@ -618,7 +654,7 @@ hash = "3ff1b503f968d1c07c8cacee7233907438c3e8f4b0c3dac16b9138e400342dd6"
 
 [[files]]
 file = "kubejs/server_scripts/01_compat_fixes.js"
-hash = "82b16a536c42692667c6098471c09b22dd53087578a61bb0565e3dc57dca2df6"
+hash = "22e9fa08efb4565cdd7095f7d955019a41c485d0619d26d467a065560432c1bc"
 
 [[files]]
 file = "kubejs/server_scripts/02_era1_steel.js"
@@ -654,11 +690,11 @@ hash = "723f44941c004caac4115995761089caa3d9604f523ed20106968acf1be3f038"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
-hash = "ff64a9dd02f45b02bc8fe4b6e3a9785ad18670c6c053190d9c3ab42a346e6a7b"
+hash = "ccc66bb008780a0356554b7fdbfce47e768d33f811eff3da6a878a64c0ec4c9e"
 
 [[files]]
 file = "ldlib/assets/mbd2/geo/horizon_listening_core.geo.json"
-hash = "db024867284ebad2d0831ec6034372458d317357344832707204adea0e239fac"
+hash = "705cd39ee299ae99b32dfaa614177185f83a543337f51213137a3cda2a6c21b4"
 
 [[files]]
 file = "ldlib/assets/mbd2/multiblock/test_radar_controller.mb"

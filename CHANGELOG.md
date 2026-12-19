@@ -6,6 +6,11 @@
 
 ## [未打标签 / dev 最新] - 2026-12-19
 
+### 2026-12-19 · 完成对界面 UI 的确定
+- **标题主界面背景定稿（`config/fancymenu/assets/title_bg_2560x1440.png`）**：替换为「左深空留白 + 弧形行星地平线 + 右上多层环形轨道空间站」2.5K 原生分辨率（`2560×1440`，`2.75 MB`）PNG，无痕抹除参考图烤死文字与按钮，叠加 `2px` 矢量锐利极细冷灰终端框与内角 `+` 准星。
+- **LOGO 与 2.5K 左侧排版校准（`config/fancymenu/assets/silent_horizon_logo.png`、`config/fancymenu/customization/silent_horizon_title.txt`）**：裁除 LOGO 右侧与上下多余透明边（`1020×270` → `782×188`）；统一 `mid-left` 左距 `x = 34`、LOGO `166×40`、5 枚主按钮 `158×18`、底部 3 枚工具图标 `18×18`，清空 3 处残留的旧 `2560×1415 / scale 5.0` 元数据，避开左下角 Forge 版本信息区。
+- **顺带纳入默认配置**：纳入 `curios.pw.toml` 运行生成的默认配置 `config/curios-client.toml` 与 `config/curios-common.toml`（统一 UTF-8 无 BOM + LF），保持 `index.toml` 与 Git 追踪一致。
+
 ### 2026-12-19 · T0 任务文本回退到扩写前版本
 - 将 T0 原有 12 个任务的 `description` 精确恢复为扩写前（`26c9cb5`，2026-12-18）的文本。
 - 保留玩家在版本 13 调整的节点位置、当前任务与奖励、奖励 ID 及依赖；新增节点「基础采集：木头与圆石」与「石器整备与熔炉点火」的文本、任务、奖励保持不变。
