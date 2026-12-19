@@ -417,10 +417,6 @@ file = "config/worldedit/schematics/t0_escape_pod_create.schem"
 hash = "01873d1895809edabbe39f032247b04c57c74a4e03f2e7813c6fe09c7de33d09"
 
 [[files]]
-file = "config/worldedit/schematics/t0_monolith_149.schem"
-hash = "8cbe819fd53cb4cf85df2608ce2354cfbda833407210f92b70e43ae340cb28b2"
-
-[[files]]
 file = "config/worldedit/schematics/t3_deep_space_array.schem"
 hash = "5653a6e733d98878c278f725fd9a34864c2a28c3121726385274cb148c83ac5f"
 
@@ -617,6 +613,10 @@ file = "kubejs/data/horizon/loot_tables/chests/monolith_cache.json"
 hash = "8dd9328a1016d9ca897866866e146e39fa3283a87fa037514ff140ded9110096"
 
 [[files]]
+file = "kubejs/data/horizon/structures/sh_monolith_48.nbt"
+hash = "680970c856d8fcf01e036ccc96a583af64f806f53ff87a353b59800c728f79ec"
+
+[[files]]
 file = "kubejs/data/horizon/structures/sh_starship_48.nbt"
 hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
 
@@ -627,10 +627,6 @@ hash = "d07bec0a04f88be54d1d4eb49ed693eec556d85feb888968957d83fecd3014e8"
 [[files]]
 file = "kubejs/data/horizon/structures/t0_escape_pod_crash.nbt"
 hash = "3e46d01325a5d921668535f5fea60b803d60abb96e3983f0dc0b8b801545d838"
-
-[[files]]
-file = "kubejs/data/horizon/structures/t0_monolith_149.nbt"
-hash = "f57c913edf895e339cecb46bac4fd188e45604665b5c886c8830f506aedcdf60"
 
 [[files]]
 file = "kubejs/data/horizon/worldgen/configured_feature/mars_osmium_ore.json"
@@ -666,7 +662,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "7c0b5399836835ac7381985897d5ab1ed1d430675cd00c44af395764669c7af0"
+hash = "c892ed37c434b4eef94e145f8ccacda82519b59ab74d2a5f0a7d98c45d3ad715"
 
 [[files]]
 file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"

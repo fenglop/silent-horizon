@@ -6,6 +6,11 @@
 
 ## [未打标签 / dev 最新] - 2026-12-19
 
+### 2026-12-19 · 替换开局黑碑为 48 格粗野主义方尖碑巨塔（`sh_monolith_48.nbt`）
+- **结构替换与旧文件清理**：将 `sh_monolith_48`（`35×48×35`，实占 `27×48×30`，`7,954` 非空气方块，正门已旋转朝西 `-X` 面向苏醒点）导出为 MC 1.20.1 原版 Structure `.nbt`（`DataVersion=3465`），写入 `structures/sh_monolith_48.nbt` 与 `kubejs/data/horizon/structures/sh_monolith_48.nbt`；同步删除旧版 `t0_monolith_149.nbt`（两处）与本地 `config/worldedit/schematics/t0_monolith_149.schem`。
+- **更新开场坠毁脚本（`kubejs/server_scripts/04_opening_cinematic.js`）**：将 `place template` 切至 `horizon:sh_monolith_48`，将基址调整为 `monoX = crashX + 28, monoZ = crashZ - 10`（与着陆台留出 12 格间距，塔芯正对苏醒点东方地平线），分层清理 48 格净空（每层 `29,400 <= 32,768`），扩展 `forceload` 范围，并将 `1:4:9 勘测样本箱` 移至西入口前 `(monoX+8, monoY, monoZ+16)`、`monoOk` 校验点更新为 `(monoX+18, monoY+2, monoZ+17) === minecraft:black_concrete`。
+- **文档与索引**：同步更新 `docs/opening_cutscene_guide.md` 与 `packwiz` `index.toml`；保留旧 `CHANGELOG.md` 历史条目不动。
+
 ### 2026-12-19 · 完成对界面 UI 的确定
 - **标题主界面背景定稿（`config/fancymenu/assets/title_bg_2560x1440.png`）**：替换为「左深空留白 + 弧形行星地平线 + 右上多层环形轨道空间站」2.5K 原生分辨率（`2560×1440`，`2.75 MB`）PNG，无痕抹除参考图烤死文字与按钮，叠加 `2px` 矢量锐利极细冷灰终端框与内角 `+` 准星。
 - **LOGO 与 2.5K 左侧排版校准（`config/fancymenu/assets/silent_horizon_logo.png`、`config/fancymenu/customization/silent_horizon_title.txt`）**：裁除 LOGO 右侧与上下多余透明边（`1020×270` → `782×188`）；统一 `mid-left` 左距 `x = 34`、LOGO `166×40`、5 枚主按钮 `158×18`、底部 3 枚工具图标 `18×18`，清空 3 处残留的旧 `2560×1415 / scale 5.0` 元数据，避开左下角 Forge 版本信息区。

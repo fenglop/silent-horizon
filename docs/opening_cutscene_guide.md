@@ -13,7 +13,7 @@
    - **`live_studio`（默认立即可用）**：调用 [opening_crash_live.json](file:///D:/MC-Modpack/silent-horizon/kubejs/data/horizon/cutscenes/opening_crash_live.json)，在真实 **`ad_astra:earth_orbit` 近地轨道**（`(10000, 200, 10000)`，远离 `0,0` 空间站原点）加载团队真实飞船 [sh_starship_48.nbt](file:///D:/MC-Modpack/silent-horizon/structures/sh_starship_48.nbt)，背景叠加自定义星云贴图 [deep_space_nebula.png](file:///D:/MC-Modpack/silent-horizon/kubejs/assets/horizon/textures/environment/deep_space_nebula.png)、`18,000` 颗恒星与下方发光地球，KubeJS 按分镜实时发射 6 引擎青焰尾流、`1:4:9` 电弧、左舷爆裂火球浓烟与再入烈焰粒子，并混音调用 `Ad Astra` / `Mekanism` / `CreateAddition` 科幻音效。
    - **`watermedia_video`（最终 Replay Mod + 光影电影短片位）**：调用 [opening_crash_video.json](file:///D:/MC-Modpack/silent-horizon/kubejs/data/horizon/cutscenes/opening_crash_video.json)，由 `WATERMeDIA 3.0.4` 全屏播放 **`config/vitralcutscenes/videos/opening_crash.mp4`**。
 3. **爆炸黑屏 → 地面着陆舱第一人称苏醒（Stage 3）**：
-   - 过场末尾切黑瞬间（`278 tick / ~13.9s`），服务端将全员传送至已预生成的 [t0_escape_pod_crash.nbt](file:///D:/MC-Modpack/silent-horizon/structures/t0_escape_pod_crash.nbt) 安全落点（远处地平线同步立有 [t0_monolith_149.nbt](file:///D:/MC-Modpack/silent-horizon/structures/t0_monolith_149.nbt)），触发火烟粒子与 `2.8~3.1` 秒「失明渐退 + 视线由地面缓慢抬起」的第一人称苏醒。
+   - 过场末尾切黑瞬间（`278 tick / ~13.9s`），服务端将全员传送至已预生成的 [t0_escape_pod_crash.nbt](file:///D:/MC-Modpack/silent-horizon/structures/t0_escape_pod_crash.nbt) 安全落点（远处地平线同步立有粗野主义方尖黑碑 [sh_monolith_48.nbt](file:///D:/MC-Modpack/silent-horizon/structures/sh_monolith_48.nbt)），触发火烟粒子与 `2.8~3.1` 秒「失明渐退 + 视线由地面缓慢抬起」的第一人称苏醒。
 
 ---
 

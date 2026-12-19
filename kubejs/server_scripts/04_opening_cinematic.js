@@ -11,7 +11,7 @@
  *
  * 管理员 / 测试常用指令（OP 权限 2）：
  *   /horizon_intro status   —— 查看当前配置模式、建造进度、演播状态与坠毁坐标
- *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱(t0_escape_pod_crash) + 黑碑(t0_monolith_149) + 轨道飞船(sh_starship_48)
+ *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱(t0_escape_pod_crash) + 方尖黑碑(sh_monolith_48) + 轨道飞船(sh_starship_48)
  *   /horizon_intro lobby    —— 把自己传送进黑色集结小屋测试按钮触发
  *   /horizon_intro play     —— 立即为你自己触发完整开场播片（轨道实机粒子+音效）并自动衔接第3阶段坠毁苏醒
  *   /horizon_intro wakeup   —— 跳过播片，直接测试地面着陆舱废墟 + 火烟粒子 + 2.8秒缓慢睁眼苏醒
@@ -213,7 +213,7 @@ function scanPadSurface(level, minX, minZ, maxX, maxZ) {
 
 function evaluateCandidateSite(level, cx, cz) {
   const mx = cx + 28;
-  const mz = cz - 2;
+  const mz = cz - 10;
   const crashStats = summarizeSamplePoints(level, [
     [cx - 2, cz + 7],
     [cx + 2, cz + 2],
@@ -223,9 +223,9 @@ function evaluateCandidateSite(level, cx, cz) {
     [cx + 8, cz + 7]
   ]);
   const monoStats = summarizeSamplePoints(level, [
-    [mx + 2, mz + 1],
-    [mx + 6, mz + 5],
-    [mx + 11, mz + 9]
+    [mx + 10, mz + 10],
+    [mx + 17, mz + 17],
+    [mx + 25, mz + 24]
   ]);
 
   const crashSpan = crashStats.maxY - crashStats.minY;
@@ -317,8 +317,10 @@ function buildGroundCrashSite(server, data) {
   const monoZ = site.monoZ;
 
   // 强制加载施工与结构放置区域，避免区块未加载导致 place template 静默失败
+  const flMinZ = Math.min(crashZ - 8, monoZ - 4);
+  const flMaxZ = Math.max(crashZ + 20, monoZ + 38);
   server.runCommandSilent(
-    `execute in minecraft:overworld run forceload add ${crashX - 8} ${crashZ - 8} ${monoX + 16} ${crashZ + 20}`
+    `execute in minecraft:overworld run forceload add ${crashX - 8} ${flMinZ} ${monoX + 38} ${flMaxZ}`
   );
 
   // 以整个着陆台 24x19 区域（再向外扩 2 格坑沿）的实际最高地表为锚点，而不是只信 6 点采样：
@@ -377,29 +379,37 @@ function buildGroundCrashSite(server, data) {
     `execute in minecraft:overworld run fill ${safeX - 1} ${safeY} ${safeZ - 1} ${safeX + 1} ${safeY + 2} ${safeZ + 1} minecraft:air`
   );
 
-  // 在着陆舱东偏北约 28 格地平线方向放置 1:4:9 黑碑遗迹 (14x20x12) 并在西侧基座放置勘测样本木桶
+  // 在着陆舱正东地平线方向放置粗野主义方尖黑碑 (sh_monolith_48: 35x48x35，入口已朝西面向玩家) 并在入口前放置勘测样本木桶
   server.runCommandSilent(
-    `execute in minecraft:overworld run fill ${monoX} ${monoY - 6} ${monoZ} ${monoX + 13} ${monoY - 1} ${monoZ + 11} minecraft:deepslate`
+    `execute in minecraft:overworld run fill ${monoX} ${monoY - 6} ${monoZ} ${monoX + 34} ${monoY - 1} ${monoZ + 34} minecraft:deepslate`
+  );
+  // 分两层清理 48 格净空（每层 35x35x24 = 29400 <= 32768 上限）
+  const monoTop1 = Math.min(319, monoY + 23);
+  const monoTop2 = Math.min(319, monoY + 47);
+  server.runCommandSilent(
+    `execute in minecraft:overworld run fill ${monoX} ${monoY} ${monoZ} ${monoX + 34} ${monoTop1} ${monoZ + 34} minecraft:air`
+  );
+  if (monoTop2 > monoTop1) {
+    server.runCommandSilent(
+      `execute in minecraft:overworld run fill ${monoX} ${monoTop1 + 1} ${monoZ} ${monoX + 34} ${monoTop2} ${monoZ + 34} minecraft:air`
+    );
+  }
+  server.runCommandSilent(
+    `execute in minecraft:overworld run place template horizon:sh_monolith_48 ${monoX} ${monoY} ${monoZ}`
   );
   server.runCommandSilent(
-    `execute in minecraft:overworld run fill ${monoX} ${monoY} ${monoZ} ${monoX + 13} ${Math.min(319, monoY + 36)} ${monoZ + 11} minecraft:air`
-  );
-  server.runCommandSilent(
-    `execute in minecraft:overworld run place template horizon:t0_monolith_149 ${monoX} ${monoY} ${monoZ}`
-  );
-  server.runCommandSilent(
-    `execute in minecraft:overworld run setblock ${monoX + 2} ${monoY + 1} ${monoZ + 4} minecraft:barrel[facing=west]{LootTable:"horizon:chests/monolith_cache",CustomName:'{"text":"1:4:9 勘测样本箱","color":"aqua"}'}`
+    `execute in minecraft:overworld run setblock ${monoX + 8} ${monoY} ${monoZ + 16} minecraft:barrel[facing=west]{LootTable:"horizon:chests/monolith_cache",CustomName:'{"text":"1:4:9 勘测样本箱","color":"aqua"}'}`
   );
 
   // 放置结果实机校验
   const podOk = overworld.getBlock(crashX + 11, baseY + 3, crashZ + 5).id === 'minecraft:chest';
-  const monoOk = overworld.getBlock(monoX + 6, monoY + 5, monoZ + 5).id === 'minecraft:black_concrete';
+  const monoOk = overworld.getBlock(monoX + 18, monoY + 2, monoZ + 17).id === 'minecraft:black_concrete';
   console.info(
     `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry} | padMinY=${padStats.minY} | padMaxY=${padStats.maxY} | padWater=${padStats.waterCount}`
   );
   if (!podOk || !monoOk) {
     console.error(
-      `[Silent Horizon Intro] Structure verification failed (podOk=${podOk}, monoOk=${monoOk}). Check whether kubejs/data/horizon/structures/t0_escape_pod_crash.nbt and t0_monolith_149.nbt exist in the modpack.`
+      `[Silent Horizon Intro] Structure verification failed (podOk=${podOk}, monoOk=${monoOk}). Check whether kubejs/data/horizon/structures/t0_escape_pod_crash.nbt and sh_monolith_48.nbt exist in the modpack.`
     );
   }
 
@@ -416,7 +426,7 @@ function buildGroundCrashSite(server, data) {
   data.putBoolean('mono_ok', monoOk);
 
   server.runCommandSilent(
-    `execute in minecraft:overworld run forceload remove ${crashX - 8} ${crashZ - 8} ${monoX + 16} ${crashZ + 20}`
+    `execute in minecraft:overworld run forceload remove ${crashX - 8} ${flMinZ} ${monoX + 38} ${flMaxZ}`
   );
 }
 
