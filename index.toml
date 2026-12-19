@@ -194,7 +194,7 @@ hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "394973f98cdcabbb61fb118bbf3e5d44e96e65d57a2043aa50b2edc0cf304168"
+hash = "bc2f688924febe56bc41482a5e84fe726b7472342391484a74158ba39f0004c5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
@@ -234,11 +234,11 @@ hash = "110f30ece46c287cb61f54ffaa392a0982d0264a5505e05bee3e2b7eacd37292"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t0_survival_supply.snbt"
-hash = "2db0c001b2602ee3cd6453d02d3c4d9d079a549966039b6d5dded20754437a78"
+hash = "a2d84cd67b63cd86233cc8e5743344536fd2d8c32344b4b92083c6bd57313eba"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t1_create_supply.snbt"
-hash = "390e1bfc0d8926a141f9fce968d5ad46fc58f9d858b0adf4e2b7d984feee8f86"
+hash = "432d6321e73a343774b0946b946c00901049a7e3c6a498f22a8f7396e1f02df6"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t2_ae2_supply.snbt"
@@ -630,7 +630,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "6e524ba17210d2355a747a0de947adad2782dd3d7bbc77860dadc9628ee7c8ab"
+hash = "7c0b5399836835ac7381985897d5ab1ed1d430675cd00c44af395764669c7af0"
 
 [[files]]
 file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"

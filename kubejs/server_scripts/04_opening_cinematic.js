@@ -29,6 +29,7 @@ const SCENE_LIVE_ID = 'horizon:opening_crash_live';
 const SCENE_VIDEO_ID = 'horizon:opening_crash_video';
 const CUTSCENE_TICKS = 278; // ~13.9s：卡在 14.0s 黑屏结尾瞬间完成传送与睁眼衔接
 const PREP_TICKS = 16; // 跨维度传到 ad_astra:earth_orbit 后等客户端加载区块再开播
+const GROUND_BUILD_DELAY_TICKS = 40; // 登录事件完成后再等地形区块生成，避免探测到空气把着陆场切进深坑
 
 // 黑色集结小屋（主世界高空 y=290 避开一切地形）
 const LOBBY_X = 0;
@@ -144,7 +145,7 @@ function getActiveSceneId(modeOverride) {
 let chunkLoadErrorLogged = false;
 
 function ensureChunkLoaded(level, x, z) {
-  // Level#getBlockState 使用 load=false，未加载区块会返回空气；先显式加载区块再探测地形。
+  // 玩家刚登录时区块可能尚未完成生成；先显式触发一次区块加载，再由延迟构建等待区块就绪。
   try {
     level.getChunk(x >> 4, z >> 4);
   } catch (err) {
@@ -429,13 +430,41 @@ function buildOrbitStudio(server, data) {
   data.putBoolean('orbit_built', true);
 }
 
+function scheduleGroundCrashSiteBuild(server, attempt) {
+  const data = getIntroData(server);
+  data.putBoolean('ground_pending', true);
+  server.scheduleInTicks(attempt === 0 ? GROUND_BUILD_DELAY_TICKS : 20, () => {
+    const d = getIntroData(server);
+    if (d.getBoolean('built')) {
+      d.putBoolean('ground_pending', false);
+      return;
+    }
+    try {
+      buildGroundCrashSite(server, d);
+      d.putBoolean('built', true);
+      d.putBoolean('ground_pending', false);
+      console.info('[Silent Horizon Intro] Black assembly lobby and ground crash site built.');
+    } catch (err) {
+      console.error('[Silent Horizon Intro] Deferred ground crash site build failed: ' + formatError(err));
+      if (attempt < 4) {
+        scheduleGroundCrashSiteBuild(server, attempt + 1);
+      } else {
+        d.putBoolean('ground_pending', false);
+      }
+    }
+  });
+}
+
 function ensureIntroBuilt(server) {
   const data = getIntroData(server);
-  if (!data.getBoolean('built')) {
-    buildBlackLobby(server);
-    buildGroundCrashSite(server, data);
-    data.putBoolean('built', true);
-    console.info('[Silent Horizon Intro] Black assembly lobby and ground crash site built.');
+  if (!data.getBoolean('lobby_built')) {
+    if (!data.getBoolean('built')) {
+      buildBlackLobby(server);
+    }
+    data.putBoolean('lobby_built', true);
+  }
+  if (!data.getBoolean('built') && !data.getBoolean('ground_pending')) {
+    scheduleGroundCrashSiteBuild(server, 0);
   }
   if (!data.getBoolean('orbit_built')) {
     buildOrbitStudio(server, data);
@@ -558,6 +587,11 @@ function spawnCrashWreckageParticles(server, cx, cy, cz) {
 
 function executeWakeupForTargets(server, targetNames) {
   const data = ensureIntroBuilt(server);
+  if (!data.getBoolean('built')) {
+    console.warn('[Silent Horizon Intro] Wakeup delayed: ground crash site is not built yet. Retrying in 20 ticks.');
+    server.scheduleInTicks(20, () => executeWakeupForTargets(server, targetNames));
+    return;
+  }
   const safeX = data.getInt('safe_x') + 0.5;
   const safeY = data.getInt('safe_y');
   const safeZ = data.getInt('safe_z') + 0.5;
