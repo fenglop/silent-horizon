@@ -571,8 +571,15 @@
 		}
 		{
 			dependencies: ["0000000000002001"]
+			description: [
+				"&b[紧急日志 // 基础采集]&r 任何工业体系的起点都不是钢铁，而是木头。"
+				""
+				"&e[采集目标]&r 在周围砍伐并收集 &b1 根橡木原木&r，用于制作工作台、木镐与后续熔炉的燃料。"
+				"&0&m（先撸树，老祖宗传下来的物理学）&r"
+			]
+			icon: "minecraft:oak_log"
 			id: "6B6DECEEDC1E5C19"
-			invisible: true
+			subtitle: "基础采集：先来点木头"
 			tasks: [{
 				id: "7EFB942085F691EF"
 				item: {
@@ -582,6 +589,7 @@
 				}
 				type: "item"
 			}]
+			title: "基础采集：第一根原木"
 			x: -2.5d
 			y: 0.0d
 		}
