@@ -4,6 +4,13 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-19
+
+### 2026-12-19 · 补齐鼠标手势与 Curios 饰品栏（笔记 #6、#9）
+- **Shift+左键连续搬运（#6）**：通过 Packwiz 新增客户端模组 **Mouse Tweaks**（`MouseTweaks-forge-mc1.20.1-2.25.1.jar`，`side = "client"`）。启用其默认的 `LMB Tweak (without item)`：按住 Shift 并按住左键拖过物品栏，多格物品会连续触发 shift-click，移入精妙背包上层存储区；与 Sophisticated Core 既有 `mouseTweaksScrollEnabled = true` 配置对齐。`config/MouseTweaks.cfg` 维持本地不追踪。追踪模组 51 → 52 个。
+- **背包饰品栏位（#9）**：通过 Packwiz 新增 **Curios API**（`curios-forge-5.14.1+1.20.1.jar`，`side = "both"`）。Sophisticated Backpacks 3.26.27.2293 自带 `compat/curios` 与 `data/curios/tags/items/back.json`，安装 Curios 后即可将精妙背包装备到背饰栏并渲染在角色背部。追踪模组 52 → 53 个。
+- **索引与待验证**：`packwiz refresh` 已刷新 `index.toml`；待实机验证（客户端需同步 Mouse Tweaks，客户端与服务端需同步 Curios）。
+
 ## [未打标签 / dev 最新] - 2026-12-18
 
 ### 2026-12-18 · T1–T2 工业枢纽联动、任务扩充（44 任务 + 4 奖励池）与主界面终端 UI
