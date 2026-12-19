@@ -11,6 +11,9 @@
 - **背包饰品栏位（#9）**：通过 Packwiz 新增 **Curios API**（`curios-forge-5.14.1+1.20.1.jar`，`side = "both"`）。Sophisticated Backpacks 3.26.27.2293 自带 `compat/curios` 与 `data/curios/tags/items/back.json`，安装 Curios 后即可将精妙背包装备到背饰栏并渲染在角色背部。追踪模组 52 → 53 个。
 - **索引与待验证**：`packwiz refresh` 已刷新 `index.toml`；待实机验证（客户端需同步 Mouse Tweaks，客户端与服务端需同步 Curios）。
 
+### 2026-12-19 · 新增 IMBlocker 输入法冲突修复（笔记 #1）
+- 将本机手动加入的 **IMBlocker 5.6.3** 纳入 Packwiz 追踪（`IMBlocker-5.6.3-forge+1.17-1.20.4.jar`，`side = "client"`），用于在一键挖矿等场景自动屏蔽输入法，修复中英文输入法冲突；追踪模组 53 → 54 个。`config/imblocker.json` 维持本地不追踪。
+
 ## [未打标签 / dev 最新] - 2026-12-18
 
 ### 2026-12-18 · T1–T2 工业枢纽联动、任务扩充（44 任务 + 4 奖励池）与主界面终端 UI

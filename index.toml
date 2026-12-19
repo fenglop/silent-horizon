@@ -788,6 +788,11 @@ hash = "7cbc557e23729a2ab1a0dfa8832359edb640a9c4b2f1919e7c43cd5c7ccfdf3c"
 metafile = true
 
 [[files]]
+file = "mods/imblocker-original.pw.toml"
+hash = "f672075a7963971e66cb48401e49958b4dcd7c4bce23bedb6599d9b6c4036579"
+metafile = true
+
+[[files]]
 file = "mods/inventory-tweaks-refoxed.pw.toml"
 hash = "dc6f321ebe3d5c3dad851d7b10ca049bc9664ba80c53b57748a2bc5aed4d08af"
 metafile = true
