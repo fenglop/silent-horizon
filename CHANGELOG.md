@@ -6,6 +6,11 @@
 
 ## [未打标签 / dev 最新] - 2026-12-19
 
+### 2026-12-19 · T0 任务书详细化扩写（对照 CTI 详细度）
+- **保留玩家手工调整**：同步版本 10 存档中的 T0 布局改动（起始节点左移、新增隐藏前置「1× 橡木原木」、依赖关系与节点位置调整等）；隐藏节点保持隐藏，未改动任务 ID、奖励与阶段解锁逻辑。
+- **重写全部 12 个可见 T0 任务描述**（`config/ftbquests/quests/chapters/t0.snbt`）：补充逐步流程、双通道获取方式、精确配方与数量、前置/翻页提示、避坑说明与下一步指引；「先驱者残骸回收」保留并展开玩家原句的 `&0&m（去自家偷点）&r`，其余节点加入同格式的隐藏吐槽/小提示。
+- **校验**：SNBT 括号/引号闭合、全包 353 个 16 位任务树 ID 无重复；待导入新包实机查看 T0 文本与翻页排版。
+
 ### 2026-12-19 · 补齐鼠标手势与 Curios 饰品栏（笔记 #6、#9）
 - **Shift+左键连续搬运（#6）**：通过 Packwiz 新增客户端模组 **Mouse Tweaks**（`MouseTweaks-forge-mc1.20.1-2.25.1.jar`，`side = "client"`）。启用其默认的 `LMB Tweak (without item)`：按住 Shift 并按住左键拖过物品栏，多格物品会连续触发 shift-click，移入精妙背包上层存储区；与 Sophisticated Core 既有 `mouseTweaksScrollEnabled = true` 配置对齐。`config/MouseTweaks.cfg` 维持本地不追踪。追踪模组 51 → 52 个。
 - **背包饰品栏位（#9）**：通过 Packwiz 新增 **Curios API**（`curios-forge-5.14.1+1.20.1.jar`，`side = "both"`）。Sophisticated Backpacks 3.26.27.2293 自带 `compat/curios` 与 `data/curios/tags/items/back.json`，安装 Curios 后即可将精妙背包装备到背饰栏并渲染在角色背部。追踪模组 52 → 53 个。
