@@ -4,7 +4,6 @@
 .packwizignore
 README.md
 CHANGELOG.md
-release.ps1
 docs/
 /structures/
 !kubejs/data/horizon/structures/

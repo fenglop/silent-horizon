@@ -38,7 +38,6 @@
 
 - **单一真源 + Junction 同步**：所有修改只写入 `D:\MC-Modpack\silent-horizon`，通过 4 条 Junction（`kubejs`、`config`、`defaultconfigs`、`ldlib`）同时同步到 PCL2 客户端与 `D:\MC-Modpack\dev-server`。
 - **排错三步闭环**：`看双端 latest.log -> javap 查目标 jar 真实字节码 -> 先无头跑通 dev-server 冒烟测试再进客户端`。
-- **出包与桌面同步（每次更新必做）**：提交 `dev` 后执行 `.\release.ps1`（内部执行 `packwiz refresh` → `packwiz mr export` → 以 `Silent Horizon-<version>-<commit短哈希>.mrpack` 复制到桌面并删除同前缀旧包）。
 - **编码铁律**：
   - MC 读取的 `.json` / `.js` / `.toml` / `.gitignore` / `.packwizignore` 一律 **UTF-8 无 BOM + LF**。
   - Windows PowerShell 5.1 含中文 `.ps1` 脚本一律 **UTF-8 带 BOM**。
