@@ -68,7 +68,7 @@
 				type: "checkmark"
 			}]
 			title: "紧急唤醒：系统自检"
-			x: -6.0d
+			x: -7.5d
 			y: 0.0d
 		}
 		{
@@ -96,7 +96,7 @@
 				}
 				{
 					count: 4
-					id: "915E4864DAB7B2D2"
+					id: "7F8D9BB200DEA20C"
 					item: "minecraft:iron_ingot"
 					type: "item"
 				}
@@ -114,7 +114,7 @@
 				type: "item"
 			}]
 			title: "先驱者残骸回收"
-			x: -4.5d
+			x: -6.0d
 			y: -2.0d
 		}
 		{
@@ -155,7 +155,7 @@
 				type: "item"
 			}]
 			title: "未知致密物质：黑碑残片"
-			x: -1.5d
+			x: -3.5d
 			y: -2.0d
 		}
 		{
@@ -244,7 +244,7 @@
 				}
 				{
 					count: 16
-					id: "D862A63204DBF2BD"
+					id: "4685653CA25D66F9"
 					item: "minecraft:andesite"
 					type: "item"
 				}
@@ -395,7 +395,7 @@
 				}
 			]
 			title: "火种与矿洞照明"
-			x: -3.5d
+			x: -4.5d
 			y: 2.0d
 		}
 		{
@@ -432,7 +432,7 @@
 				}
 				{
 					count: 8
-					id: "98384FE5E5E36CC5"
+					id: "060866C19F357C64"
 					item: "minecraft:copper_ingot"
 					type: "item"
 				}
@@ -487,7 +487,7 @@
 					type: "item"
 				}
 				{
-					id: "C78AEABDB5BEB6F3"
+					id: "15F8B13EFA35376E"
 					item: "sophisticatedbackpacks:stack_upgrade_starter_tier"
 					type: "item"
 				}
@@ -546,7 +546,7 @@
 				}
 				{
 					count: 8
-					id: "8EF2A70731C8050D"
+					id: "4A194CDB1A977686"
 					item: "minecraft:iron_ingot"
 					type: "item"
 				}
@@ -592,7 +592,7 @@
 				}
 				{
 					count: 8
-					id: "8519B3C6EF98A4E5"
+					id: "72D65907AAAF11C1"
 					item: "minecraft:copper_ingot"
 					type: "item"
 				}
@@ -712,7 +712,7 @@
 				}
 				{
 					count: 8
-					id: "A761E7F1781746B9"
+					id: "7DECFDF70DFA108C"
 					item: "minecraft:cooked_beef"
 					type: "item"
 				}
@@ -723,7 +723,7 @@
 					count: 4L
 					id: "7EFB942085F691EF"
 					item: {
-						Count: 1b
+						Count: 1
 						id: "itemfilters:tag"
 						tag: {
 							value: "minecraft:logs"
@@ -740,7 +740,7 @@
 				}
 			]
 			title: "基础采集：木头与圆石"
-			x: -3.5d
+			x: -5.5d
 			y: 0.0d
 		}
 		{
@@ -771,7 +771,7 @@
 					type: "item"
 				}
 				{
-					id: "CCCDA2C6101C5BAB"
+					id: "20DA8ACD7480342E"
 					type: "xp"
 					xp: 20
 				}
@@ -783,7 +783,9 @@
 					item: {
 						Count: 1
 						id: "minecraft:stone_pickaxe"
-						tag: { }
+						tag: {
+							Damage: 0
+						}
 					}
 					type: "item"
 					weak_nbt_match: true
@@ -795,7 +797,7 @@
 				}
 			]
 			title: "石器整备与熔炉点火"
-			x: -2.5d
+			x: -3.5d
 			y: 0.0d
 		}
 	]

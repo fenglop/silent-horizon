@@ -182,7 +182,7 @@ hash = "599df95790d200ac55689c0885eba9dc1cdacaae3a4b2649092271173dabff51"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "3b54d8cd66b16a84954181137d90580828fa9db5fa1d30e49be4c4fcf5e06a45"
+hash = "62b6a1db13896edcc556369d4ec863dd02e4e0ff5a6e829b7211b220db1b264e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_protocol.snbt"
@@ -194,27 +194,27 @@ hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "bc2f688924febe56bc41482a5e84fe726b7472342391484a74158ba39f0004c5"
+hash = "893007c0d8fd2ecc837baeb2b52be60ecca6b6c0c6f47cd90632b6a881e960bf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "f0fb132558855d7b41be05b02ed774c434e529bce8aa2acbdd7961b4e763d95c"
+hash = "4582d774cdb42325852254d8891d18b2a71c48167a3eb6aa0fa4484cc3dbd1a8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "a798ed080686b772b2fe8594040ee3d196dbd09b43f5c2c5ea1f40cd53866266"
+hash = "cf1936addeac4c73de721749168f133e6e1ac2630c6db23f65676b05f3b3c0af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "2c6cb10a95720a5d269cb00530f5196db11ad2d3de480b52fe4148285501c070"
+hash = "b8f3254a274b71c3cb3fcf5778910868a46fb9082bde296351ab570c94be4939"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
-hash = "0f349beeac590cccdeaaa0c0dafec310fadd99591fe3b55683235dd20bb10be9"
+hash = "be6c3671574894eabf9e9372999dca0278d602438da4ff609d901b43edfdf2e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
-hash = "12f6e134b71730e8fa26ccd3615f7be2a23c09fea9ae43c32ea673c2dfa2ce6a"
+hash = "f35e6fa2008b47ca040187b41411d8bf83cdd5b59efe2f3eb6d9479b67d5230a"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tips_ae2.snbt"
@@ -234,7 +234,7 @@ hash = "110f30ece46c287cb61f54ffaa392a0982d0264a5505e05bee3e2b7eacd37292"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t0_survival_supply.snbt"
-hash = "a2d84cd67b63cd86233cc8e5743344536fd2d8c32344b4b92083c6bd57313eba"
+hash = "5e6efc01cc1f47e62dba6de96476c48b9f8f1ec1beb3d10724fe146c94945e46"
 
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t1_create_supply.snbt"
