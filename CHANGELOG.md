@@ -10,6 +10,7 @@
 - **Shift+左键连续搬运（#6）**：通过 Packwiz 新增客户端模组 **Mouse Tweaks**（`MouseTweaks-forge-mc1.20.1-2.25.1.jar`，`side = "client"`）。启用其默认的 `LMB Tweak (without item)`：按住 Shift 并按住左键拖过物品栏，多格物品会连续触发 shift-click，移入精妙背包上层存储区；与 Sophisticated Core 既有 `mouseTweaksScrollEnabled = true` 配置对齐。`config/MouseTweaks.cfg` 维持本地不追踪。追踪模组 51 → 52 个。
 - **背包饰品栏位（#9）**：通过 Packwiz 新增 **Curios API**（`curios-forge-5.14.1+1.20.1.jar`，`side = "both"`）。Sophisticated Backpacks 3.26.27.2293 自带 `compat/curios` 与 `data/curios/tags/items/back.json`，安装 Curios 后即可将精妙背包装备到背饰栏并渲染在角色背部。追踪模组 52 → 53 个。
 - **索引与待验证**：`packwiz refresh` 已刷新 `index.toml`；待实机验证（客户端需同步 Mouse Tweaks，客户端与服务端需同步 Curios）。
+- **发布包桌面同步（流程固化）**：新增 `release.ps1`（`packwiz refresh` → `packwiz mr export` → 以提交短哈希命名复制到桌面并清理同前缀旧包）；README、`docs/mbd2_dev_playbook.md` 与 `.packwizignore` 同步登记，今后每次更新提交 `dev` 后都必须执行。
 
 ## [未打标签 / dev 最新] - 2026-12-18
 
