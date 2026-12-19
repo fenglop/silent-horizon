@@ -41,6 +41,7 @@ const BUTTON_Z = -2;
 // 地面着陆舱废墟与 1:4:9 黑碑回退基准坐标（优先从世界出生点向外自动搜索干燥平坦陆地）
 const DEFAULT_CRASH_X = 16;
 const DEFAULT_CRASH_Z = 16;
+const POD_EMBED_DEPTH = 1; // 着陆舱底边相对地表最高实体方块下压的格数（坑壁约 2 层）
 
 const SKIP_SURFACE_IDS = {
   'minecraft:air': true,
@@ -176,6 +177,24 @@ function summarizeSamplePoints(level, points) {
   return { minY: minY, maxY: maxY, waterCount: waterCount };
 }
 
+// 扫描整块施工平台（含边角）的地表高度，返回 probeDrySurface 语义的 maxY（地表最高实体方块上方一层的 y）。
+function scanPadSurface(level, minX, minZ, maxX, maxZ) {
+  let minY = 999;
+  let maxY = -999;
+  let waterCount = 0;
+  for (let x = minX; x <= maxX; x++) {
+    for (let z = minZ; z <= maxZ; z++) {
+      const res = probeDrySurface(level, x, z);
+      if (!res.ok || res.water) {
+        waterCount++;
+      }
+      if (res.y < minY) minY = res.y;
+      if (res.y > maxY) maxY = res.y;
+    }
+  }
+  return { minY: minY, maxY: maxY, waterCount: waterCount };
+}
+
 function evaluateCandidateSite(level, cx, cz) {
   const mx = cx + 28;
   const mz = cz - 2;
@@ -276,7 +295,6 @@ function buildGroundCrashSite(server, data) {
   const overworld = server.overworld();
   const site = findDryFlatCrashSite(overworld);
   const crashX = site.crashX;
-  const baseY = site.baseY;
   const crashZ = site.crashZ;
   const monoX = site.monoX;
   const monoY = site.monoY;
@@ -286,6 +304,19 @@ function buildGroundCrashSite(server, data) {
   server.runCommandSilent(
     `execute in minecraft:overworld run forceload add ${crashX - 8} ${crashZ - 8} ${monoX + 16} ${crashZ + 20}`
   );
+
+  // 以整个着陆台 24x19 区域（再向外扩 2 格坑沿）的实际最高地表为锚点，而不是只信 6 点采样：
+  // probeDrySurface 返回最高实体方块上方一层，因此底边再下压 POD_EMBED_DEPTH 格；
+  // 既避免在坡地/凹地边缘切出深坑，也保证着陆舱只比地表低约 1-2 层。
+  const PAD_MARGIN = 2;
+  const padStats = scanPadSurface(
+    overworld,
+    crashX - 4 - PAD_MARGIN,
+    crashZ - 2 - PAD_MARGIN,
+    crashX + 19 + PAD_MARGIN,
+    crashZ + 16 + PAD_MARGIN
+  );
+  const baseY = Math.max(64, padStats.maxY - 1 - POD_EMBED_DEPTH);
 
   // 垫实 6 格深着陆台地基（范围 24x19，含前方安全落脚点），避免坡地边缘悬空
   server.runCommandSilent(
@@ -343,7 +374,7 @@ function buildGroundCrashSite(server, data) {
   const podOk = overworld.getBlock(crashX + 11, baseY + 3, crashZ + 5).id === 'minecraft:chest';
   const monoOk = overworld.getBlock(monoX + 6, monoY + 5, monoZ + 5).id === 'minecraft:black_concrete';
   console.info(
-    `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry}`
+    `[Silent Horizon Intro] Crash site built at (${crashX},${baseY},${crashZ}) podOk=${podOk} | Monolith at (${monoX},${monoY},${monoZ}) monoOk=${monoOk} | dry=${site.dry} | padMaxY=${padStats.maxY}`
   );
   if (!podOk || !monoOk) {
     console.error(

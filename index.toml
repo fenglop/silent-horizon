@@ -630,7 +630,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "d8618d6754f804eb7d83ce12389ee006782dc384f96c81c93a20c6eed17cb058"
+hash = "05d562764adcd42b5b4b138e60d61e20e80ff8aaa9093c7e0d82aceb63701c28"
 
 [[files]]
 file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"
