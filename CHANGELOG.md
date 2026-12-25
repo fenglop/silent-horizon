@@ -4,6 +4,15 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-25
+
+### 2026-12-25 · 建立仓库单一技术真源（AGENTS.md + docs/runbooks + create_sim_lint）并对齐 Obsidian 路由镜像
+- **单一技术真源与按需路由（`AGENTS.md`、`docs/runbooks/`、`docs/adr/`）**：
+  - 新增常驻入口 `AGENTS.md`，收敛版本基线、4 条 Junction 映射、编码红线、三步排错 SOP 与按需路由表（含 `FancyMenu / Drippy` UI 路由），并明确 Obsidian 总路由与 5 张研究子卡为个人知识库跨对话轻量路由壳 / 只读摘要镜像；
+  - 将原 `docs/mbd2_dev_playbook.md`（保留迁移指针）无损拆分为 6 份专题 Runbook（`mbd2_ldlib.md`、`cutscenes_kubejs.md`、`create_blueprints.md`、`packwiz_quests_worldgen.md`、`architecture_schematics.md`、`hypotheses_and_unknowns.md`）与 2 份历史复盘 ADR（`docs/adr/`）。
+- **Create 6.0.8 离线静态校验门禁（`scripts/create_sim_lint.py`）**：固化 5 条字节码传动/机械手/分拣硬规则与未建模方块告警，`--self-test` 6/6 全通过。
+- **防污染忽略门禁（`.packwizignore`）**：显式排除 `AGENTS.md`、`scripts/` 与 `config/worldedit/schematics/`，确保开发期规范、脚本与本地蓝图不污染玩家 `.mrpack` 与 `index.toml`。
+
 ## [未打标签 / dev 最新] - 2026-12-19
 
 ### 2026-12-19 · 替换开局黑碑为 48 格粗野主义方尖碑巨塔（`sh_monolith_48.nbt`）

@@ -37,3 +37,8 @@ config/fancymenu/assets/1.jpeg
 config/fancymenu/assets/2.jpeg
 config/fancymenu/assets/title_bg_horizon_2x.png
 config/konkrete/
+
+# 开发期 AI 协作规范、离线校验脚本与本地 WorldEdit 蓝图（不打入玩家 .mrpack）
+AGENTS.md
+scripts/
+config/worldedit/schematics/

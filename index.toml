@@ -401,30 +401,6 @@ file = "config/watermedia.toml"
 hash = "6750cfbf1fb1e579baf786362c453834d82293a9080ae98668823949be12d041"
 
 [[files]]
-file = "config/worldedit/schematics/sh_orbital_ring_200.schem"
-hash = "2bc1c981cfeb98f11b55ffdbb509c6a5ca6fb64528e3a1e8c7736cf1abb54a04"
-
-[[files]]
-file = "config/worldedit/schematics/sh_starship_48.schem"
-hash = "ccb07e4c7f356c1e57bbf02b1a2c5914cd147f8ec75b5a7c6f1ef61bb1be7c29"
-
-[[files]]
-file = "config/worldedit/schematics/t0_escape_pod_crash.schem"
-hash = "f0aea3c222b676fbabb5a0602c9db86471b7ad1ff964aab33d48823d0d98aa24"
-
-[[files]]
-file = "config/worldedit/schematics/t0_escape_pod_create.schem"
-hash = "01873d1895809edabbe39f032247b04c57c74a4e03f2e7813c6fe09c7de33d09"
-
-[[files]]
-file = "config/worldedit/schematics/t3_deep_space_array.schem"
-hash = "5653a6e733d98878c278f725fd9a34864c2a28c3121726385274cb148c83ac5f"
-
-[[files]]
-file = "config/worldedit/schematics/t3_deep_space_array_v2.schem"
-hash = "e51d1f454fd5a051933dbb66a791e76ac0665098e229e74f835d521c55ce661d"
-
-[[files]]
 file = "config/worldedit/worldedit.properties"
 hash = "53ef12192dc9f570ff48c40e04f7b42d1c914085dce72eefbf40cab35cb0bc85"
 

@@ -1,0 +1,76 @@
+# Runbook: 待验证假设与未拍板项汇总
+
+> **定位**：集中追踪所有尚未经实机验证的技术假设（`MC-HYP-*`）与待团队拍板的未知项（`MC-UNK-*`），避免散落在多个手册中造成遗漏或误把推测当成 `Verified` 事实。
+> **流转规则**：验证通过后迁入对应专题 Runbook 并标 `Status: Verified`；推翻后注明原因并标 `Deprecated`。
+
+---
+
+## 一、待验证假设（`MC-HYP-*`）
+
+### `MC-HYP-001` · 巨构独立仓位（`MBDPartMachine`）与 40 格大外壳解耦联调
+`[ID: MC-HYP-001 | Status: Needs-Reverify | Baseline: MBD2 1.0.40 | LastVerified: 2026-12-20]`
+- **假设内容**：从 `3×3×3` 单控制器自带槽位外推至 `9×9×9` `horizon:deep_space_listening_array`（独立输入/输出仓 `MBDPartMachine` + `controller:...@ui:` 绑定），以及核心区 `11×11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与 40 格大建筑外壳解耦联调。
+- **待验重点**：多人联机同步、区块卸载重载、`/mbd2 reload_machine_projects` 后的行为稳定性。
+- **验收标准**：核心区成型且独立仓位 IO 正常，重进区块或联机状态下无失联/吞物。
+
+### `MC-HYP-002` · `horizon_listening_core` GeckoLib 接入与光影兼容性
+`[ID: MC-HYP-002 | Status: Needs-Reverify | Baseline: GeckoLib 4.8.6 + Oculus | LastVerified: 2026-12-20]`
+- **假设内容**：当前已有 `horizon_listening_core` 的 `.geo.json`、`.animation.json` 与贴图，挂进 MBD2 状态机后的客户端渲染与服务端占位兼容性，以及 `_glowmask.png` 自发光层在开启光影（Oculus）后的渲染表现。
+- **验收标准**：`F3+T` 后双端无缺材质/崩溃，`waiting/working` 动画正常切换，开启 Oculus 后自发光层无黑块或过曝。
+
+### `MC-HYP-003` · 独立 Fabric `Axiom` 导出的 `.schem` 跨端迁入 Forge 1.20.1
+`[ID: MC-HYP-003 | Status: Needs-Reverify | Baseline: Axiom (Fabric 1.20.1) -> Forge 47.4.29 | LastVerified: 2026-12-20]`
+- **假设内容**：建筑队友在独立纯净 Fabric `Axiom` 实例导出的 `.schem` 迁入本包 `Forge 1.20.1` 的实操流程与 BlockState 兼容度。
+- **验收标准**：迁入后经 WorldEdit 粘贴（`allow-symbolic-links=true`）无方块丢失或朝向错乱，且未污染正式包。
+
+### `MC-HYP-004` · T0–T1 `FTB Quests + Game Stages + Recipe Stages + KubeJS` 串行联调
+`[ID: MC-HYP-004 | Status: Needs-Reverify | Baseline: FTB Quests + KubeJS 2001.6.5 | LastVerified: 2026-12-20]`
+- **假设内容**：T0–T1 全链路阶段解锁、配方隐藏/开放及任务书触发器在干净存档从零手打时无隐性死锁或逃课漏洞。
+- **验收标准**：完成白盒试玩且无合成死锁、无超模逃课，阶段触发与 EMI 显示一致。
+
+### `MC-HYP-005` · 开场轨道演播室与 2026-12-19 修复的客户端/多人包实测
+`[ID: MC-HYP-005 | Status: Needs-Reverify | Baseline: dev@0564b9d | LastVerified: 2026-12-20]`
+- **假设内容**：
+  1. `deep_space_nebula.png` 在 `earth_orbit.json` 中的天穹视角、轨道实时粒子密度与 24 条 Mod 音效实际响度平衡；
+  2. 新世界首次生成时 `04_opening_cinematic.js` 延迟 `40 tick` + `ensureChunkLoaded` + `scanPadSurface` 三次修复及新黑碑 `sh_monolith_48` 的实机视觉与坐标校验；
+  3. 导出测试 `.mrpack`（**注**：旧记录中 `Silent-Horizon-0.1.0-alpha-cc108bb.mrpack` 已过期，后续应以最新 `dev` commit 导出包为准）的多人导入流程。
+- **验收标准**：新世界着陆舱不再陷入深坑，`monoOk=true` 且黑碑西门面向苏醒点，多人无卡黑屋或粒子掉帧问题。
+
+### `MC-HYP-006` · Create 6.0.8 两份生存向蓝图 PCL2 实机验收
+`[ID: MC-HYP-006 | Status: Needs-Reverify | Baseline: Create 6.0.8 | LastVerified: 2026-12-20]`
+- **待测文件**：`config/worldedit/schematics/sh_create_tunnel_bore_6x6.schem` 与 `sh_create_iron_farm_survival.schem`（均已通过 `scripts/create_sim_lint.py` 静态校验）。
+- **验收标准**：
+  1. **盾构机**：放矿车、拉拉杆、向北推进时正常装配，排液/铺轨/回收铁轨与红石火把正常，且不粘连地面或山体；
+  2. **刷铁机**：水轮自动起转（3 秒 `lazyTickRate` 后）、风扇东向透铁栅栏水洗、木桶稳定产出 `iron_ingot` 且燧石岩浆池无堵塞。
+
+### `MC-HYP-007` · 本地 MC 高层调试桥接 MVP（层 2）
+`[ID: MC-HYP-007 | Status: Needs-Reverify | Baseline: 本地调试期限定 | LastVerified: 2026-12-20]`
+- **设计边界**：仅绑定 `127.0.0.1`、Server Thread 排队执行、限定测试区且**不入正式整合包**；只暴露约 6 个高层原子接口：`paste_schematic(name, pos, clear_box)`、`use_item_on(item_id, pos, face, sneak)`、`spawn_or_trigger(...)`、`inspect_kinetics(box)`、`inspect_state(box)`、`reset_box(box)`。
+- **优先 MVP**：先打通 `paste_schematic` + `use_item_on` + `inspect_kinetics` 3 个核心接口。
+- **验收标准**：在常驻测试世界不重启前提下，AI 通过 MCP `10 秒` 内完成“粘贴蓝图 → 真实道具启动 → 回读真实转速/产出”，且对正式包 `pack.toml` / `index.toml` 零污染。
+
+### `MC-HYP-008` · 火星独占锇矿脉密度与 T2 硅基基板节奏
+`[ID: MC-HYP-008 | Status: Needs-Reverify | Baseline: Mekanism 10.4.16 + Ad Astra 1.15.21 | LastVerified: 2026-12-20]`
+- **假设内容**：`mekanism:osmium_ore` 注入火星 3 群系（`Y=-64..96`）后的实际矿脉密度与开采体验，以及 T2 串联 AE2 陨石制作 `horizon:silicon_substrate` 的进度节奏。
+- **验收标准**：主世界无锇矿、火星稳定可挖到足够锇矿；T2 地球阶段推进顺畅无材料卡点。
+
+### `MC-HYP-009` · `ftb-chunks-forge-2001.3.9` 小地图花屏排查
+`[ID: MC-HYP-009 | Status: Needs-Reverify | Baseline: ftb-chunks-forge-2001.3.9 | LastVerified: 2026-12-18]`
+- **现状**：`ftb-chunks-forge-2001.3.9` 已为最新 1.20.1 版本，待测试端实机确认触发花屏条件（如显卡驱动/光影/分辨率）。
+- **验收标准**：复现并定位触发条件，拍板采用配置调优或切换 Xaero 地图。
+
+---
+
+## 二、未知项（待团队拍板，`MC-UNK-*`）
+
+### `MC-UNK-001` · 首版目标体量与通关时长定档
+`[ID: MC-UNK-001 | Status: Needs-Reverify | Baseline: N/A | LastVerified: 2026-12-20]`
+- 定位为 `20–40 小时` 精致中小型整合包，还是更长线多星球巨构包？
+
+### `MC-UNK-002` · 原版奇幻要素处理（下界 / 末地 / 附魔）
+`[ID: MC-UNK-002 | Status: Needs-Reverify | Baseline: N/A | LastVerified: 2026-12-20]`
+- 下界目前暂定可作为无限岩浆来源地；下界、末地与附魔整体做科幻转译还是弱化旁路尚未定案。
+
+### `MC-UNK-003` · 本地调试期高层桥接实现选型
+`[ID: MC-UNK-003 | Status: Needs-Reverify | Baseline: N/A | LastVerified: 2026-12-20]`
+- 层 2 本地调试桥采用「KubeJS 本地桥接」还是「纯开发期几十 KB 极简独立 Forge 调试 Mod + MCP Server」尚未拍板（需结合开发维护成本与调用原生 `Item.useOn` 的完整度决定）。

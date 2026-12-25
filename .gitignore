@@ -51,3 +51,7 @@ config/fancymenu/assets/1.jpeg
 config/fancymenu/assets/2.jpeg
 config/fancymenu/assets/title_bg_horizon_2x.png
 config/konkrete/
+
+# Python 字节码缓存
+__pycache__/
+*.pyc

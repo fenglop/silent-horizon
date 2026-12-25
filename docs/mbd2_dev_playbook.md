@@ -1,5 +1,7 @@
 # Silent Horizon (MC 1.20.1 / Forge 47.4.29) — MBD2 与双端开发经验手册
 
+> **⚠️ 迁移指针（2026-12-20）**：本文档的全部有效实测内容（含 MBD2/LDLib/GeckoLib 4.8.6、`create:train_door`、3 种建筑工具链与待测项）已无损迁入单一技术真源 `AGENTS.md` 与 `docs/runbooks/`（见 `docs/runbooks/mbd2_ldlib.md`、`create_blueprints.md`、`architecture_schematics.md`、`hypotheses_and_unknowns.md`）。原正文暂保留防死链，后续请只更新 `docs/runbooks/`，待人工确认后再清理本文件。
+
 > 适用基线：`MC 1.20.1` · `Forge 47.4.29` · `Multiblocked2 1.0.40` · `LDLib 1.0.52.a` · `Create 6.0.8` · `Mekanism 10.4.16` · `Ad Astra 1.15.21` · `EMI 1.1.24`
 
 ## 0. 研究资产保质期与推翻原则
