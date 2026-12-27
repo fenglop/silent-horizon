@@ -2,7 +2,12 @@
   "pack.horizon.name": "Silent Horizon",
   "block.horizon.test_radar_controller": "Deep Space Signal Receiver (Test Whitebox)",
   "block.horizon.array_activator": "Deep Space Array Activator",
+  "block.horizon.deep_space_listening_array": "Deep Space Listening Array Controller",
+  "block.horizon.array_energy_hatch": "Array Energy Input Hatch",
+  "block.horizon.array_item_input": "Array Substrate Input Bus",
+  "block.horizon.array_item_output": "Array Signal Output Bus",
   "mbd2.recipe_type.horizon.test_radar": "Deep Space Signal Test",
+  "mbd2.recipe_type.horizon.deep_space_listening": "Deep Space Listening Array",
   "item.horizon.salvaged_hull_plate": "Salvaged Hull Plate",
   "item.horizon.monolith_fragment": "Monolith Fragment",
   "item.horizon.incomplete_steam_core": "Incomplete Steam Core",
@@ -12,5 +17,7 @@
   "item.horizon.electromagnetic_rotor": "Electromagnetic Rotor",
   "item.horizon.t2_logic_core": "T2 Integrated Logic Core",
   "item.horizon.atmospheric_noise_residue": "Atmospheric Noise Residue",
-  "item.horizon.orbital_spectrum_key": "Orbital Spectrum Key"
+  "item.horizon.orbital_spectrum_key": "Orbital Spectrum Key",
+  "item.horizon.anomaly_signal_data": "Deep Space Anomaly Signal Data",
+  "item.horizon.t3_aerospace_core": "T3 Aerospace Navigation Core"
 }

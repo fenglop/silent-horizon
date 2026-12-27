@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "horizon:block/deep_space_listening_array"
+  }
+}

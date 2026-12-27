@@ -4,7 +4,9 @@ crash-reports/
 saves/
 screenshots/
 local/
-schematics/
+schematics/*
+!schematics/sh_listening_array_seg1_base.nbt
+!schematics/sh_listening_array_seg2_dish.nbt
 backups/
 .mixin.out/
 

@@ -6,11 +6,25 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
-### 2026-12-28 · 当前缺失项
+### 2026-12-28 · 首座巨构正式 MBD2 独立仓 + 上下游生存闭环 + 研究资产沉淀
+- **正式 MBD2 多方块控制器、3 独立仓位与 3 维度产线（无头 `dev-server` 3/3 `PASS=true`）**：
+  - 新增 `ldlib/assets/mbd2/multiblock/deep_space_listening_array.mb`（`horizon:deep_space_listening_array`，控制器 0 槽位，`11×2×11` 贴合核心大厅，`base` 1×1 静态模型 / `formed` 展开 `horizon_listening_core` + `_glowmask`）并将 `test_radar_controller.mb` 还原为 T1 静态样机；
+  - 新增 3 个独立 `MBDPartMachine` 仓位（`ldlib/assets/mbd2/machine/{array_energy_hatch,array_item_input,array_item_output}.sm`）及对应 4 套冷灰方块贴图/模型与双语汉化；
+  - 新增 `ldlib/assets/mbd2/recipe_type/deep_space_listening.rt`（`DimensionCondition`：主世界产 `horizon:atmospheric_noise_residue`，月球 8s / 地球轨道 6s 产 `horizon:anomaly_signal_data`）。
+- **上游生存施工闭环（去创造化 + 5 核心方块配方 + 蓝图随包分发）**：
+  - `sh_listening_array_seg1_base.nbt` 彻底移除测试用 `create:creative_motor`（`11,270` 块、`creative_motor = 0`），改建东侧外露 3×3 钢框生存应力接口（`(39, 2, 22)`）并通过 6 视图真 JAR 体检；
+  - 在仓库根目录 `schematics/` 放入两段官方生存蓝图并在 `.gitignore` 精确放行，支持 Create 蓝图桌与蓝图大炮随包分发；
+  - 新增 `kubejs/server_scripts/07_t3_listening_array_recipes.js`（串联 Create + Mekanism + AE2 + Ad Astra 月球戴斯）补齐 5 核心方块配方；`06_megastructure_route3_probe.js` 新增 `/horizon_array place_core`、`/horizon_array test_power`、`/horizon_array selftest_mbd2` 与无动力坐标提示。
+- **下游价值闭环、T3 任务书实装与电文反馈**：
+  - 注册 `horizon:anomaly_signal_data` 与 `horizon:t3_aerospace_core`（复用既有团队贴图）；重建 `ad_astra:nasa_workbench` 二阶火箭配方，以 `horizon:t3_aerospace_core` 替换顶部头锥形成火星航线硬门锁；
+  - 实装 `config/ftbquests/quests/chapters/t3_space_megastructure.snbt`（替换占位节点为 5 核心方块任务 + 主世界防坑警告 + 新增 `0000000000005020` 信号解算节点，全包 `90` 任务 0 报错）；新增首次获得数据包与校准核心的一次性冷峻深空电文提示。
+- **研究资产沉淀与校验**：更新 `docs/runbooks/mbd2_ldlib.md`（`MC-MBD2-010`）、`cutscenes_kubejs.md`（`MC-CUTSCENE-009`）与 `hypotheses_and_unknowns.md`（`MC-HYP-001` 进展）；无头 `dev-server` 双 `/reload` 全绿（`10/10` 服务端脚本 `0 errors / 0 warnings`，`29` 新增 / `5` 移除配方 `0 failed`，`EXIT_CODE=0`）。注：`index.toml` 仍暂缓执行 `packwiz refresh`，待工作区其余未提交的开场/建筑文件决定去留后再统一刷新，防止把未入库文件扫进 `index.toml` 产生悬空索引。
+
+### 2026-12-28 · 当前缺失项（由队友 bf4d34a 记录，保留追踪）
 - 标题与加载界面模组：`FancyMenu`、`Drippy Loading Screen`、`Konkrete`、`Melody` 尚未纳入 `mods/*.pw.toml`，`.mrpack` 中也不包含这 4 个模组。
 - 加载界面素材：`config/fancymenu/assets/loading_bg_horizon.png` 缺失。
 - 新建 NBT：`structures/feichuan.nbt`、`structures/keyandasha_queneishi.nbt` 缺少运行时接入和脚本/过场引用。
-- Packwiz 索引：`index.toml` 尚未刷新，缺少 `898b23a` 新增的 15 个可分发文件（Route 3 脚本、结构、贴图与 `defaultconfigs/create-server.toml` 等）。
+- Packwiz 索引：`index.toml` 尚未刷新，缺少 `898b23a` 及本提交新增的可分发文件（待工作区未提交的开场/建筑改动收口后统一 `packwiz refresh`）。
 
 ## [未打标签 / dev 最新] - 2026-12-27
 

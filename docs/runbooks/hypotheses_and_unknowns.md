@@ -8,10 +8,13 @@
 ## 一、待验证假设（`MC-HYP-*`）
 
 ### `MC-HYP-001` · 巨构独立仓位（`MBDPartMachine`）与 40 格大外壳解耦联调
-`[ID: MC-HYP-001 | Status: Needs-Reverify | Baseline: MBD2 1.0.40 + Create 6.0.8 | LastVerified: 2026-12-27]`
-- **假设内容**：从 `3×3×3` 单控制器自带槽位外推至 `9×9×9` / `11×11` `horizon:deep_space_listening_array`（独立输入/输出仓 `MBDPartMachine` + `controller:...@ui:` 绑定），以及核心区 `11×11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与分段大建筑外壳解耦联调。
-- **阶段进展（2026-12-27 实机）**：独立激活终端 `horizon:array_activator` 读取 MBD2 `isFormed()` 门禁、动静分离的 `45×53×45` 分段外壳 + `31` 格 Create `1 RPM` 旋转顶锅 + 方案 B 自动补胶与 9s 过场均已实机跑通；**剩余待验**：正式 `deep_space_listening_array.mb` 独立输入/输出/能量仓 `MBDPartMachine` 在多人联机、区块重载及 `/mbd2 reload_machine_projects` 后的稳定性。
-- **验收标准**：核心区成型且独立仓位 IO 正常，重进区块或联机状态下无失联/吞物。
+`[ID: MC-HYP-001 | Status: Needs-Reverify | Baseline: MBD2 1.0.40 + Create 6.0.8 | LastVerified: 2026-12-28]`
+- **假设内容**：从 `3×3×3` 单控制器自带槽位外推至 `11×2×11` `horizon:deep_space_listening_array`（独立输入/输出/能量仓 `MBDPartMachine`），以及核心区 `11×11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与分段大建筑外壳解耦联调。
+- **阶段进展（2026-12-28 无头实测）**：
+  - 正式 `deep_space_listening_array.mb`（控制器 0 槽位）+ 3 个独立仓 `.sm`（`array_energy_hatch` / `array_item_input` / `array_item_output`）+ 3 维度 `deep_space_listening.rt` 已在无头 `dev-server` 全链路实跑通过（`minecraft:overworld`、`ad_astra:moon`、`ad_astra:earth_orbit` 全部 `formed=true, parts=3`，实际产出 3/3 `PASS=true`）；
+  - 底座已去创造化改为纯生存东侧应力接口（`creative_motor = 0`）并补齐 5 方块生存配方 + 二阶火箭门锁 + T3 任务书 + `schematics/` 随包分发；
+  - **剩余待验**：PCL2 客户端实机检查 3D 核心/仓位 UI/蓝图大炮 1:1 打印，以及退回标题重进存档/多人联机下的不失联与不吞物稳定性。
+- **验收标准**：客户端重进存档与联机状态下独立仓 IO 稳定无失联/吞物，蓝图大炮两段实打 0 错位。
 
 ### `MC-HYP-002` · `horizon_listening_core` GeckoLib 接入与光影兼容性
 `[ID: MC-HYP-002 | Status: Verified | Baseline: MBD2 1.0.40 + GeckoLib 4.8.6 + Oculus | LastVerified: 2026-12-27]`

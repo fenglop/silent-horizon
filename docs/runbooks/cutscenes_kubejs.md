@@ -108,3 +108,18 @@
 3. **主线后续事件模板化复用**：基于 `cutscene_triggers/*.json`（任务/章节/维度/区域触发），批量复用在 T1 监听阵列首次通电、T3 入轨、T5 终局等关键节点。
 4. **普通玩家可点的「黑匣子剧情重播」入口**：在任务书引导页或着陆舱提供不限 OP 2、且不重置世界状态与 `intro_done` 的单人重播入口。
 5. **一键防污染发版校验脚本**：在 `scripts/` 下固化 PowerShell 脚本，串联「校验 `git status` 干净 → `packwiz refresh` → 动态校验 `mods/*.pw.toml`（**校准：当前为 `54` Mod，非旧记 `44` Mod**）与 `structures/*.nbt` → 导出绑定 commit 短哈希的 `.mrpack`」。
+
+---
+
+## 9. 无头服计时跳变、NASA 工作台配方与 Create 蓝图分发规范（2026-12-28 新增）
+
+`[ID: MC-CUTSCENE-009 | Status: Verified | Baseline: KubeJS 2001.6.5 + Ad Astra 1.15.21 + Create 6.0.8 | LastVerified: 2026-12-28]`
+
+1. **无头 `dev-server` 首 tick `scheduleInTicks` 跳变避坑**：
+   - 刚启动的无头服务端尚未有玩家进入时，KubeJS `ScheduledEvents.currentTick` 初始为 `0` 并在首 tick 跳变同步到世界 `gameTime`，导致刚开服立即注册的 `server.scheduleInTicks(10, ...)` 与 `server.scheduleInTicks(190, ...)` 在同一帧内瞬间同时触发。
+   - **标准做法**：无头自动化测试或高精度延时任务改用 `ServerEvents.tick` 自维护帧计数器队列（如 `06_megastructure_route3_probe.js` 中的 `afterTicks()`），完全免疫首 tick 跳变。
+2. **`ad_astra:nasa_workbench` 14 槽火箭门锁配方规范**：
+   - 二阶火箭原始配方 ID 为 `ad_astra:nasa_workbench/tier_2_rocket_from_nasa_workbench`，类型 `ad_astra:nasa_workbench`，`ingredients` 固定为 `14` 槽数组（索引 `0` 为顶部头锥，索引 `1..6` 为箭体 `#ad_astra:desh_blocks`，索引 `7..13` 为尾翼/燃料箱/引擎）。
+   - 通过 `event.remove({ id: ... })` + `event.custom({ type: 'ad_astra:nasa_workbench', ... })` 仅将索引 `0` 替换为 `horizon:t3_aerospace_core`，保持其余 13 槽原汁原味与 EMI 完整反查。
+3. **Create 6.0.8 官方蓝图随包分发路径（`CreatePaths` 字节码确认）**：
+   - `CreatePaths.SCHEMATICS_DIR = GAME_DIR.resolve("schematics")`；将纯生存 `.nbt` 放入仓库根目录 `schematics/` 并在 `.gitignore` 中仅精确放行官方蓝图（如 `!schematics/sh_listening_array_*.nbt`，继续屏蔽 `schematics/*` 下个人临时文件与 `uploaded/`），即可随 Packwiz `.mrpack` 自动下发至玩家 Create 蓝图桌。

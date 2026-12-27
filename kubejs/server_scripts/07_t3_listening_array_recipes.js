@@ -1,0 +1,117 @@
+// =============================================================================
+// T3 首座巨构「深空监听阵列」核心部件生存合成配方
+// =============================================================================
+// 定位：串联 Create + Mekanism + AE2 + Ad Astra 月球戴斯（星型总线），
+//       将首座巨构的 5 个核心功能方块全部纳入生存可合成闭环：
+//   1) horizon:deep_space_listening_array  核心控制器（绑定 T2 轨道光谱密钥 + 月球戴斯）
+//   2) horizon:array_energy_hatch          阵列高能输入仓
+//   3) horizon:array_item_input            阵列数据载片输入仓
+//   4) horizon:array_item_output           阵列信号数据输出仓
+//   5) horizon:array_activator             深空阵列激活终端（绑定 Create 离合器）
+// =============================================================================
+
+ServerEvents.recipes(event => {
+  // 1) 深空监听阵列核心控制器（登月获得戴斯锭 + T2 轨道光谱密钥后解锁制作）
+  event.shaped('horizon:deep_space_listening_array', [
+    'DED',
+    'LKL',
+    'DSD'
+  ], {
+    D: 'ad_astra:desh_ingot',
+    E: 'mekanism:elite_control_circuit',
+    L: 'horizon:t2_logic_core',
+    K: 'horizon:orbital_spectrum_key',
+    S: 'mekanism:steel_casing'
+  }).id('horizon:shaped/deep_space_listening_array')
+
+  // 2) 阵列高能输入仓（FE 200,000）
+  event.shaped('horizon:array_energy_hatch', [
+    'SDS',
+    'CBC',
+    'SDS'
+  ], {
+    S: 'ad_astra:steel_plating',
+    D: 'ad_astra:desh_ingot',
+    C: 'mekanism:advanced_control_circuit',
+    B: 'mekanism:basic_energy_cube'
+  }).id('horizon:shaped/array_energy_hatch')
+
+  // 3) 阵列数据载片输入仓（顶部漏斗标识输入方向）
+  event.shaped('horizon:array_item_input', [
+    'SHS',
+    'DCD',
+    'SRS'
+  ], {
+    S: 'ad_astra:steel_plating',
+    H: 'minecraft:hopper',
+    D: 'ad_astra:desh_ingot',
+    C: 'ae2:calculation_processor',
+    R: 'create:railway_casing'
+  }).id('horizon:shaped/array_item_input')
+
+  // 4) 阵列信号数据输出仓（底部漏斗镜像对称）
+  event.shaped('horizon:array_item_output', [
+    'SRS',
+    'DCD',
+    'SHS'
+  ], {
+    S: 'ad_astra:steel_plating',
+    R: 'create:railway_casing',
+    D: 'ad_astra:desh_ingot',
+    C: 'ae2:engineering_processor',
+    H: 'minecraft:hopper'
+  }).id('horizon:shaped/array_item_output')
+
+  // 5) 深空阵列激活终端（串联机械动力离合器与逻辑主板）
+  event.shaped('horizon:array_activator', [
+    'GEG',
+    'DLD',
+    'RCR'
+  ], {
+    G: 'mekanism:structural_glass',
+    E: 'create:electron_tube',
+    D: 'ad_astra:desh_ingot',
+    L: 'horizon:t2_logic_core',
+    R: 'create:railway_casing',
+    C: 'create:clutch'
+  }).id('horizon:shaped/array_activator')
+
+  // 6) T3 火星航线校准核心（消耗 4 份深空异常信号数据包 + 火箭头锥，形成首座巨构核心下游价值）
+  event.shaped('horizon:t3_aerospace_core', [
+    'AEA',
+    'DND',
+    'AEA'
+  ], {
+    A: 'horizon:anomaly_signal_data',
+    E: 'mekanism:elite_control_circuit',
+    D: 'ad_astra:desh_ingot',
+    N: 'ad_astra:rocket_nose_cone'
+  }).id('horizon:shaped/t3_aerospace_core')
+
+  // 7) T3 出口门锁：二阶火箭 NASA 工作台配方改用 horizon:t3_aerospace_core 替代顶部原版头锥
+  //    强制闭环：登月挖戴斯 -> 建深空监听阵列 -> 产异常信号数据包 -> 解算火星航线 -> 造二阶火箭登火挖锇
+  event.remove({ id: 'ad_astra:nasa_workbench/tier_2_rocket_from_nasa_workbench' })
+  event.custom({
+    type: 'ad_astra:nasa_workbench',
+    ingredients: [
+      { item: 'horizon:t3_aerospace_core' },
+      { tag: 'ad_astra:desh_blocks' },
+      { tag: 'ad_astra:desh_blocks' },
+      { tag: 'ad_astra:desh_blocks' },
+      { tag: 'ad_astra:desh_blocks' },
+      { tag: 'ad_astra:desh_blocks' },
+      { tag: 'ad_astra:desh_blocks' },
+      { item: 'ad_astra:rocket_fin' },
+      { item: 'ad_astra:desh_tank' },
+      { item: 'ad_astra:desh_tank' },
+      { item: 'ad_astra:rocket_fin' },
+      { item: 'ad_astra:rocket_fin' },
+      { item: 'ad_astra:desh_engine' },
+      { item: 'ad_astra:rocket_fin' }
+    ],
+    result: {
+      count: 1,
+      id: 'ad_astra:tier_2_rocket'
+    }
+  }).id('horizon:nasa_workbench/tier_2_rocket')
+})

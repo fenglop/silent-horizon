@@ -138,3 +138,24 @@
    - **Create 移动方块上限**：`2,687` 块大锅超过 Create 默认 `maxBlocksMoved = 2048`，已在 `defaultconfigs/create-server.toml` 统一提升至 `maxBlocksMoved = 4096`（注：既有旧单人存档需同步修改其 `serverconfig/create-server.toml` 或新建世界生效）。
    - **KubeJS Rhino 1.7 回调坑**：① 回调/`try` 块内避免使用 `const`（防 Rhino 误报 `TypeError: redeclaration of var`），统一用 `var`；② `ctx.source.sendSuccess(Text.of(...), false)` 必须直接传 `Text.of(...)` 而非箭头函数；③ `event.cancel()` 必须放在 `try-catch` 之外，避免拦截 KubeJS 内部的 `EventExit`。
 
+---
+
+## 10. 独立仓位（`MBDPartMachine` / `.sm`）、维度条件与 `11×2×11` Pattern 字节码契约
+
+`[ID: MC-MBD2-010 | Status: Verified | Baseline: MBD2 1.0.40 + Ad Astra 1.15.21 | LastVerified: 2026-12-28]`
+
+1. **独立仓位文件位置与开关（`MachineProject` 字节码确认）**：
+   - 独立仓位使用标准 `MachineProject`（`@LDLRegister(name = "sm")`），存放在 **`ldlib/assets/mbd2/machine/*.sm`**（非压缩二进制 NBT）。
+   - 核心开关：`definition.partSettings.enable = 1`（`canShare = 1`），并设 `recipeLogicSettings.enable = 0`；控制器自身可保留 **0 个内置 Trait**（`traitDefinitions = []`），所有物品/能量 IO 均通过独立仓位的 `MBDPartMachine` 挂载进多方块 `recipeHandlers`。
+   - 正式实现已落地：`horizon:array_energy_hatch`（`200,000 FE`，`10,000 FE/t`）、`horizon:array_item_input`（`guiIO=BOTH`）、`horizon:array_item_output`（`guiIO=OUT`）。
+2. **`DimensionCondition` 维度条件精确 NBT 结构（`MBDRecipeSerializer` + `DimensionCondition` 字节码确认）**：
+   - `.rt` 内 `builtinRecipes.<id>.recipeConditions` 为 `TAG_List<TAG_Compound>`，单条结构为：
+     `{ type: (STR) "dimension", data: { reverse: (B) 0, dim: (STR) "<dimension_id>" } }`。
+   - 已核验 `ad_astra-forge-1.20.1-1.15.21.jar` 维度 ID：`ad_astra:moon`、`ad_astra:earth_orbit`、`ad_astra:mars` 等；正式 `deep_space_listening.rt` 已在无头 `dev-server` 上完成 3 维度真跑自测（主世界产 `horizon:atmospheric_noise_residue`，月球/地球轨道产 `horizon:anomaly_signal_data`，地球轨道提速 25%）。
+3. **多方块 `placeholders` 3D 索引顺序与 `aisle_repetitions` 坑点（`MultiblockMachineProject` 字节码确认）**：
+   - `serializeBlockPlaceholders` 严格按 **`x → y → z`** 三重循环扁平化（`pattern[x * Y * Z + y * Z + z]`）。
+   - `layer_axis = "Y"` 时，`aisle_repetitions` 必须为长度 **`2 * Y`** 的 `TAG_Int_Array`（例：`11×2×11` 必须为 `[1, 1, 1, 1]`，沿用 `3×3×3` 的 6 元素会导致越界或错层）。
+   - 单个 `BlockPlaceholder` 挂载多个 `PredicateBlocks`（如 `railway_casing` + 3 个 `minCount=1` 的独立仓）时，MBD2 内部按 `TraceabilityPredicate::or` 组合，可实现“边框任意位置替换独立仓即成型”。
+4. **成型检测调用陷阱（`IMultiController` 字节码确认）**：
+   - `checkPatternWithLock()` **仅做校验并返回 `boolean`，不会修改 `isFormed` 或触发 `onStructureFormed()`**；正式成型由服务端 `asyncCheckPattern` 异步检测通过后回主线程调用 `onStructureFormed()` 完成。脚本自动化校验时应等待约 `20–25 tick` 让其自然成型，再读取 `isFormed()` 与 `getParts().size()`。
+

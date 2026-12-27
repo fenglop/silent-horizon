@@ -131,33 +131,95 @@
 		{
 			dependencies: ["000000000000500C"]
 			description: [
-				"[奇观工程 #001] 整合包首座 40 格大型巨构——「深空监听阵列」节点占位。"
+				"[奇观工程 #001] 整合包首座分段巨构——「深空监听阵列」。"
 				""
-				"后续将由 MBD2 校验中央核心区并挂载 GeckoLib 旋转雷达核心，持续产出深空异常数据包以推进科研树。"
+				"&c[重要警告] 切勿在主世界部署！&r地表大气阻尼会彻底淹没深空脉冲，在主世界通电只能产出典型的「大气阻尼异常残渣」。"
+				""
+				"请在&b月球或地球轨道&r使用 Create 蓝图桌读取两段随包蓝图（&esh_listening_array_seg1_base.nbt&r 与 &esh_listening_array_seg2_dish.nbt&r），用蓝图大炮按 1:1 材料分段施工："
+				"1. 将核心控制器放于 11×11 大厅正中，并将 3 个独立仓嵌在铁轨机壳边框任意位置；"
+				"2. 在建筑东侧外露传动轴接入旋转动力（建议 1–4 RPM）；"
+				"3. 右键中央激活终端，自动补胶焊合 31 格雷达锅并启动监听。"
 			]
 			id: "0000000000005010"
 			rewards: [{
 				id: "0000000000005011"
 				type: "xp"
-				xp: 150
+				xp: 180
 			}]
 			shape: "diamond"
-			subtitle: "T3 巨构骨架占位（待 MBD2 实装）"
+			size: 1.2d
+			subtitle: "月球/轨道分段部署 · 11×11 核心与独立仓"
 			tasks: [
 				{
 					id: "0000000000005012"
-					title: "确认深空监听阵列建设规划"
-					type: "checkmark"
+					item: "horizon:deep_space_listening_array"
+					type: "item"
 				}
 				{
-					count: 4L
 					id: "0000000000005013"
-					item: "mekanism:elite_control_circuit"
+					item: "horizon:array_energy_hatch"
+					type: "item"
+				}
+				{
+					id: "0000000000005021"
+					item: "horizon:array_item_input"
+					type: "item"
+				}
+				{
+					id: "0000000000005022"
+					item: "horizon:array_item_output"
+					type: "item"
+				}
+				{
+					id: "0000000000005023"
+					item: "horizon:array_activator"
 					type: "item"
 				}
 			]
 			title: "奇观工程：深空监听阵列"
-			x: 2.5d
+			x: 2.3d
+			y: -1.5d
+		}
+		{
+			dependencies: ["0000000000005010"]
+			description: [
+				"向阵列的「数据载片输入仓」投入原型硅基基板，并向「高能输入仓」持续供给 FE 电力（地球轨道较月球提速 25%）。"
+				""
+				"收集至少 4 份「深空异常信号数据包」，结合火箭头锥与精英控制电路合成「T3 火星航线校准核心」，作为二阶火箭总装的必备导航头锥。"
+			]
+			id: "0000000000005020"
+			rewards: [
+				{
+					id: "0000000000005024"
+					type: "xp"
+					xp: 200
+				}
+				{
+					auto: "enabled"
+					description: "高信噪比脉冲解算完毕——火星霍曼转移窗口已锁定，可在 NASA 工作台总装二阶火箭。"
+					id: "0000000000005025"
+					title: "火星航线已校准"
+					type: "toast"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "无大气监听产出 -> 解锁火星航线"
+			tasks: [
+				{
+					count: 4L
+					id: "0000000000005026"
+					item: "horizon:anomaly_signal_data"
+					type: "item"
+				}
+				{
+					id: "0000000000005027"
+					item: "horizon:t3_aerospace_core"
+					type: "item"
+				}
+			]
+			title: "深空信号解算：火星航线校准"
+			x: 4.1d
 			y: -1.5d
 		}
 		{
@@ -177,12 +239,12 @@
 				type: "item"
 			}]
 			title: "数字型采矿机"
-			x: 2.5d
+			x: 2.3d
 			y: 1.5d
 		}
 		{
-			dependencies: ["0000000000005010"]
-			description: ["利用戴斯合金建造二阶火箭，远征火星并采集紫金锭，为高能裂变与量子网络桥准备材料。"]
+			dependencies: ["0000000000005020"]
+			description: ["在 NASA 工作台将「T3 火星航线校准核心」与戴斯箭体总装为二阶火箭，远征火星并采集紫金锭与火星独占锇矿，正式迈入 T4 高能物理时代。"]
 			id: "0000000000005017"
 			rewards: [
 				{
@@ -227,7 +289,7 @@
 				}
 			]
 			title: "深空跃迁：火星与紫金"
-			x: 4.5d
+			x: 5.8d
 			y: 0.0d
 		}
 	]

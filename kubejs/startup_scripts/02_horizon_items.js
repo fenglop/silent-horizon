@@ -68,4 +68,20 @@ StartupEvents.registry('item', event => {
     .rarity('rare')
     .glow(true)
     .tooltip('§b从大气阻尼残渣中破译出的近地轨道无干扰光谱密钥')
+
+  // 11. T3 深空异常信号数据包（由深空监听阵列在月球 / 近地轨道满效运行产出）
+  event.create('horizon:anomaly_signal_data')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+    .tooltip('§b由深空监听阵列在无大气环境下捕获的高信噪比脉冲数据包')
+    .tag('horizon:era3_materials')
+
+  // 12. T3 火星航线校准核心（消耗异常信号数据包解算，作为二阶火箭头锥总装门锁）
+  event.create('horizon:t3_aerospace_core')
+    .maxStackSize(16)
+    .rarity('epic')
+    .glow(true)
+    .tooltip('§b融合深空脉冲校准参数的火星转移轨道导航核心（二阶火箭必需件）')
+    .tag('horizon:era3_components')
 })
