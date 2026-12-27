@@ -1,0 +1,15 @@
+// Silent Horizon - Custom Blocks (Route 3 Megastructure Activator)
+(() => {
+  StartupEvents.registry('block', event => {
+    event.create('horizon:array_activator')
+      .displayName('Deep Space Array Activator')
+      .mapColor('metal')
+      .soundType('metal')
+      .hardness(3.5)
+      .resistance(12.0)
+      .requiresTool(true)
+      .tagBlock('minecraft:mineable/pickaxe')
+      .tagBlock('minecraft:needs_iron_tool')
+      .lightLevel(0.45)
+  })
+})()

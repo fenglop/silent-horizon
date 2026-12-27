@@ -8,15 +8,14 @@
 ## 一、待验证假设（`MC-HYP-*`）
 
 ### `MC-HYP-001` · 巨构独立仓位（`MBDPartMachine`）与 40 格大外壳解耦联调
-`[ID: MC-HYP-001 | Status: Needs-Reverify | Baseline: MBD2 1.0.40 | LastVerified: 2026-12-20]`
-- **假设内容**：从 `3×3×3` 单控制器自带槽位外推至 `9×9×9` `horizon:deep_space_listening_array`（独立输入/输出仓 `MBDPartMachine` + `controller:...@ui:` 绑定），以及核心区 `11×11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与 40 格大建筑外壳解耦联调。
-- **待验重点**：多人联机同步、区块卸载重载、`/mbd2 reload_machine_projects` 后的行为稳定性。
+`[ID: MC-HYP-001 | Status: Needs-Reverify | Baseline: MBD2 1.0.40 + Create 6.0.8 | LastVerified: 2026-12-27]`
+- **假设内容**：从 `3×3×3` 单控制器自带槽位外推至 `9×9×9` / `11×11` `horizon:deep_space_listening_array`（独立输入/输出仓 `MBDPartMachine` + `controller:...@ui:` 绑定），以及核心区 `11×11`（`create:railway_casing` 标线）的 MBD2 `Pattern` 校验与分段大建筑外壳解耦联调。
+- **阶段进展（2026-12-27 实机）**：独立激活终端 `horizon:array_activator` 读取 MBD2 `isFormed()` 门禁、动静分离的 `45×53×45` 分段外壳 + `31` 格 Create `1 RPM` 旋转顶锅 + 方案 B 自动补胶与 9s 过场均已实机跑通；**剩余待验**：正式 `deep_space_listening_array.mb` 独立输入/输出/能量仓 `MBDPartMachine` 在多人联机、区块重载及 `/mbd2 reload_machine_projects` 后的稳定性。
 - **验收标准**：核心区成型且独立仓位 IO 正常，重进区块或联机状态下无失联/吞物。
 
 ### `MC-HYP-002` · `horizon_listening_core` GeckoLib 接入与光影兼容性
-`[ID: MC-HYP-002 | Status: Needs-Reverify | Baseline: GeckoLib 4.8.6 + Oculus | LastVerified: 2026-12-20]`
-- **假设内容**：当前已有 `horizon_listening_core` 的 `.geo.json`、`.animation.json` 与贴图，挂进 MBD2 状态机后的客户端渲染与服务端占位兼容性，以及 `_glowmask.png` 自发光层在开启光影（Oculus）后的渲染表现。
-- **验收标准**：`F3+T` 后双端无缺材质/崩溃，`waiting/working` 动画正常切换，开启 Oculus 后自发光层无黑块或过曝。
+`[ID: MC-HYP-002 | Status: Verified | Baseline: MBD2 1.0.40 + GeckoLib 4.8.6 + Oculus | LastVerified: 2026-12-27]`
+- **实机验证结果（2026-12-27）**：已补齐像素对齐的 `ldlib/assets/mbd2/textures/block/horizon_listening_core_glowmask.png`，在 `test_radar_controller.mb` 中完成 `base`（静态方块）与 `formed`（`Geckolib 模型` + `AutoGlowingGeoLayer`）分离，并在 PCL2 + Oculus 光影下 `117 FPS` 实机渲染通过，无缺材质、无黑块、无过曝（细则已沉淀至 `docs/runbooks/mbd2_ldlib.md` `MC-MBD2-008`；后续美术在 Blockbench 精修后同名覆盖 3 件套即可零改逻辑换皮）。
 
 ### `MC-HYP-003` · 独立 Fabric `Axiom` 导出的 `.schem` 跨端迁入 Forge 1.20.1
 `[ID: MC-HYP-003 | Status: Needs-Reverify | Baseline: Axiom (Fabric 1.20.1) -> Forge 47.4.29 | LastVerified: 2026-12-20]`

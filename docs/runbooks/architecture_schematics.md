@@ -61,3 +61,45 @@
 ```text
 Orthographic flat-lit Minecraft voxel blueprint (top, side, bottom, front, back, plus 1 mid-hull cross-section) of a twin-prong hard sci-fi flagship. Strict 1-block grid, NO smooth curves or painted fake shadows. Explicit 3-layer hull depth: Layer 1 dark deepslate core hull; Layer 2 recessed 1-block armor trenches lined with inverted stairs and slabs creating strong shadow lines; Layer 3 protruding ribs, vents, iron trapdoor blast panels, walls, railings, and antenna greebling. High-contrast cool gray/deepslate armor with restrained cyan energy conduits and warm amber bay slits.
 ```
+
+---
+
+## 5. 参数化生成外观与方块替代实机踩坑（2026-12-27 实测复盘）
+
+`[ID: MC-ARCH-005 | Status: Verified | Baseline: MC 1.20.1 + Create 6.0.8 + Oculus | LastVerified: 2026-12-27]`
+
+基于 `t3_deep_space_array_v3`（`37×29×48`）进 PCL2 实机粘贴并对比 6 张游戏内实拍截图的失败复盘，固化以下硬红线：
+
+1. **禁止用手填 RGB 的 2D 正交假预览图作为建筑验收依据**：
+   - Python 手填纯色 RGB 的正交图会完全掩盖真实贴图色差、非满方块几何孔洞、3D 透视（FOV）遮挡与 Oculus 光影下的发光衰减。
+   - **标准做法**：脚本生成任何待检色板前，必须直接解包 Mod/原版 JAR 中的真实方块贴图核验色卡；外观最终验收只认游戏内实机视角（或 `Axiom` 实时建图）。
+2. **冷灰硬科幻严禁凭记忆误用的 3 类失真方块**：
+   - `minecraft:iron_trapdoor`：实机为**纯白带四孔**排风板，绝非深灰装甲片，严禁贴在深板岩外缘充当金属装甲（会变成刺眼白块）；
+   - `create:weathered_iron_block`：实机偏**棕褐锈色**，绝非冷灰旧铁，严禁与工业铁交错拼接冷灰主壳体；
+   - `minecraft:lightning_rod`：实机为**亮橙红铜色**，严禁大量充当冷灰银色天线针。
+3. **禁止对薄构件做 3D 45° 单格步进斜拉杆**：
+   - `create:metal_girder`、`minecraft:iron_bars` 等非满方块按 `(x+1, y+1, z+1)` 空间斜向步进时无共面连接，实机必碎成悬空悬浮碎片。
+4. **尺度压缩与外缘外挂红线**：
+   - `100–140` 格颗粒度的精细概念图严禁硬压进 `<= 48` 格后仍强塞双层背板与外圈贴片——会导致薄抛物面退化为 `6–8` 格厚的实心石鼓、圆盘外缘变成锯齿狼牙棒；
+   - 严守 `MC-ARCH-001`：**Python 脚本仅用于纯数学规则白盒与 `11×11` 核心区接口标线**，高精异形巨构外观必须走 `Axiom` 实时建图或 `AI 3D → Bloxelizer（真冷灰色卡）→ 人工精修`。
+
+---
+
+## 6. 本地真实 JAR 3D 预览器 + 路线 III 硬表面体素管线实测（2026-12-27）
+
+`[ID: MC-ARCH-006 | Status: Verified | Baseline: MC 1.20.1 + Create 6.0.8 + Ad Astra 1.15.21 + Bloxelizer | LastVerified: 2026-12-27]`
+
+1. **方案 1 本地离线真实 JAR 3D 预览器（`scripts/mc_preview_3d.py`）**：
+   - 直接只读解包本机原版 `1.20.1` + `61` 个 Mod JAR 的真实 `blockstates/*.json`、`models/block/*.json` 与 `16×16` PNG 贴图（零假 RGB，支持楼梯/半砖/活板门透孔/桁架/透明玻璃），`0.3s` 索引、`missing: 0 / Fallbacks: 0`，输出可 360° 拖拽 + Y 轴切片的离线 WebGL2 HTML 与无头 Chrome 自动 6 视图拼图。
+   - **定位边界**：高频修型与 AI 看图自检尺子（能 100% 暴露色差、穿帮孔洞与透红石块），但不模拟 Oculus 光影与动态 CTM，最终终检仍以 PCL2 实机为准。
+2. **三路线曲面雷达锅横评结论（同靶：31 格 40° 斜向深空抛物面锅）**：
+   - **路线 I（AI 3D 文生模型 → Bloxelizer）**：已否决跳过。
+   - **路线 II（独立 Fabric `Axiom`）**：手控上限高，但需独立建图实例与人工工时，适合成员 4 后期精修。
+   - **路线 III（参数化硬表面 `.obj` → `Bloxelizer` 开 `Stairs & Slabs` → `scripts/mc_remap_megastructure.py`）**：已获实机认可——`28.2%` 真实楼梯/半砖过渡，配合 `--hollow` 抽壳与 `--dish-zoning` 三段冷灰明暗分色，几分钟内即可产出可旋转的高精度斜向射电望远镜。
+3. **Bloxelizer 导出暗坑与自动修复（`scripts/mc_remap_megastructure.py`）**：
+   - `Bloxelizer` 开 `Stairs & Slabs` 会生成原版不存在的虚构方块（如 `minecraft:black_concrete_stairs` / `black_concrete_slab`），直接粘贴会变空气；须经 `mc_remap_megastructure.py` 自动无损映射为真实的 `create:cut_deepslate_stairs/slab`、`minecraft:polished_andesite_stairs/slab`、`ad_astra:steel_plating`、`ad_astra:steel_block`、`create:industrial_iron_block` 等冷灰真贴图白名单块（同时自动拦截 `MC-ARCH-005` 三类禁块）。
+4. **已实机验证的冷灰硬科幻建材白名单（16 块真贴图色卡核验）**：
+   - 暗部/主壳：`minecraft:deepslate_tiles`、`minecraft:polished_deepslate`、`minecraft:deepslate_bricks`、`ad_astra:steel_plating`、`create:industrial_iron_block`
+   - 亮部/反射面饰边：`ad_astra:steel_block`、`ad_astra:iron_plating`、`minecraft:polished_andesite_{stairs,slab}`、`create:cut_deepslate_{stairs,slab}`
+   - 点缀与核心标线：`minecraft:sea_lantern`（配 `cyan_stained_glass` 凹槽灯带）、`create:railway_casing`（`11×11` 核心区标线）、`create:metal_girder`（仅限纯水平/竖直）
+

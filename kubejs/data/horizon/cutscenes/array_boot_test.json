@@ -1,0 +1,81 @@
+{
+  "_comment": "Silent Horizon Route 3 Probe — Local-coordinate inauguration cutscene anchored at the array center.",
+  "duration": 6.5,
+  "anchor": "trigger",
+  "from_player": false,
+  "to_player": true,
+  "skip": "always",
+  "invulnerable": true,
+  "hide_hud": true,
+  "mobs_ignore": true,
+  "letterbox": true,
+  "camera": [
+    {
+      "t": 0.0,
+      "pos": [0.0, 2.2, -9.5],
+      "look_at": [0.0, 3.2, 0.0],
+      "fov": 58,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 2.4,
+      "pos": [13.5, 6.5, -9.5],
+      "look_at": [0.0, 7.5, 0.0],
+      "fov": 56,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 4.8,
+      "pos": [11.0, 15.5, 11.5],
+      "look_at": [0.0, 10.5, 0.0],
+      "fov": 54,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 6.5,
+      "pos": [-9.5, 13.0, 11.5],
+      "look_at": [0.0, 9.0, 0.0],
+      "fov": 58,
+      "ease": "in_out_sine"
+    }
+  ],
+  "fade": [
+    { "t": 0.0, "a": 0.65 },
+    { "t": 0.45, "a": 0.0 },
+    { "t": 6.0, "a": 0.0 },
+    { "t": 6.5, "a": 0.0 }
+  ],
+  "transitions": [
+    { "t": 0.9, "type": "flash", "duration": 0.25 }
+  ],
+  "shake": [
+    { "t": 0.85, "end": 2.2, "amount": 0.45, "speed": 14.0, "ramp": 0.2 }
+  ],
+  "effects": [
+    { "t": 0.0, "end": 6.5, "type": "letterbox", "ratio": 2.39, "amount": 1.0, "fade": 0.25 },
+    { "t": 0.0, "end": 6.5, "type": "vignette", "amount": 0.35, "fade": 0.4 },
+    { "t": 0.0, "end": 6.5, "type": "cool", "amount": 0.16, "fade": 0.3 }
+  ],
+  "text": [
+    {
+      "t": 0.4,
+      "end": 2.6,
+      "text": "[ HORIZON // 深空监听阵列核心点火 ]",
+      "x": 0.5,
+      "y": 0.84,
+      "scale": 1.15,
+      "color": "#7DD3FC",
+      "fade": 0.25
+    },
+    {
+      "t": 2.8,
+      "end": 6.0,
+      "text": "主桁架锁合完成 · 抛物面阵列进入低速扫掠",
+      "x": 0.5,
+      "y": 0.84,
+      "scale": 1.05,
+      "color": "#E2E8F0",
+      "fade": 0.25
+    }
+  ]
+}

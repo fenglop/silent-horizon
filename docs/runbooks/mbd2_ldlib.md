@@ -110,8 +110,31 @@
    - 几何模型：`ldlib/assets/mbd2/geo/<name>.geo.json`（Bedrock `format_version: "1.12.0"`）
    - 动画文件：`ldlib/assets/mbd2/animations/<name>.animation.json`（`format_version: "1.8.0"`）
    - 贴图文件：`ldlib/assets/mbd2/textures/block/<name>.png`（`64×64` 或 `128×128` RGBA；夜光部位可配 `_glowmask.png` 并开启编辑器 **`使用发光层`**）
-3. **生效与动画播放避坑（实机已确认）**：
+3. **生效与动画播放避坑（实机 + 字节码已确认，2026-12-27 校准）**：
    - 新增模型/贴图文件后，客户端必须按 **`F3 + T`** 重载资源包，才能在文件选择器中识别。
    - 填路径优先点 **`从文件选择`** 按钮；若手动输入文字，**必须按 `Enter` 确认**，否则预览仍停留在默认 `fire_pedestal`。
-   - 必须点亮 **`状态动画调度`** 开关（实心圆点），并在 **`原始动画组`** 中将机器状态名（如 `base` / `waiting`、`working`）一一映射到动画文件中的循环动画名（`idle`、`working`）。
-4. **关联跨子系统规则**：`create:train_door` 气密门导出注意事项见 `docs/runbooks/create_blueprints.md`（`MC-CREATE-006`）；`horizon_listening_core` 与光影 `_glowmask.png` 待测项见 `docs/runbooks/hypotheses_and_unknowns.md`（`MC-HYP-002`）。
+   - **主纹理与发光层路径规则（字节码确认）**：**「纹理路径」必须填主贴图**（如 `mbd2:textures/block/horizon_listening_core.png`），**严禁直接填 `_glowmask.png`**；点亮 **`使用发光层`** 后，`AutoGlowingGeoLayer` 会自动查找同名 `_glowmask.png`。
+   - **状态树绑定与动画映射**：
+     - `base` 状态（未成型 / 物品栏图标）保持 1×1 静态方块模型（`json_model`）；
+     - `formed` 状态点亮渲染器并挂 `Geckolib 模型`，而 `working` / `waiting` / `suspend` 的渲染器开关均保持关闭（`enable = 0`）以统一继承 `formed` 防切换闪烁；
+     - 点亮 **`状态动画调度`** 后，**「原始动画名称」即机器状态名**（分别配 `formed`→`idle`、`waiting`→`idle`、`working`→`working`）。
+4. **关联跨子系统规则**：`create:train_door` 气密门导出注意事项见 `docs/runbooks/create_blueprints.md`（`MC-CREATE-006`）；`horizon_listening_core` 与光影 `_glowmask.png` 已于 2026-12-27 实机通过（见 `hypotheses_and_unknowns.md` `MC-HYP-002`）。
+
+---
+
+## 9. 巨构路线 3「动静分离 + 独立激活终端 + 方案 B 自动补胶」实机架构
+
+`[ID: MC-MBD2-009 | Status: Verified | Baseline: MBD2 1.0.40 + Create 6.0.8 + Story Cutscenes 1.0.2 + Oculus | LastVerified: 2026-12-27]`
+
+首座巨构「深空监听阵列」已于 2026-12-27 实机跑通 **路线 3（动静分离双层动态）**：
+1. **动静分层（引擎级硬规则）**：
+   - **静态分段主楼**（`sh_listening_array_seg1_base.nbt`，`45×27×45`）：承载建筑轮廓、`create:train_door` 气密门、东侧装甲隐蔽传动井与中央 `11×11×9` 净空 MBD2 核心室；
+   - **底部核心室内部**：MBD2 成型后挂 `Geckolib` 5×6×5 自发光旋转核心（`horizon_listening_core` + `_glowmask.png`）；
+   - **顶层独立旋转雷达锅**（`sh_listening_array_seg2_dish.nbt`，`31×26×22`，`2,687` 块）：完全脱离 MBD2 校验盒，坐落在屋顶方位角护环中央的 `create:mechanical_bearing[facing=up]` 上，距屋面留足 `6` 格防碰撞净空，以 `1 RPM` 缓慢 360° 扫掠天空。
+2. **独立激活终端与方案 B 自动补胶（`03_horizon_blocks.js` + `06_megastructure_route3_probe.js`）**：
+   - 注册独立仪式感方块 `horizon:array_activator`；右键时自动扫描周围 `11×11` 内 MBD2 控制器 `isFormed()`（未成型直接拦截提示）；
+   - 校验通过后调用 Create 原生 `SuperGlueEntity.span(minP, maxP)` 清理旧胶并一键焊死整个 `31×26×22` 雷达锅（玩家 0 手动涂胶），解除隐蔽离合器红石锁并触发 `MechanicalBearingBlockEntity.assemble()`，同时播放本地坐标 9.0s `Story Cutscenes` 全景运镜（`horizon:array_boot_full`）与粒子音效。
+3. **关键实机避坑（2026-12-27 踩坑固化）**：
+   - **Create 移动方块上限**：`2,687` 块大锅超过 Create 默认 `maxBlocksMoved = 2048`，已在 `defaultconfigs/create-server.toml` 统一提升至 `maxBlocksMoved = 4096`（注：既有旧单人存档需同步修改其 `serverconfig/create-server.toml` 或新建世界生效）。
+   - **KubeJS Rhino 1.7 回调坑**：① 回调/`try` 块内避免使用 `const`（防 Rhino 误报 `TypeError: redeclaration of var`），统一用 `var`；② `ctx.source.sendSuccess(Text.of(...), false)` 必须直接传 `Text.of(...)` 而非箭头函数；③ `event.cancel()` 必须放在 `try-catch` 之外，避免拦截 KubeJS 内部的 `EventExit`。
+

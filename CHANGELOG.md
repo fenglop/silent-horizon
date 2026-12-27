@@ -4,6 +4,23 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-27
+
+### 2026-12-27 · 首座巨构「深空监听阵列」路线 3 实机跑通 + 真实 JAR 3D 离线预览与冷灰重映射工具链
+- **开发期视觉自检与冷灰置换工具链（`scripts/mc_preview_3d.py`、`scripts/mc_remap_megastructure.py`，已排除出 `.mrpack`）**：
+  - 新增零外网依赖离线 WebGL2 3D 预览器 `scripts/mc_preview_3d.py`：只读解包本机原版 1.20.1 + 61 个 Mod JAR 的真实 `blockstates`/`models`/`textures`，自动生成 360° 交互切片 HTML 与 Chrome 无头 6 视图拼图（`missing: 0 / Fallbacks: 0`），并产出 16 块冷灰硬科幻 vs `MC-ARCH-005` 踩坑块真贴图色卡；
+  - 新增统一后处理器 `scripts/mc_remap_megastructure.py`：自动修复 `Bloxelizer` 虚构楼梯/半砖方块（`black_concrete_stairs/slab` → `create:cut_deepslate_stairs/slab` 等）、封杀禁块、支持 `--hollow` 内部盲块抽壳与 `--dish-zoning` 三段冷灰明暗分色。
+- **首座巨构完整分段结构（`45×53×45`，动静分离路线 3）与 Create 旋转上限配置**：
+  - 新增分段静态主楼 `kubejs/data/horizon/structures/sh_listening_array_seg1_base.nbt`（`45×27×45`，`11,273` 块，含 `create:train_door` 气密门、`11×11×9` 核心大厅、`railway_casing` 标线、`horizon:array_activator`、东侧装甲隐蔽传动井与顶部方位角护环）；
+  - 新增独立 40° 倾斜旋转射电望远镜顶锅 `kubejs/data/horizon/structures/sh_listening_array_seg2_dish.nbt`（`31×26×22`，`2,687` 块，路线 III 硬表面 `.obj` → Bloxelizer 开楼梯半砖 `28.2%` → 自动抽壳分色），以及 `11×11` 极简机制探针 `sh_route3_probe_11x11.nbt`；
+  - 新增 `defaultconfigs/create-server.toml`（UTF-8 无 BOM + LF），将 `maxBlocksMoved` 提升至 `4096` 以承载 31 格旋转大锅。
+- **独立激活终端、方案 B 自动补胶、全景过场与 GeckoLib 核心光影验收（`MC-HYP-002` 转 `Verified`）**：
+  - 新增自定义仪式感方块 `horizon:array_activator`（`kubejs/startup_scripts/03_horizon_blocks.js` + 完整模型/贴图/双语本地化）；
+  - 新增路线 3 控制脚本 `kubejs/server_scripts/06_megastructure_route3_probe.js`（兼容 `build_full` 与 `build_probe`）：右键激活终端自动校验核心区 MBD2 `isFormed()`、调用 `SuperGlueEntity.span` 一键自动焊合顶锅、解除离合器红石锁驱动 `1 RPM` 旋转并带轴承实时自诊；
+  - 新增 `kubejs/data/horizon/cutscenes/array_boot_full.json`（9.0s 全景运镜）与 `array_boot_test.json`（6.5s 探针运镜）；
+  - 补齐 `ldlib/assets/mbd2/textures/block/horizon_listening_core_glowmask.png`，并无损修正 `ldlib/assets/mbd2/multiblock/test_radar_controller.mb`（`base` 静态方块 / `formed` 挂载 `Geckolib` 自发光核心 / `working` 与 `waiting` 干净继承），在 PCL2 + Oculus 光影下实机 `117 FPS` 验通。
+- **Runbook 沉淀与校验**：更新 `docs/runbooks/architecture_schematics.md`（含 `MC-ARCH-005`/`006`）、`mbd2_ldlib.md`（`MC-MBD2-008` 校准 + `MC-MBD2-009`）与 `hypotheses_and_unknowns.md`（`MC-HYP-002` 标 `Verified`）；无头 `dev-server` 双 `/reload` 全绿（`4/4` startup、`9/9` server `0 errors / 0 warnings`，`5` 段过场加载，`EXIT_CODE=0`）；本提交仅精准暂存本轮文件，未触碰既有工作区未提交项（`packwiz refresh` 留待其余脏文件收口后发包前统一执行）。
+
 ## [未打标签 / dev 最新] - 2026-12-25
 
 ### 2026-12-25 · 建立仓库单一技术真源（AGENTS.md + docs/runbooks + create_sim_lint）并对齐 Obsidian 路由镜像

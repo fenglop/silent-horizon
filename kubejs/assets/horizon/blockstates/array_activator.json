@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "horizon:block/array_activator"
+    }
+  }
+}

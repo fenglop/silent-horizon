@@ -1,0 +1,81 @@
+{
+  "_comment": "Silent Horizon Full Megastructure Inauguration Cutscene — wide-angle 9.0s orbital sweep anchored at the 45x53x45 Deep Space Listening Array core.",
+  "duration": 9.0,
+  "anchor": "trigger",
+  "from_player": false,
+  "to_player": true,
+  "skip": "always",
+  "invulnerable": true,
+  "hide_hud": true,
+  "mobs_ignore": true,
+  "letterbox": true,
+  "camera": [
+    {
+      "t": 0.0,
+      "pos": [0.0, 2.5, -9.0],
+      "look_at": [0.0, 4.0, 0.0],
+      "fov": 58,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 2.4,
+      "pos": [0.0, 12.0, -34.0],
+      "look_at": [0.0, 16.0, 0.0],
+      "fov": 56,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 5.8,
+      "pos": [36.0, 32.0, -24.0],
+      "look_at": [0.0, 34.0, 0.0],
+      "fov": 54,
+      "ease": "in_out_sine"
+    },
+    {
+      "t": 9.0,
+      "pos": [26.0, 46.0, 34.0],
+      "look_at": [0.0, 35.0, 0.0],
+      "fov": 56,
+      "ease": "in_out_sine"
+    }
+  ],
+  "fade": [
+    { "t": 0.0, "a": 0.7 },
+    { "t": 0.5, "a": 0.0 },
+    { "t": 8.4, "a": 0.0 },
+    { "t": 9.0, "a": 0.0 }
+  ],
+  "transitions": [
+    { "t": 1.1, "type": "flash", "duration": 0.3 }
+  ],
+  "shake": [
+    { "t": 1.0, "end": 3.0, "amount": 0.55, "speed": 13.0, "ramp": 0.25 }
+  ],
+  "effects": [
+    { "t": 0.0, "end": 9.0, "type": "letterbox", "ratio": 2.39, "amount": 1.0, "fade": 0.25 },
+    { "t": 0.0, "end": 9.0, "type": "vignette", "amount": 0.38, "fade": 0.45 },
+    { "t": 0.0, "end": 9.0, "type": "cool", "amount": 0.18, "fade": 0.3 }
+  ],
+  "text": [
+    {
+      "t": 0.4,
+      "end": 3.2,
+      "text": "[ HORIZON // 深空监听阵列 · 全频段点火 ]",
+      "x": 0.5,
+      "y": 0.84,
+      "scale": 1.2,
+      "color": "#7DD3FC",
+      "fade": 0.25
+    },
+    {
+      "t": 3.5,
+      "end": 8.5,
+      "text": "方位角轴承解锁 · 31m 抛物面阵列进入深空扫掠",
+      "x": 0.5,
+      "y": 0.84,
+      "scale": 1.05,
+      "color": "#E2E8F0",
+      "fade": 0.25
+    }
+  ]
+}
