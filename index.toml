@@ -145,6 +145,10 @@ file = "config/fancymenu/assets/btn_horizon_normal.png"
 hash = "379c186acf830f11b9a23ada0ba1e762fdefd9ffec3957157b5b200b08589492"
 
 [[files]]
+file = "config/fancymenu/assets/loading_bg_horizon.png"
+hash = "2fb56a6bcb3f13d649b1c5263e89bb09157bd87145554d43f8c20daa1cbed3e7"
+
+[[files]]
 file = "config/fancymenu/assets/silent_horizon_logo.png"
 hash = "79d7e35df7e33d428419ce6fa22bb2994106d482b63613ce7475c1aaf2e9a222"
 
@@ -214,7 +218,7 @@ hash = "cf1936addeac4c73de721749168f133e6e1ac2630c6db23f65676b05f3b3c0af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "b8f3254a274b71c3cb3fcf5778910868a46fb9082bde296351ab570c94be4939"
+hash = "dab9e006f04ffaad200ac69a1281296fa8f823e55ed1344060b8efe85ac1ad2f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
@@ -402,7 +406,11 @@ hash = "6750cfbf1fb1e579baf786362c453834d82293a9080ae98668823949be12d041"
 
 [[files]]
 file = "config/worldedit/worldedit.properties"
-hash = "53ef12192dc9f570ff48c40e04f7b42d1c914085dce72eefbf40cab35cb0bc85"
+hash = "f4293941e5a1d6a8cb74d8bd324a75b6ca075b73e4ce27c658666cf39d74e68e"
+
+[[files]]
+file = "defaultconfigs/create-server.toml"
+hash = "faeadf260f6df6ac52f63a2b12fc06853420f87e8ce571431948ce8118db2293"
 
 [[files]]
 file = "defaultconfigs/ftbchunks/client-config.snbt"
@@ -441,12 +449,68 @@ file = "kubejs/assets/ad_astra/planet_renderers/earth_orbit.json"
 hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
 
 [[files]]
+file = "kubejs/assets/horizon/blockstates/array_activator.json"
+hash = "b7fa794d1b742aaec41dd2ec1039ddff1b519babf16b8f37def2fd82270d719f"
+
+[[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "649169b1a6fe971eb2f7e97ae3aba650edb9f8b3ba06681a461e432a93a5a1d9"
+hash = "00919aacd4d044833a67b86cb137531b443e0128ab91fadff0be8498b311838c"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "3a60b8fd422034a9cba73701b8f90aad7c66f6ed384cb7c94563a8f4c72b2dbc"
+hash = "339838298605084973f5d258872b3eb0330349119111c05dd56a73479d88b58a"
+
+[[files]]
+file = "kubejs/assets/horizon/models/block/array_activator.json"
+hash = "dd2da0a8184997271ac9a5beae1670880ddb006f911f83988a4654df5fc3efb6"
+
+[[files]]
+file = "kubejs/assets/horizon/models/block/array_energy_hatch.json"
+hash = "2d161ecde16400b4fb455ab3fcfc07cbd0d20940f9eb6bbad847288c4e1b66ea"
+
+[[files]]
+file = "kubejs/assets/horizon/models/block/array_item_input.json"
+hash = "6e5f9cd2128ade359dac0257d0f18bde761b445ca4706b4738f21dbffcd260d1"
+
+[[files]]
+file = "kubejs/assets/horizon/models/block/array_item_output.json"
+hash = "49e159d4ab9218092fc99f93b446f5401b168366a04e67f7dfa41af74ba52f17"
+
+[[files]]
+file = "kubejs/assets/horizon/models/block/deep_space_listening_array.json"
+hash = "7669a4fc1ccf75b530a0d00221bcd6f8b9a0161c37e7c751397157b4d24a5944"
+
+[[files]]
+file = "kubejs/assets/horizon/models/item/array_activator.json"
+hash = "26600d9a8dd02301dc42bce2cba078544f937f6468201c7618dad493c9a1bc5e"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_activator_bottom.png"
+hash = "ec35970fbd12d1ee13e0c0054a461dab04d7193044f56c8c6338d4128852c203"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_activator_side.png"
+hash = "ced23eceb130bb8b05da5bd42264194183194531ded34580ba55547845a97e68"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_activator_top.png"
+hash = "dede867b23bdee308ff62544b960094d2db90f36db263ecd69af9a61693d96ce"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_energy_hatch.png"
+hash = "c480610b93a50339ca3292fb59dc7cfbd1c109bc9f2a9460bd3871d448c02bd0"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_item_input.png"
+hash = "616a7039f92679da2fc545e101ff30987f7ecfae7e8857bc98f7a49e22fcad1f"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/array_item_output.png"
+hash = "28b3fd5e57ed2a2b8ca89ee149e8f8a51f9d4f5a5224f76cffc4d6bec49148b2"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/deep_space_listening_array.png"
+hash = "f16aa45db2314f8205a6819e446c109952f57674308e107ac337ce6cc2ce374e"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
@@ -561,12 +625,16 @@ file = "kubejs/config/probejs.json"
 hash = "eb0bfaed60482e4e159ff4e2452cc098de57689f7cc82b4c9d9f112548173da6"
 
 [[files]]
-file = "kubejs/data/horizon/cutscene_stages/sh_starship_48.nbt"
-hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
-
-[[files]]
 file = "kubejs/data/horizon/cutscene_stages/spawnpoint.nbt"
 hash = "d07bec0a04f88be54d1d4eb49ed693eec556d85feb888968957d83fecd3014e8"
+
+[[files]]
+file = "kubejs/data/horizon/cutscenes/array_boot_full.json"
+hash = "47100ba7785342af27ec2fd4ebde579db514db7b34f469422404805f3faf0e9a"
+
+[[files]]
+file = "kubejs/data/horizon/cutscenes/array_boot_test.json"
+hash = "48526feca69cf8716d251dcf6d05664662553d93312c690891596e1d3e48f29e"
 
 [[files]]
 file = "kubejs/data/horizon/cutscenes/opening_crash_live.json"
@@ -589,12 +657,44 @@ file = "kubejs/data/horizon/loot_tables/chests/monolith_cache.json"
 hash = "8dd9328a1016d9ca897866866e146e39fa3283a87fa037514ff140ded9110096"
 
 [[files]]
+file = "kubejs/data/horizon/structures/crashed_lander.nbt"
+hash = "ce40390a0001dac57d80ba8f09247ddd6f7e7a1ea09950876147a309b9d49a6c"
+
+[[files]]
+file = "kubejs/data/horizon/structures/feichuan.nbt"
+hash = "f1edf844eaf5e68ddece6d6921e7e1622ac2a887737131804bdb0fcfa9162728"
+
+[[files]]
+file = "kubejs/data/horizon/structures/keyandasha_queneishi.nbt"
+hash = "ddbab6e64b889a0237e6e72344c96f3bfba78ae0895981133257c54f177d9c41"
+
+[[files]]
+file = "kubejs/data/horizon/structures/power_station.nbt"
+hash = "35b6649ab6ccc9f0a9496a44a364c5dec805018da296f7b7dcbe2c7cdec756b6"
+
+[[files]]
+file = "kubejs/data/horizon/structures/relay_spire.nbt"
+hash = "88bd8c3a7ce3412d1267e89ce7be898b8af2a0be4eb2b74b4288b5373a9d0a20"
+
+[[files]]
+file = "kubejs/data/horizon/structures/sh_listening_array_seg1_base.nbt"
+hash = "758beed95e9dcc1ea1f98044018d920d8e3fc2a6feb37c965aabd9ef189a833f"
+
+[[files]]
+file = "kubejs/data/horizon/structures/sh_listening_array_seg2_dish.nbt"
+hash = "8961c5a9fbdf0037ba96f781d7f84e1dd4e98b54615b0d4dcf61e88704322f3f"
+
+[[files]]
 file = "kubejs/data/horizon/structures/sh_monolith_48.nbt"
 hash = "680970c856d8fcf01e036ccc96a583af64f806f53ff87a353b59800c728f79ec"
 
 [[files]]
-file = "kubejs/data/horizon/structures/sh_starship_48.nbt"
-hash = "4a40d0531a4bdc89db1c206c84e5b1003ae173fe5b1ff2a774298dca7ee5ab76"
+file = "kubejs/data/horizon/structures/sh_route3_probe_11x11.nbt"
+hash = "982325bbf41661dd50bc2318afba709d36836485e8988ef8136494c26ece126f"
+
+[[files]]
+file = "kubejs/data/horizon/structures/sky_ruin.nbt"
+hash = "f02df366a65f371d201062ec072b95580ffe09539266bd156df3362216cec064"
 
 [[files]]
 file = "kubejs/data/horizon/structures/spawnpoint.nbt"
@@ -638,7 +738,7 @@ hash = "0f5cfb143c1fb9b8946068bc95f1b19f561a8e6c8403efacb01d719975b8ff79"
 
 [[files]]
 file = "kubejs/server_scripts/04_opening_cinematic.js"
-hash = "c892ed37c434b4eef94e145f8ccacda82519b59ab74d2a5f0a7d98c45d3ad715"
+hash = "4099d3f8484c3d8db6e0b572c547692aef271422dcf425600a900038b6f5a1d1"
 
 [[files]]
 file = "kubejs/server_scripts/05_t1_t2_industrial_hub.js"
@@ -647,6 +747,14 @@ hash = "5bf363dd1b077822398c870920fc803804794784ec1c29928e205cb943fea7d1"
 [[files]]
 file = "kubejs/server_scripts/05_t2_silicon_osmium_gate.js"
 hash = "926eb5930937beab6d391f92564f45280b7289dae5de6b3a159224b5e6c8c2e1"
+
+[[files]]
+file = "kubejs/server_scripts/06_megastructure_route3_probe.js"
+hash = "878e68d863df7305731840485fa9ef3cf77fce8c600aa5b8bdb6d825e97613e4"
+
+[[files]]
+file = "kubejs/server_scripts/07_t3_listening_array_recipes.js"
+hash = "1e23ebed8d8de2149bc285f651faaf57a967697da0fad9b480a29114b57cce60"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
@@ -658,7 +766,11 @@ hash = "fbe9c5dc2a410d3f1bffa2f9f1738450fc9501d806571301bb02ed98e3a3ebde"
 
 [[files]]
 file = "kubejs/startup_scripts/02_horizon_items.js"
-hash = "723f44941c004caac4115995761089caa3d9604f523ed20106968acf1be3f038"
+hash = "2616b9e7e2839e2fa948ead1fd7da068dad594dacc999c479cc8b3ed969690f8"
+
+[[files]]
+file = "kubejs/startup_scripts/03_horizon_blocks.js"
+hash = "75db859b797418e661ca60c63cda2b8011cc6edf89c265ca01d80f18818f919a"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"
@@ -669,8 +781,28 @@ file = "ldlib/assets/mbd2/geo/horizon_listening_core.geo.json"
 hash = "705cd39ee299ae99b32dfaa614177185f83a543337f51213137a3cda2a6c21b4"
 
 [[files]]
+file = "ldlib/assets/mbd2/machine/array_energy_hatch.sm"
+hash = "2748beefb871354c8e9c5aae26278e788742da1ce89ec0693faf77143c4f0629"
+
+[[files]]
+file = "ldlib/assets/mbd2/machine/array_item_input.sm"
+hash = "891180d9b460ff7f8eaef19508386176538b97c4ddd4dd71256597a61da2ef37"
+
+[[files]]
+file = "ldlib/assets/mbd2/machine/array_item_output.sm"
+hash = "4753c45a270c9fcb86b4a014b458adc0d23600d92c8cbbba752652fc2e09b16f"
+
+[[files]]
+file = "ldlib/assets/mbd2/multiblock/deep_space_listening_array.mb"
+hash = "fc49b8083e966090a2590b5ca43c7679da3f44f78463a1b85fc5fa251e6e4f36"
+
+[[files]]
 file = "ldlib/assets/mbd2/multiblock/test_radar_controller.mb"
-hash = "358af8e73d59e5043a46aaeba8ea8b257612e5c7ed0e045e4a62c76d8eb0b15c"
+hash = "d4bcfa4be92e6af140e4b3bf457ba249e7dd7876f5e551c42e5abe0fb251f4f5"
+
+[[files]]
+file = "ldlib/assets/mbd2/recipe_type/deep_space_listening.rt"
+hash = "8948648ee83a080e4819d743b09e8e534dcb22a7592552274eaa31ed58c01c57"
 
 [[files]]
 file = "ldlib/assets/mbd2/recipe_type/test_radar.rt"
@@ -679,6 +811,10 @@ hash = "87ba45fd8e041a8821d7743f2f0a0478316870c0f5308223a508700009d0e845"
 [[files]]
 file = "ldlib/assets/mbd2/textures/block/horizon_listening_core.png"
 hash = "821421b688600b5d227427bc6c0fdfdb9cc0514ca63b2556450834f6a3e8bf6d"
+
+[[files]]
+file = "ldlib/assets/mbd2/textures/block/horizon_listening_core_glowmask.png"
+hash = "bd5c6647085d1f8432f5a8467b5ab0c5446746f06d2dd136abba4e3ea8b4f271"
 
 [[files]]
 file = "mods/ad-astra.pw.toml"
@@ -731,6 +867,11 @@ hash = "9eefd607e0d54ec444e798ccdeede1a09a3939440bd1e11c11b84c07a5134be2"
 metafile = true
 
 [[files]]
+file = "mods/drippy-loading-screen.pw.toml"
+hash = "06fa5b6eda399646a4d57953b6a21578811364c68843888732e742db90ac0b61"
+metafile = true
+
+[[files]]
 file = "mods/embeddium.pw.toml"
 hash = "5ec0c37f3f4ad07a40c10376668bca80334ddb7ad2bab06eb4de8f7aac339c8e"
 metafile = true
@@ -738,6 +879,11 @@ metafile = true
 [[files]]
 file = "mods/emi.pw.toml"
 hash = "724ef5d1976e623bccf155159410708893b16fb1f35911ab7911ef6f047552ad"
+metafile = true
+
+[[files]]
+file = "mods/fancymenu.pw.toml"
+hash = "00ac8500047ee3d68d529fb2acbf57be3c0f622531ab0434bf192b2d3760937e"
 metafile = true
 
 [[files]]
@@ -826,6 +972,11 @@ hash = "cf8ae3e50e7244a84c3558bcdd15f2d56b5f3009e386cce6d58f0d6fc4ca9841"
 metafile = true
 
 [[files]]
+file = "mods/konkrete.pw.toml"
+hash = "646e07186d74573a2fbe26164fb39f037ae614c9ddcda21e969603d825d2aae5"
+metafile = true
+
+[[files]]
 file = "mods/kubejs-create.pw.toml"
 hash = "e9ea701c9fc9bb54d1bd3b6998403a229f896449c0d15b5df23dc46e20ac5092"
 metafile = true
@@ -853,6 +1004,11 @@ metafile = true
 [[files]]
 file = "mods/mekanism.pw.toml"
 hash = "426fd37ec95797af16797632e70c63436ca12719c0adb16ffca931970a411ee2"
+metafile = true
+
+[[files]]
+file = "mods/melody.pw.toml"
+hash = "c9f8bce06b85e4dbfdaecc7d0930bf7f4fabccc7967f867b7eb7acb8dd5b77a7"
 metafile = true
 
 [[files]]
@@ -949,3 +1105,11 @@ metafile = true
 file = "mods/yungs-api.pw.toml"
 hash = "152c6732da180e958fb29f492bae2e468d4dfd423ce4d3d0d31ef31c2eec6c61"
 metafile = true
+
+[[files]]
+file = "schematics/sh_listening_array_seg1_base.nbt"
+hash = "758beed95e9dcc1ea1f98044018d920d8e3fc2a6feb37c965aabd9ef189a833f"
+
+[[files]]
+file = "schematics/sh_listening_array_seg2_dish.nbt"
+hash = "8961c5a9fbdf0037ba96f781d7f84e1dd4e98b54615b0d4dcf61e88704322f3f"

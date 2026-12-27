@@ -11,7 +11,7 @@
  *
  * 管理员 / 测试常用指令（OP 权限 2）：
  *   /horizon_intro status   —— 查看当前配置模式、建造进度、演播状态与坠毁坐标
- *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱(t0_escape_pod_crash) + 方尖黑碑(sh_monolith_48) + 轨道飞船(sh_starship_48)
+ *   /horizon_intro build    —— 立即构建黑色集结小屋 + 地面着陆舱(t0_escape_pod_crash) + 方尖黑碑(sh_monolith_48) + 轨道飞船(feichuan)
  *   /horizon_intro lobby    —— 把自己传送进黑色集结小屋测试按钮触发
  *   /horizon_intro play     —— 立即为你自己触发完整开场播片（轨道实机粒子+音效）并自动衔接第3阶段坠毁苏醒
  *   /horizon_intro wakeup   —— 跳过播片，直接测试地面着陆舱废墟 + 火烟粒子 + 2.8秒缓慢睁眼苏醒
@@ -71,7 +71,7 @@ const LIQUID_OR_MARINE_IDS = {
   'minecraft:tall_seagrass': true
 };
 
-// Ad Astra 近地轨道演播室（放置 48x26x48 先驱者号，远离地球轨道原点 0,0）
+// Ad Astra 近地轨道演播室（将 25x27x48 飞船 horizon:feichuan 居中锚定在 SHIP_CENTER，远离地球轨道原点 0,0）
 const ORBIT_DIM = 'ad_astra:earth_orbit';
 const SHIP_X = 10000;
 const SHIP_Y = 200;
@@ -79,15 +79,17 @@ const SHIP_Z = 10000;
 const SHIP_CENTER_X = SHIP_X + 24;
 const SHIP_CENTER_Y = SHIP_Y + 13;
 const SHIP_CENTER_Z = SHIP_Z + 24;
+const SHIP_PLACE_X = SHIP_CENTER_X - 12; // 10012：让 25x27x48 舰体水平居中对齐既有运镜锚点
+const SHIP_PLACE_Y = SHIP_CENTER_Y - 12; // 201
+const SHIP_PLACE_Z = SHIP_CENTER_Z - 23; // 10001
 
-// 6 个尾部海晶灯推进口在先驱者号世界坐标里的偏移（相对 SHIP_X/Y/Z）
+// 推进喷焰偏移（相对 SHIP_X/Y/Z，贴合居中放置后的 feichuan 25x27x48 舰体 x=10012..10035）
 const ENGINE_PORTS = [
-  [8.5, 8.5, 44.6],
-  [18.3, 9.5, 43.6],
-  [20.5, 9.5, 43.6],
-  [29.3, 9.5, 43.6],
-  [31.5, 9.5, 43.6],
-  [39.5, 8.5, 44.6],
+  [16.0, 10.5, 45.5],
+  [20.5, 11.5, 46.0],
+  [24.0, 12.0, 46.5],
+  [27.5, 11.5, 46.0],
+  [32.0, 10.5, 45.5],
 ];
 
 function getPlayerName(player) {
@@ -357,7 +359,7 @@ function buildGroundCrashSite(server, data) {
     );
   }
 
-  // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表（主世界绝不生成主船 sh_starship_48）
+  // 放置地面着陆舱废墟 (18x9x15) 并给舱内箱子与木桶挂载原生战利品表（主世界绝不生成轨道主船 feichuan）
   server.runCommandSilent(
     `execute in minecraft:overworld run place template horizon:t0_escape_pod_crash ${crashX} ${baseY} ${crashZ}`
   );
@@ -431,11 +433,11 @@ function buildGroundCrashSite(server, data) {
 }
 
 function buildOrbitStudio(server, data) {
-  // 清空轨道演播区、铺隐藏屏障观演托台，并放置真实先驱者号 sh_starship_48
+  // 清空轨道演播区、铺隐藏屏障观演托台，并居中放置轨道飞船 horizon:feichuan (25x27x48)
   server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload add ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
   server.runCommandSilent(`execute in ${ORBIT_DIM} run fill ${SHIP_CENTER_X - 2} 155 ${SHIP_CENTER_Z - 2} ${SHIP_CENTER_X + 2} 155 ${SHIP_CENTER_Z + 2} minecraft:barrier`);
-  server.runCommandSilent(`execute in ${ORBIT_DIM} run fill ${SHIP_X - 1} ${SHIP_Y - 1} ${SHIP_Z - 1} ${SHIP_X + 48} ${SHIP_Y + 27} ${SHIP_Z + 48} minecraft:air`);
-  server.runCommandSilent(`execute in ${ORBIT_DIM} run place template horizon:sh_starship_48 ${SHIP_X} ${SHIP_Y} ${SHIP_Z}`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run fill ${SHIP_X - 1} ${SHIP_Y - 1} ${SHIP_Z - 1} ${SHIP_X + 48} ${SHIP_Y + 28} ${SHIP_Z + 48} minecraft:air`);
+  server.runCommandSilent(`execute in ${ORBIT_DIM} run place template horizon:feichuan ${SHIP_PLACE_X} ${SHIP_PLACE_Y} ${SHIP_PLACE_Z}`);
   server.runCommandSilent(`execute in ${ORBIT_DIM} run forceload remove ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`);
   data.putBoolean('orbit_built', true);
 }
@@ -510,11 +512,11 @@ function spawnStarshipCutsceneParticles(server) {
           }
           if (t >= 54) {
             server.runCommandSilent(
-              `execute in ${ORBIT_DIM} run particle minecraft:electric_spark ${SHIP_X + 12} ${SHIP_Y + 10} ${SHIP_Z + 32} 6.0 3.0 6.0 0.25 24 force`
+              `execute in ${ORBIT_DIM} run particle minecraft:electric_spark ${SHIP_X + 18} ${SHIP_Y + 12} ${SHIP_Z + 32} 5.0 3.0 6.0 0.25 24 force`
             );
             if (t === 57 || t === 63) {
               server.runCommandSilent(
-                `execute in ${ORBIT_DIM} run particle minecraft:flash ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 0 0 0 0 1 force`
+                `execute in ${ORBIT_DIM} run particle minecraft:flash ${SHIP_X + 16} ${SHIP_Y + 11} ${SHIP_Z + 36} 0 0 0 0 1 force`
               );
             }
           }
@@ -525,20 +527,20 @@ function spawnStarshipCutsceneParticles(server) {
         if (t < 150) {
           if (t === 72) {
             server.runCommandSilent(
-              `execute in ${ORBIT_DIM} run particle minecraft:explosion_emitter ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 2.0 1.5 2.0 0 4 force`
+              `execute in ${ORBIT_DIM} run particle minecraft:explosion_emitter ${SHIP_X + 16} ${SHIP_Y + 11} ${SHIP_Z + 36} 2.0 1.5 2.0 0 4 force`
             );
           }
           server.runCommandSilent(
-            `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 10} ${SHIP_Y + 9.5} ${SHIP_Z + 37} 1.8 1.5 3.8 0.08 26 force`
+            `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 16} ${SHIP_Y + 11.5} ${SHIP_Z + 37} 1.8 1.5 3.8 0.08 26 force`
           );
           server.runCommandSilent(
-            `execute in ${ORBIT_DIM} run particle minecraft:lava ${SHIP_X + 10} ${SHIP_Y + 9} ${SHIP_Z + 36} 1.5 1.2 2.5 0.1 8 force`
+            `execute in ${ORBIT_DIM} run particle minecraft:lava ${SHIP_X + 16} ${SHIP_Y + 11} ${SHIP_Z + 36} 1.5 1.2 2.5 0.1 8 force`
           );
           server.runCommandSilent(
-            `execute in ${ORBIT_DIM} run particle minecraft:large_smoke ${SHIP_X + 10} ${SHIP_Y + 11} ${SHIP_Z + 40} 2.2 1.8 4.8 0.06 18 force`
+            `execute in ${ORBIT_DIM} run particle minecraft:large_smoke ${SHIP_X + 16} ${SHIP_Y + 13} ${SHIP_Z + 40} 2.2 1.8 4.8 0.06 18 force`
           );
           server.runCommandSilent(
-            `execute in ${ORBIT_DIM} run particle minecraft:campfire_cosy_smoke ${SHIP_X + 10} ${SHIP_Y + 11.5} ${SHIP_Z + 42} 2.5 2.0 5.5 0.04 12 force`
+            `execute in ${ORBIT_DIM} run particle minecraft:campfire_cosy_smoke ${SHIP_X + 16} ${SHIP_Y + 13.5} ${SHIP_Z + 42} 2.5 2.0 5.5 0.04 12 force`
           );
           // 其余未损坏引擎不稳定闪烁喷射
           for (let i = 1; i < ENGINE_PORTS.length; i++) {
@@ -558,7 +560,7 @@ function spawnStarshipCutsceneParticles(server) {
           `execute in ${ORBIT_DIM} run particle minecraft:soul_fire_flame ${SHIP_X + 24} ${SHIP_Y + 10} ${SHIP_Z + 1} 6.0 3.0 2.0 0.15 16 force`
         );
         server.runCommandSilent(
-          `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 10} ${SHIP_Y + 9.5} ${SHIP_Z + 30} 3.0 2.0 6.0 0.12 24 force`
+          `execute in ${ORBIT_DIM} run particle minecraft:flame ${SHIP_X + 16} ${SHIP_Y + 11.5} ${SHIP_Z + 30} 3.0 2.0 6.0 0.12 24 force`
         );
         server.runCommandSilent(
           `execute in ${ORBIT_DIM} run particle minecraft:large_smoke ${SHIP_X + 24} ${SHIP_Y + 14} ${SHIP_Z + 22} 9.0 4.5 14.0 0.12 26 force`
@@ -875,9 +877,53 @@ ServerEvents.commandRegistry(event => {
         )
       )
       .then(
+        Commands.literal('spawn_structure').then(
+          Commands.argument('template', Arguments.WORD.create(event)).executes(ctx =>
+            safeCommand(ctx, 'spawn_structure', () => {
+              var p = resolveCallerPlayer(ctx);
+              if (!p) {
+                ctx.source.sendFailure(Text.of('[Horizon Intro] 该子命令需由游戏内玩家执行。'));
+                return 0;
+              }
+              var ALLOWED = {
+                feichuan: true,
+                keyandasha_queneishi: true,
+                crashed_lander: true,
+                power_station: true,
+                relay_spire: true,
+                sky_ruin: true,
+                sh_monolith_48: true,
+                t0_escape_pod_crash: true
+              };
+              var tpl = String(Arguments.WORD.getResult(ctx, 'template'));
+              if (!ALLOWED[tpl]) {
+                ctx.source.sendFailure(Text.of('[Horizon Intro] 未知结构模板：' + tpl + '（支持: feichuan / keyandasha_queneishi / crashed_lander / power_station / relay_spire / sky_ruin）'));
+                return 0;
+              }
+              var srv = ctx.source.server;
+              var dimId = String(p.level.dimension);
+              var px = Math.floor(p.x) + 4;
+              var py = Math.floor(p.y);
+              var pz = Math.floor(p.z) + 4;
+              var ok = srv.runCommandSilent('execute in ' + dimId + ' run place template horizon:' + tpl + ' ' + px + ' ' + py + ' ' + pz);
+              if (ok === 0) {
+                ctx.source.sendFailure(Text.of('[Horizon Intro] 放置结构失败：horizon:' + tpl));
+                return 0;
+              }
+              ctx.source.sendSuccess(Text.of('[Horizon Intro] 已在 (' + px + ', ' + py + ', ' + pz + ') 放置 horizon:' + tpl), false);
+              return 1;
+            })
+          )
+        )
+      )
+      .then(
         Commands.literal('selftest').executes(ctx =>
           safeCommand(ctx, 'selftest', () => {
             const server = ctx.source.server;
+            const ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+            const sm = server.getStructureManager();
+            const okFeichuan = sm.get(new ResourceLocation('horizon', 'feichuan')).isPresent();
+            const okKeyan = sm.get(new ResourceLocation('horizon', 'keyandasha_queneishi')).isPresent();
             ensureIntroBuilt(server);
             server.runCommandSilent(
               `execute in ${ORBIT_DIM} run forceload add ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`
@@ -893,17 +939,17 @@ ServerEvents.commandRegistry(event => {
                   `execute in ${ORBIT_DIM} run forceload remove ${SHIP_X - 16} ${SHIP_Z - 16} ${SHIP_X + 64} ${SHIP_Z + 64}`
                 );
                 console.info(
-                  `[Silent Horizon Intro] selftest scheduled callback passed (scheduledOk=${scheduledOk}, cutsceneCmdRet=${ok}).`
+                  `[Silent Horizon Intro] selftest scheduled callback passed (scheduledOk=${scheduledOk}, cutsceneCmdRet=${ok}, feichuan=${okFeichuan}, keyandasha_queneishi=${okKeyan}).`
                 );
               } catch (err) {
                 console.error('[Silent Horizon Intro] selftest scheduled callback error: ' + formatError(err));
               }
             });
             ctx.source.sendSuccess(
-              Text.of(`[Horizon Intro] selftest executed cleanly (cutsceneCmdRet=${ok}, scheduled PREP_TICKS=${PREP_TICKS}).`),
+              Text.of(`[Horizon Intro] selftest executed cleanly (cutsceneCmdRet=${ok}, feichuan=${okFeichuan}, keyandasha_queneishi=${okKeyan}, scheduled PREP_TICKS=${PREP_TICKS}).`),
               false
             );
-            return 1;
+            return (okFeichuan && okKeyan) ? 1 : 0;
           })
         )
       )

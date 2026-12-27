@@ -6,6 +6,12 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
+### 2026-12-28 · 修复队友 bf4d34a 指出的 4 项缺失 + Packwiz `index.toml` 全面刷新
+- **4 个客户端 UI Mod 纳入 Packwiz（经授权放行，统一 `side = "client"`）**：新增 `mods/fancymenu.pw.toml`（`3.11.2`）、`mods/drippy-loading-screen.pw.toml`（`3.2.1`）、`mods/konkrete.pw.toml`（`1.8.0`）、`mods/melody.pw.toml`（`1.0.3`），与本地 PCL2 客户端精确对齐（追踪 Mod 总数 `54 → 58`，其中 `10` 个 `client`）。
+- **补齐加载界面素材**：基于主标题背景 `title_bg_2560x1440.png` 生成风格统一的暗化虚化加载背景 `config/fancymenu/assets/loading_bg_horizon.png`（`1920×1080`），消除 `silent_horizon_loading.txt` 缺图报错。
+- **收口开场轨道飞船与新增结构 NBT 运行时接入**：正式提交 `kubejs/data/horizon/structures/{feichuan,keyandasha_queneishi,crashed_lander,power_station,relay_spire,sky_ruin}.nbt` 与对应 `04_opening_cinematic.js` 改动（轨道演播室改用 `horizon:feichuan` 居中锚定，新增 `/horizon_intro spawn_structure <template>` 调试部署，`/horizon_intro selftest` 校验 `feichuan` 与 `keyandasha_queneishi` 运行时可加载），移除已淘汰旧结构 `sh_starship_48.nbt` 与 `t0_escape_pod_create.nbt`。
+- **刷新 Packwiz `index.toml` 与工程保洁**：将 10 份纯 CRLF 差异的 `config/*.toml` 还原为干净 LF（`Mekanism/world.toml` 保持 `osmium shouldGenerate = false`），`worldedit.properties` 保留 `allow-symbolic-links=true` 并统一 LF，将测试残留 `config/fabric/` 写入 `.gitignore` 与 `.packwizignore`；执行 `packwiz refresh` 收录全部最新可分发文件并清除历史残留的 `config/worldedit/schematics/*.schem` 条目。
+
 ### 2026-12-28 · 首座巨构正式 MBD2 独立仓 + 上下游生存闭环 + 研究资产沉淀
 - **正式 MBD2 多方块控制器、3 独立仓位与 3 维度产线（无头 `dev-server` 3/3 `PASS=true`）**：
   - 新增 `ldlib/assets/mbd2/multiblock/deep_space_listening_array.mb`（`horizon:deep_space_listening_array`，控制器 0 槽位，`11×2×11` 贴合核心大厅，`base` 1×1 静态模型 / `formed` 展开 `horizon_listening_core` + `_glowmask`）并将 `test_radar_controller.mb` 还原为 T1 静态样机；
@@ -20,11 +26,11 @@
   - 实装 `config/ftbquests/quests/chapters/t3_space_megastructure.snbt`（替换占位节点为 5 核心方块任务 + 主世界防坑警告 + 新增 `0000000000005020` 信号解算节点，全包 `90` 任务 0 报错）；新增首次获得数据包与校准核心的一次性冷峻深空电文提示。
 - **研究资产沉淀与校验**：更新 `docs/runbooks/mbd2_ldlib.md`（`MC-MBD2-010`）、`cutscenes_kubejs.md`（`MC-CUTSCENE-009`）与 `hypotheses_and_unknowns.md`（`MC-HYP-001` 进展）；无头 `dev-server` 双 `/reload` 全绿（`10/10` 服务端脚本 `0 errors / 0 warnings`，`29` 新增 / `5` 移除配方 `0 failed`，`EXIT_CODE=0`）。注：`index.toml` 仍暂缓执行 `packwiz refresh`，待工作区其余未提交的开场/建筑文件决定去留后再统一刷新，防止把未入库文件扫进 `index.toml` 产生悬空索引。
 
-### 2026-12-28 · 当前缺失项（由队友 bf4d34a 记录，保留追踪）
-- 标题与加载界面模组：`FancyMenu`、`Drippy Loading Screen`、`Konkrete`、`Melody` 尚未纳入 `mods/*.pw.toml`，`.mrpack` 中也不包含这 4 个模组。
-- 加载界面素材：`config/fancymenu/assets/loading_bg_horizon.png` 缺失。
-- 新建 NBT：`structures/feichuan.nbt`、`structures/keyandasha_queneishi.nbt` 缺少运行时接入和脚本/过场引用。
-- Packwiz 索引：`index.toml` 尚未刷新，缺少 `898b23a` 及本提交新增的可分发文件（待工作区未提交的开场/建筑改动收口后统一 `packwiz refresh`）。
+### 2026-12-28 · 当前缺失项（由队友 bf4d34a 记录，已于上方全部修复收口）
+- [x] 标题与加载界面模组：`FancyMenu`、`Drippy Loading Screen`、`Konkrete`、`Melody` 已纳入 `mods/*.pw.toml`（`side = "client"`）。
+- [x] 加载界面素材：`config/fancymenu/assets/loading_bg_horizon.png` 已补齐（`1920×1080`）。
+- [x] 新建 NBT：`feichuan.nbt`、`keyandasha_queneishi.nbt` 及同批遗迹已同步至 `kubejs/data/horizon/structures/` 并接入 `04_opening_cinematic.js`。
+- [x] Packwiz 索引：`index.toml` 已执行 `packwiz refresh` 全面同步并清除过期条目。
 
 ## [未打标签 / dev 最新] - 2026-12-27
 

@@ -39,6 +39,8 @@ config/oculus.properties
 .DS_Store
 Thumbs.db
 config/worldedit/.archive-unpack/
+config/worldedit/schematics/
+config/fabric/
 ldlib/assets/mbd2/kinetic_machine/shengkong.km
 
 # FancyMenu / Konkrete 运行期自动生成缓存与本地原始垫图
