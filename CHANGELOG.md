@@ -4,6 +4,14 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-28
+
+### 2026-12-28 · 当前缺失项
+- 标题与加载界面模组：`FancyMenu`、`Drippy Loading Screen`、`Konkrete`、`Melody` 尚未纳入 `mods/*.pw.toml`，`.mrpack` 中也不包含这 4 个模组。
+- 加载界面素材：`config/fancymenu/assets/loading_bg_horizon.png` 缺失。
+- 新建 NBT：`structures/feichuan.nbt`、`structures/keyandasha_queneishi.nbt` 缺少运行时接入和脚本/过场引用。
+- Packwiz 索引：`index.toml` 尚未刷新，缺少 `898b23a` 新增的 15 个可分发文件（Route 3 脚本、结构、贴图与 `defaultconfigs/create-server.toml` 等）。
+
 ## [未打标签 / dev 最新] - 2026-12-27
 
 ### 2026-12-27 · 首座巨构「深空监听阵列」路线 3 实机跑通 + 真实 JAR 3D 离线预览与冷灰重映射工具链
