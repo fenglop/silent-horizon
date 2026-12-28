@@ -181,6 +181,12 @@ def load_structure(path: str):
             name, props = pal[st]
             if name in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air", "minecraft:structure_void"):
                 continue
+            be_nbt = b.get("nbt")
+            if isinstance(be_nbt, dict) and isinstance(be_nbt.get("camo"), dict):
+                camo_st = be_nbt["camo"].get("state")
+                if isinstance(camo_st, dict) and "Name" in camo_st:
+                    props = dict(props)
+                    props["_camo"] = str(camo_st["Name"])
             blocks[(x, y, z)] = (name, props)
         return blocks, size
 
@@ -574,6 +580,54 @@ class ModelResolver:
 
         return picked
 
+    def build_framed_slope_quads(self, props: dict):
+        """True 45-degree wedge mesh matching FramedBlocks 9.4.3 SlopeShapes bytecode."""
+        camo_id = props.get("_camo")
+        tex_use = None
+        if camo_id:
+            cquads, _ = self.get_quads_for_state(camo_id, {})
+            if cquads:
+                tex_use = cquads[0][2]
+        if not tex_use:
+            tex_use = "framedblocks:block/framed_block"
+
+        stype = str(props.get("type", "bottom")).lower()
+        facing = str(props.get("facing", "north")).lower()
+        # Base wedge in [0..16] for type=bottom, facing=north:
+        # Solid back wall at z=0 (y=0..16), solid bottom at y=0 (z=0..16), sloped face from (z=0,y=16) to (z=16,y=0)
+        base_faces = [
+            # Sloped diagonal face (facing +Z, +Y)
+            ([(0, 16, 0), (16, 16, 0), (16, 0, 16), (0, 0, 16)], [(0, 0), (1, 0), (1, 1), (0, 1)], None),
+            # Back wall (north, -Z)
+            ([(16, 16, 0), (0, 16, 0), (0, 0, 0), (16, 0, 0)], [(0, 0), (1, 0), (1, 1), (0, 1)], "north"),
+            # Bottom face (down, -Y)
+            ([(0, 0, 16), (16, 0, 16), (16, 0, 0), (0, 0, 0)], [(0, 0), (1, 0), (1, 1), (0, 1)], "down"),
+            # West triangle (x=0, facing -X)
+            ([(0, 16, 0), (0, 0, 16), (0, 0, 0), (0, 0, 0)], [(0, 0), (1, 1), (0, 1), (0, 1)], None),
+            # East triangle (x=16, facing +X)
+            ([(16, 16, 0), (16, 0, 0), (16, 0, 16), (16, 0, 16)], [(1, 0), (1, 1), (0, 1), (0, 1)], None),
+        ]
+        # SlopeType Z-rotation (matches SlopeShapes.lambda$makeCache$4):
+        # bottom: 0 deg, top: 180 deg around Z (DOWN -> UP), horizontal: 90 deg around Z (DOWN -> WEST)
+        rz = 0
+        if stype == "top":
+            rz = 180
+        elif stype == "horizontal":
+            rz = -90  # rotates DOWN (0,-1,0) -> WEST (-1,0,0) in right-handed coords!
+        ry_map = {"north": 0, "east": 90, "south": 180, "west": 270}
+        ry = ry_map.get(facing, 0)
+
+        quads = []
+        for pts, uvs, _cf in base_faces:
+            tpts = pts
+            if rz:
+                tpts = [rotate_point_axis(p, (8.0, 8.0, 8.0), "z", rz) for p in tpts]
+            if ry:
+                tpts = [apply_blockstate_rot(p, 0, ry) for p in tpts]
+            pts01 = [(p[0] / 16.0, p[1] / 16.0, p[2] / 16.0) for p in tpts]
+            quads.append((pts01, uvs, tex_use, None))
+        return quads, False
+
     def get_quads_for_state(self, block_id: str, props: dict):
         """
         Returns (quads_list, is_full_opaque_cube_hint).
@@ -582,6 +636,11 @@ class ModelResolver:
         key = (block_id, tuple(sorted(props.items())))
         if key in self.state_quads_cache:
             return self.state_quads_cache[key]
+
+        if block_id == "framedblocks:framed_slope":
+            res = self.build_framed_slope_quads(props)
+            self.state_quads_cache[key] = res
+            return res
 
         entries = self.pick_variant_models(block_id, props)
         quads = []

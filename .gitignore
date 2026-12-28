@@ -5,8 +5,7 @@ saves/
 screenshots/
 local/
 schematics/*
-!schematics/sh_listening_array_seg1_base.nbt
-!schematics/sh_listening_array_seg2_dish.nbt
+!schematics/sh_listening_array_full.nbt
 backups/
 .mixin.out/
 

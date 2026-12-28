@@ -629,10 +629,31 @@
       var glueCleanupOk = g2.removed >= 1
       if (g2.entity) g2.entity.discard()
       var mbdCheck = inspectNearbyMbd2Controller(overworld, 0, 200, 0)
-      var msg = '[HORIZON_ARRAY_SELFTEST] probe=' + okProbe + ' seg1=' + okSeg1 + ' seg2=' + okSeg2 + ' fullGlueCleanup=' + glueCleanupOk + ' mbdScan=' + (mbdCheck != null)
+      // Live verify FramedBlocks camo NBT survives /place template on seg1_base!
+      runSilent(srv, 'execute in minecraft:overworld run forceload add 200 200 248 248', false)
+      runSilent(srv, 'execute in minecraft:overworld run place template horizon:sh_listening_array_seg1_base 200 200 200', true)
+      var slopePos = new BlockPos(222, 211, 205) // portal arch lintel top white slope at (22, 11, 5)
+      var slopeBE = overworld.getBlockEntity(slopePos)
+      var camoStr = 'NONE'
+      var camoOk = false
+      try {
+        if (slopeBE && typeof slopeBE.getCamo === 'function') {
+          var camo = slopeBE.getCamo()
+          if (camo && !camo.isEmpty()) {
+            camoStr = String(camo.getState())
+            camoOk = camoStr.indexOf('polished_cut_calcite') >= 0
+          }
+        }
+      } catch (e) {
+        camoStr = 'ERR:' + formatErr(e)
+      }
+      runSilent(srv, 'execute in minecraft:overworld run fill 200 200 200 244 213 244 minecraft:air', false)
+      runSilent(srv, 'execute in minecraft:overworld run fill 200 214 200 244 227 244 minecraft:air', false)
+      runSilent(srv, 'execute in minecraft:overworld run forceload remove 200 200 248 248', false)
+      var msg = '[HORIZON_ARRAY_SELFTEST] probe=' + okProbe + ' seg1=' + okSeg1 + ' seg2=' + okSeg2 + ' fullGlueCleanup=' + glueCleanupOk + ' mbdScan=' + (mbdCheck != null) + ' framedCamoOk=' + camoOk + ' (' + camoStr + ')'
       console.info(msg)
       ctx.source.sendSuccess(Text.of('§a' + msg), false)
-      return (okProbe && okSeg1 && okSeg2 && glueCleanupOk) ? 1 : 0
+      return (okProbe && okSeg1 && okSeg2 && glueCleanupOk && camoOk) ? 1 : 0
     })))
 
     // Live 3-dimension MBD2 independent-hatch + DimensionCondition automated smoke test (MC-HYP-001)

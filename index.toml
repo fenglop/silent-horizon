@@ -42,7 +42,7 @@ hash = "c9bac7a9ff512efaf495ce5d89299a5c6533cecae11d3c87c9bc2a28595db77e"
 
 [[files]]
 file = "config/Mekanism/world.toml"
-hash = "8d3f9313b0189090b4bc961051dea5dde9075649f9add02f7943f000b71b31e5"
+hash = "6eceb99c95f3c13bb9c8eec1841eecab85fe26a408d989c4ced11cd609c1d95a"
 
 [[files]]
 file = "config/ad_astra-client.jsonc"
@@ -94,7 +94,7 @@ hash = "3903cd1fcf402a8c155f21bb581eb78d26e067537cb8af0b24bb8b8be63b3b30"
 
 [[files]]
 file = "config/curios-common.toml"
-hash = "541ee90994c1cf3d4e132df2ac3ff74004bc3952d3914ae843b5089a4dda8a95"
+hash = "5fe808869d46a4b80e1191fbe40f40a4d63987beda0eaeb2d89b909a990ea2ea"
 
 [[files]]
 file = "config/drippyloadingscreen/options.txt"
@@ -218,7 +218,7 @@ hash = "cf1936addeac4c73de721749168f133e6e1ac2630c6db23f65676b05f3b3c0af"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "dab9e006f04ffaad200ac69a1281296fa8f823e55ed1344060b8efe85ac1ad2f"
+hash = "cf286476e61e7f3ebfd6a1aa8c4e13b241c86330c5afe227eeeac7fc1e6c2233"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
@@ -366,7 +366,7 @@ hash = "ce7365ee4adaa38d674b7bda5ac8f302a56b3851536dcfa0b2ad1777f68c02c4"
 
 [[files]]
 file = "config/sophisticatedbackpacks-common.toml"
-hash = "b377e97ca3d8ae8560448b92ab820872d7c11bef0ca52dcf3f4901b44c6ddca7"
+hash = "6674ec92f625296aa8accc93d71fdf1eecfc8050111c5ae7b6d9a94b4fe14506"
 
 [[files]]
 file = "config/sophisticatedcore-client.toml"
@@ -374,7 +374,7 @@ hash = "4d77564fb4509f9ee615aab4d07a0d524dc63b6671c8afdb60b194f8529bac65"
 
 [[files]]
 file = "config/sophisticatedcore-common.toml"
-hash = "309e3b69a05a1cb4e0b7d2cfdbcaabc8e0b2b6f1d351f67d95055e54cd75af9f"
+hash = "e15dbcaeaa81f63af2f1fa8c26bde9de0b561c5d7ab745abdb09630afc637b10"
 
 [[files]]
 file = "config/sophisticatedstorage-client.toml"
@@ -382,7 +382,7 @@ hash = "908873dd92d8295837f6385b26b0dd4788af995899a509f7b482685934b624c2"
 
 [[files]]
 file = "config/sophisticatedstorage-common.toml"
-hash = "3e099cc38328a99fc77c36067ff14d270f30963e203e597906e7af31c7fc3805"
+hash = "a3bd79563905943af9e1b6c8e1e164b119d988a1cf7aa256944b1570d463499f"
 
 [[files]]
 file = "config/spark/config.json"
@@ -406,7 +406,7 @@ hash = "6750cfbf1fb1e579baf786362c453834d82293a9080ae98668823949be12d041"
 
 [[files]]
 file = "config/worldedit/worldedit.properties"
-hash = "f4293941e5a1d6a8cb74d8bd324a75b6ca075b73e4ce27c658666cf39d74e68e"
+hash = "7ed95f5982b0e9ed432b77e857d07ba247c0a1227abefb56985ba0b1c131e5f5"
 
 [[files]]
 file = "defaultconfigs/create-server.toml"
@@ -678,11 +678,11 @@ hash = "88bd8c3a7ce3412d1267e89ce7be898b8af2a0be4eb2b74b4288b5373a9d0a20"
 
 [[files]]
 file = "kubejs/data/horizon/structures/sh_listening_array_seg1_base.nbt"
-hash = "758beed95e9dcc1ea1f98044018d920d8e3fc2a6feb37c965aabd9ef189a833f"
+hash = "d0614af40fda7466cc4933ee0944f8aaeacca3c272b759ba8b1d789d87c4b335"
 
 [[files]]
 file = "kubejs/data/horizon/structures/sh_listening_array_seg2_dish.nbt"
-hash = "8961c5a9fbdf0037ba96f781d7f84e1dd4e98b54615b0d4dcf61e88704322f3f"
+hash = "41831b01a3996b79b2f7655bd03992ac041f404608091138525d64799aef7f38"
 
 [[files]]
 file = "kubejs/data/horizon/structures/sh_monolith_48.nbt"
@@ -750,7 +750,7 @@ hash = "926eb5930937beab6d391f92564f45280b7289dae5de6b3a159224b5e6c8c2e1"
 
 [[files]]
 file = "kubejs/server_scripts/06_megastructure_route3_probe.js"
-hash = "878e68d863df7305731840485fa9ef3cf77fce8c600aa5b8bdb6d825e97613e4"
+hash = "8ff4570c13d3c9892ec142137989667907a84766e56293181b27794d7db31a4e"
 
 [[files]]
 file = "kubejs/server_scripts/07_t3_listening_array_recipes.js"
@@ -1107,9 +1107,5 @@ hash = "152c6732da180e958fb29f492bae2e468d4dfd423ce4d3d0d31ef31c2eec6c61"
 metafile = true
 
 [[files]]
-file = "schematics/sh_listening_array_seg1_base.nbt"
-hash = "758beed95e9dcc1ea1f98044018d920d8e3fc2a6feb37c965aabd9ef189a833f"
-
-[[files]]
-file = "schematics/sh_listening_array_seg2_dish.nbt"
-hash = "8961c5a9fbdf0037ba96f781d7f84e1dd4e98b54615b0d4dcf61e88704322f3f"
+file = "schematics/sh_listening_array_full.nbt"
+hash = "5fd02ef1335114ba64c27253bd8ffc27684c802e944f3106f50ed93e23921689"

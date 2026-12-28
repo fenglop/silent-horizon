@@ -103,3 +103,21 @@ Orthographic flat-lit Minecraft voxel blueprint (top, side, bottom, front, back,
    - 亮部/反射面饰边：`ad_astra:steel_block`、`ad_astra:iron_plating`、`minecraft:polished_andesite_{stairs,slab}`、`create:cut_deepslate_{stairs,slab}`
    - 点缀与核心标线：`minecraft:sea_lantern`（配 `cyan_stained_glass` 凹槽灯带）、`create:railway_casing`（`11×11` 核心区标线）、`create:metal_girder`（仅限纯水平/竖直）
 
+---
+
+## 7. FramedBlocks 9.4.3 斜面 `camo` NBT、Create 单张大蓝图与低成本白科幻色板（2026-12-28）
+
+`[ID: MC-ARCH-007 | Status: Verified | Baseline: MC 1.20.1 + Create 6.0.8 + FramedBlocks 9.4.3 + Mekanism 10.4.16 + Ad Astra 1.15.21 | LastVerified: 2026-12-28]`
+
+1. **Create 6.0.8 蓝图大炮突破 48 格限制（`CSchematics` 字节码确认）**：
+   - 原版 `/place template`（结构方块）受限于 `48×48×48`，但 Create `SchematicItem` / `Schematicannon` 读取 `schematics/*.nbt` 仅受文件大小限制（`maxTotalSchematicSize = 256 KB`），**无 48 格单轴上限**。
+   - 玩家侧分发优先在 `schematics/` 提供单张合并蓝图（如 `sh_listening_array_full.nbt`，`45×53×45`，仅 `46.4 KB`）一次打印完成；`kubejs/data/horizon/structures/` 内保留 `<=48` 格分段仅供开发指令 `/place template` 调用。
+2. **`FramedBlocks 9.4.3` 45° 斜面预写 `camo` NBT 与 Create 蓝图大炮兼容**：
+   - `FramedBlocks` 原生内置 `FramedBlockEntityItemRequirement` 与 `FramedBlockSafeNbtWriter`，在 `.nbt` 中写入 `framedblocks:framed_slope`（`facing` 指向高背墙，`type=bottom|top|horizontal`，`solid=true`，`y_slope=false`）及 BlockEntity NBT：
+     `{ id: "framedblocks:framed_tile", camo: { type: "framedblocks:block", state: { Name: "<方块ID>" } }, glowing: 0b, intangible: 0b }`
+   - 蓝图大炮会自动统计并扣除「框架斜面 + 伪装方块」两份原料并直接打印出带贴皮斜面（无头 `dev-server` 实测 `framedCamoOk=true`）。稳妥起见，`FramedBlocks` 仅用于静态底座，旋转 Contraption 顶锅保持常规方块与楼梯/半砖。
+3. **低成本 30% 白色科幻建材替换规范（生存成本实测优化）**：
+   - **去海底神殿卡点**：用 `ad_astra:glowing_iron_pillar`（冷青发光，配方 `1 铁柱 + 1 萤石粉`）彻底替代 `minecraft:sea_lantern`（全包无工业配方）。
+   - **去 9:1 吞钢坑**：严禁把金属储存块 `ad_astra:steel_block`（`9 钢锭 → 1 块`）当大面积装饰边条；改用 `mekanism:boiler_casing`（`4 钢 + 1 铁 → 4`）、`ad_astra:iron_plating`（`9 铁板 → 64`）与 `create:industrial_iron_block`（切石机 `1 铁 → 2`）。
+   - **洁白曲面无斑马纹**：白色抛物面必须让满方块与楼梯/半砖同色系匹配（如 `create:polished_cut_calcite` + `create:polished_cut_calcite_stairs/slab` + `minecraft:white_concrete`），避免白方块混搭黑楼梯产生横条斑马纹。
+

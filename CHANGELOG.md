@@ -6,6 +6,16 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
+### 2026-12-28 · 首座巨构 v2 视觉与成本升级（30% 白色科幻 + FramedBlocks 45° 斜面 + 单张完整蓝图）
+- **单张完整 Create 蓝图合并（彻底省去两段手对坐标）**：
+  - 基于 `Create 6.0.8` `CSchematics` 字节码确认蓝图大炮不受原版 `48` 格单轴限制（上限 `256 KB`），将面向玩家的 `schematics/` 合并为单张完整蓝图 `schematics/sh_listening_array_full.nbt`（`45×53×45`，`46.4 KB`，移除旧 `schematics/sh_listening_array_seg{1,2}_*.nbt`），同步更新 `.gitignore` 精确放行与 `t3_space_megastructure.snbt` 任务引导文案；开发期 `/horizon_array build_full` 后台仍同步保留新版两段模板。
+- **30% NASA 洁白科幻换色 + 生存成本暴降（零海晶灯、钢耗直降 95.8%）**：
+  - 顶部 31 格旋转雷达锅本地直接保留 Bloxelizer 曲面几何并换色为无缝洁白抛物面（`create:polished_cut_calcite` + `polished_cut_calcite_stairs/slab` + `white_concrete`），背面保留工业铁与铁护板骨架；
+  - 彻底移除 `61` 个海底神殿 `minecraft:sea_lantern`（全换为可工业直出的 `ad_astra:glowing_iron_pillar`）与 `422` 个 `9:1` 高耗钢块 `ad_astra:steel_block`（换为 `mekanism:boiler_casing` + `create:industrial_iron_block`），整座巨构钢锭消耗由 `~4,098` 骤降至 `~172`（不到 3 组），铁锭 `~793`，创造方块 `0`。
+- **底座 `FramedBlocks` 45° 真斜面装甲与离线预览升级**：
+  - 在静态底座的 4 座斜撑收阶、入口拱门、屋顶檐口与方位角转塔裙边嵌入 `297` 块 `framedblocks:framed_slope` 并预写精确 `FramedBlockEntity` `BlockCamoContainer` NBT（Create 蓝图大炮原生自动扣料带贴皮打印）；
+  - 扩展 `scripts/mc_preview_3d.py` 支持读取 `framedblocks:framed_slope` `camo` 贴图并渲染真实 45° 斜面网格；`06_megastructure_route3_probe.js` `selftest` 新增 `framedCamoOk=true` 实时校验（无头 `dev-server` 全绿 `EXIT_CODE=0`）；沉淀 `docs/runbooks/architecture_schematics.md`（`MC-ARCH-007`）并刷新 `index.toml`。
+
 ### 2026-12-28 · 修复队友 bf4d34a 指出的 4 项缺失 + Packwiz `index.toml` 全面刷新
 - **4 个客户端 UI Mod 纳入 Packwiz（经授权放行，统一 `side = "client"`）**：新增 `mods/fancymenu.pw.toml`（`3.11.2`）、`mods/drippy-loading-screen.pw.toml`（`3.2.1`）、`mods/konkrete.pw.toml`（`1.8.0`）、`mods/melody.pw.toml`（`1.0.3`），与本地 PCL2 客户端精确对齐（追踪 Mod 总数 `54 → 58`，其中 `10` 个 `client`）。
 - **补齐加载界面素材**：基于主标题背景 `title_bg_2560x1440.png` 生成风格统一的暗化虚化加载背景 `config/fancymenu/assets/loading_bg_horizon.png`（`1920×1080`），消除 `silent_horizon_loading.txt` 缺图报错。
