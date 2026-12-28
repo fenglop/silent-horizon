@@ -217,6 +217,29 @@
 			x: -1.7d
 			y: 0.0d
 		}
+		{
+			dependencies: ["000000000000600D"]
+			description: [
+				"&b[中后期终极采矿设备]&r 当可控核聚变点火、电力彻底充裕后，组装全包最高阶的自动化定向提取设备——&b数字型采矿机&r，精准扫荡整片星区稀有矿脉。"
+			]
+			id: "0000000000006020"
+			optional: true
+			rewards: [{
+				id: "0000000000006021"
+				type: "xp"
+				xp: 250
+			}]
+			shape: "diamond"
+			subtitle: "中后期终极定向采矿（可选）"
+			tasks: [{
+				id: "0000000000006022"
+				item: "mekanism:digital_miner"
+				type: "item"
+			}]
+			title: "终极采矿：数字型采矿机"
+			x: 4.8d
+			y: 1.8d
+		}
 	]
 	subtitle: ["核裂变与聚变 · 跨星系量子物流 · 反物质合成"]
 	title: "T4：高能物理与跨星系工程"

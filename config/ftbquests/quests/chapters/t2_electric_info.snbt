@@ -1,10 +1,10 @@
 {
-	autofocus_id: "000000000000400C"
+	autofocus_id: "0000000000004036"
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "t2_electric_info"
 	group: "0000000000000200"
-	icon: "mekanism:metallurgic_infuser"
+	icon: "horizon:t2_logic_core"
 	id: "0000000000004000"
 	order_index: 2
 	quest_links: [ ]
@@ -15,25 +15,33 @@
 				"0000000000003037"
 			]
 			description: [
-				"&b[协议终端 // 机电耦合]&r 机械动力旋转应力无法直接驱动精密电子设备。"
+				"&b[深空监听工程 · 主干 M1]&r 将 T1 蒸汽引擎的机械应力接入 &b交流发电机&r，配合 &b基础能量立方&r 稳压缓冲，建立全基地第一座 FE 直流工业电网。"
 				""
-				"&e[工程指引]&r 用 T1 制成的 &b初代电磁转子&r 建造《创想附加》交流发电机，将水车或蒸汽引擎动能转化为 Forge 能量（FE），并接入蓄电池组稳压输出——这组电力可直接驱动 T1「深空信号接收器」进行脉冲译码。"
+				"&e[火星锁锇提示]&r 通用机械风力/热力/太阳能发电机仍需火星独占 &b锇锭&r；T2 地球阶段请以「蒸汽引擎 + 交流发电机 + 能量立方」为主力电力底座。"
 			]
 			id: "0000000000004001"
 			rewards: [
 				{
 					id: "0000000000004002"
 					type: "xp"
-					xp: 40
+					xp: 60
 				}
 				{
-					count: 4
+					count: 8
 					id: "00000000000040A1"
 					item: "createaddition:connector"
 					type: "item"
 				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000040A2"
+					table_id: 36867L
+					type: "random"
+				}
 			]
-			subtitle: "机电耦合：SU 转 FE"
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "主干 M1 · 零锇地球工业电网"
 			tasks: [
 				{
 					id: "0000000000004003"
@@ -42,41 +50,49 @@
 				}
 				{
 					id: "0000000000004004"
-					item: "createaddition:modular_accumulator"
+					item: "mekanism:basic_energy_cube"
 					type: "item"
 				}
 			]
-			title: "初号电力：交流发电机"
-			x: -3.8d
+			title: "M1：初号电网与稳压缓冲"
+			x: -5.0d
 			y: 0.0d
 		}
 		{
 			dependencies: [
-				"0000000000004033"
 				"0000000000003020"
+				"0000000000004001"
 			]
 			description: [
-				"&b[协议终端 // 工业神经]&r 冶金灌注机是通用机械体系的核心入口，可使炼钢恢复 1:1 标准效率并烧制首批基础控制电路。"
+				"&b[配套工艺 · 服务 M2]&r 使用 T1 译码核心合成通用机械 &b冶金灌注机&r，并探索陨石坑集齐前两枚 AE2 压印模板。"
 				""
-				"&e[本包魔改配方（主世界锁锇过渡）]&r"
-				"- 冶金灌注机：&b4× 钢锭 + 2× 红石 + 2× 熔炉 + 1× T1 初号译码信号核心&r；"
-				"- 基础控制电路：不再消耗锇锭，改为投入 &e原型硅基基板（horizon:silicon_substrate）&r 灌注 &c红石&r 制成。"
+				"&e[防坐牢减负]&r 只要集齐 &b硅压印模板&r 与 &b逻辑压印模板&r，本任务直接补齐剩余两枚（运算 / 工程）压印模板与 AE2 指南！"
 			]
-			id: "0000000000004005"
+			id: "0000000000004033"
 			rewards: [
 				{
-					id: "0000000000004006"
-					type: "xp"
-					xp: 50
+					id: "00000000000040C1"
+					item: "ae2:calculation_processor_press"
+					type: "item"
 				}
 				{
-					count: 8
-					id: "00000000000040A2"
-					item: "mekanism:enriched_redstone"
+					id: "00000000000040C2"
+					item: "ae2:engineering_processor_press"
+					type: "item"
+				}
+				{
+					id: "00000000000040C3"
+					item: "ae2:guide"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "00000000000040AE"
+					item: "ae2:silicon"
 					type: "item"
 				}
 			]
-			subtitle: "工业神经网络起步"
+			subtitle: "起步机器：冶金灌注机 + 陨石模板（送后两枚）"
 			tasks: [
 				{
 					id: "0000000000004007"
@@ -84,59 +100,245 @@
 					type: "item"
 				}
 				{
-					count: 2L
-					id: "0000000000004008"
-					item: "mekanism:basic_control_circuit"
+					id: "00000000000040B5"
+					item: "ae2:silicon_press"
+					type: "item"
+				}
+				{
+					id: "00000000000040B6"
+					item: "ae2:logic_processor_press"
 					type: "item"
 				}
 			]
-			title: "冶金灌注与控制电路"
-			x: -1.8d
-			y: -1.5d
+			title: "冶金灌注与陨石压印模板"
+			x: -2.5d
+			y: 2.0d
 		}
 		{
-			dependencies: ["0000000000004030"]
-			description: ["搭建富集仓与粉碎机，把粗矿产率提升至倍增水平，并可利用富集仓高效提纯 &b原型硅基基板&r 与压缩红石/碳，为后续航天与巨构海量耗材打下产能底座。"]
-			id: "0000000000004009"
+			dependencies: [
+				"0000000000004001"
+				"0000000000004033"
+			]
+			description: [
+				"&b[深空监听工程 · 主干 M2]&r 突破火星锁锇限制，建立地球零锇半导体与机壳工业底座："
+				"- &b原型硅基基板&r：Create 工作盆冲压 `AE2 硅 + 铜板`（或上方富集仓 1→2 倍增）；"
+				"- &b基础控制电路&r：冶金灌注机以 `原型硅基基板 + 红石` 替代原版锇锭；"
+				"- &b钢质机壳&r：以 `回收船体装甲板` 替代锇锭（接入 T1 机芯可 2× 量产）。"
+			]
+			id: "0000000000004005"
 			rewards: [
 				{
-					id: "000000000000400A"
+					id: "0000000000004006"
 					type: "xp"
-					xp: 50
+					xp: 70
+				}
+				{
+					count: 4
+					id: "00000000000040A3"
+					item: "mekanism:enriched_redstone"
+					type: "item"
 				}
 				{
 					exclude_from_claim_all: true
-					id: "00000000000040A3"
+					id: "00000000000040AA"
 					table_id: 36867L
 					type: "random"
 				}
 			]
-			subtitle: "矿物增殖与压缩材料产线"
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "主干 M2 · 零锇地球半导体与机壳"
 			tasks: [
 				{
-					id: "00000000000040F1"
+					count: 4L
+					id: "00000000000040B4"
+					item: "horizon:silicon_substrate"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "0000000000004008"
+					item: "mekanism:basic_control_circuit"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "00000000000040B0"
+					item: "mekanism:steel_casing"
+					type: "item"
+				}
+			]
+			title: "M2：零锇半导体与钢质机壳"
+			x: -2.5d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000004005"]
+			description: [
+				"&b[倍矿产线 · 永久产线推荐]&r 部署通用机械富集仓、粉碎机与电能熔炉，实现 2 倍矿物提纯并淘汰煤炭熔炉。"
+				""
+				"&e[关键联动]&r 富集仓可直接把 `1× AE2 硅` 提纯为 &b2× 原型硅基基板&r，大幅降低后期芯片与电路耗硅量！"
+			]
+			id: "0000000000004009"
+			optional: true
+			rewards: [
+				{
+					id: "000000000000400A"
+					type: "xp"
+					xp: 60
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000040AD"
+					table_id: 36867L
+					type: "random"
+				}
+			]
+			subtitle: "[倍矿产线] 富集/粉碎/电能熔炉（可选）"
+			tasks: [
+				{
+					id: "000000000000400B"
 					item: "mekanism:enrichment_chamber"
 					type: "item"
 				}
 				{
-					id: "00000000000040F2"
+					id: "000000000000400E"
 					item: "mekanism:crusher"
 					type: "item"
 				}
+				{
+					id: "00000000000040B3"
+					item: "mekanism:energized_smelter"
+					type: "item"
+				}
 			]
-			title: "电气化矿物处理矩阵"
-			x: -1.8d
-			y: 1.5d
+			title: "产线推荐：电气化倍矿与提纯"
+			x: -2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000004033"]
+			description: [
+				"&b[配套工艺 · 服务 M3 · Create×AE2 联动]&r 别再用低效原版压印器手搓了！直接复用你在 T1 建好的 &bCreate 机械手 + 工作盆&r 批量生产 AE2 处理器："
+				"- 机械手手持压印模板（&b不消耗模板&r）一次压出 &b2× 压印板&r；"
+				"- 工作盆冲压一次合成 &b4× 成品处理器&r！"
+			]
+			id: "0000000000004035"
+			rewards: [
+				{
+					id: "00000000000040C4"
+					item: "ae2:certus_quartz_wrench"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000040C5"
+					table_id: 36868L
+					type: "random"
+				}
+			]
+			subtitle: "[Create 联动] 机械手 4× 批量压印处理器"
+			tasks: [
+				{
+					count: 4L
+					id: "00000000000040B7"
+					item: "ae2:logic_processor"
+					type: "item"
+				}
+				{
+					count: 4L
+					id: "00000000000040B8"
+					item: "ae2:calculation_processor"
+					type: "item"
+				}
+			]
+			title: "批量芯片压印：AE2 处理器"
+			x: 0.0d
+			y: 2.0d
 		}
 		{
 			dependencies: [
 				"0000000000004005"
-				"0000000000004036"
+				"0000000000004035"
 			]
 			description: [
-				"物资规模扩大后，传统箱子阵列已无法支撑多线程制造。"
+				"&b[深空监听工程 · 主干 M3]&r 融合 Create（T1 机械机芯）、Mekanism（基础电路与灌注合金）与 AE2（逻辑处理器）三大体系，合成 &bT2 集成逻辑主板&r（单次产 2 块）。"
 				""
-				"&e[本包魔改枢纽]&r ME 控制器已接入 &bT2 集成逻辑主板&r；造出 ME 控制器 + ME 驱动器 + 合成终端，即可完成全基地物流数字化。"
+				"&e[跨时代枢纽]&r ME 控制器、NASA 工作台、深空监听阵列与全息施工终端全部依赖本物品；首次合成还将触发 &bE2 基础物理封锁事件&r！"
+			]
+			id: "0000000000004036"
+			rewards: [
+				{
+					id: "00000000000040C6"
+					type: "xp"
+					xp: 90
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000040C7"
+					table_id: 36868L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "主干 M3 · [永久产线 · T3/T4复用]"
+			tasks: [{
+				count: 4L
+				id: "00000000000040B9"
+				item: "horizon:t2_logic_core"
+				type: "item"
+			}]
+			title: "M3：T2 集成逻辑主板"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000004005"]
+			description: [
+				"&b[效能优化 · 地球可造升级]&r 在 T2 地球阶段先制备 &b能量升级&r 与 &b消音升级&r 装入通用机械设备，降低电网负载与噪音。"
+				""
+				"&e[火星锁锇提示]&r 8× 速度升级（Upgrade Speed）仍需火星锇粉，将在 T3 登火后解锁。"
+			]
+			id: "0000000000004031"
+			optional: true
+			rewards: [
+				{
+					count: 8
+					id: "00000000000040AB"
+					item: "mekanism:basic_logistical_transporter"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "00000000000040AC"
+					item: "mekanism:basic_universal_cable"
+					type: "item"
+				}
+			]
+			subtitle: "[效能优化] 能量与消音升级（可选）"
+			tasks: [
+				{
+					count: 2L
+					id: "00000000000040B1"
+					item: "mekanism:upgrade_muffling"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "00000000000040B2"
+					item: "mekanism:upgrade_energy"
+					type: "item"
+				}
+			]
+			title: "效能优化：能量与消音升级"
+			x: 0.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000004036"]
+			description: [
+				"&b[配套工艺 · 服务 M4]&r 用 T2 集成逻辑主板组装 &bME 控制器 + ME 驱动器 + 合成终端&r，把全基地物流与仓储彻底数字化。"
 			]
 			id: "000000000000400C"
 			rewards: [
@@ -158,50 +360,99 @@
 					type: "choice"
 				}
 			]
-			shape: "hexagon"
-			size: 1.3d
-			subtitle: "物流与仓储数字化"
+			subtitle: "数字化仓储中枢：ME 网络核心"
 			tasks: [
 				{
-					id: "000000000000400E"
+					id: "000000000000400F"
 					item: "ae2:controller"
 					type: "item"
 				}
 				{
-					id: "000000000000400F"
+					id: "0000000000004010"
 					item: "ae2:drive"
 					type: "item"
 				}
 				{
-					id: "0000000000004010"
+					id: "0000000000004017"
 					item: "ae2:crafting_terminal"
 					type: "item"
 				}
 			]
 			title: "信息纪元：ME 网络核心"
-			x: 0.4d
+			x: 2.5d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"000000000000400C"
+				"0000000000004036"
+			]
+			description: [
+				"&b[深空监听工程 · 主干 M4]&r 在地表进行高能逻辑聚合测试时，产物持续析出无法消除的洋红/青色结晶——&b大气阻尼异常残渣&r。"
+				""
+				"&e[制备路线]&r 加热工作盆搅拌：`1× T2 集成逻辑主板 + 2× 灌注合金 + 2× 福鲁伊克斯水晶 + 2× 紫水晶碎片 → 2× 大气阻尼异常残渣`；收集 4 份用于破译近地轨道光谱密钥。"
+			]
+			id: "0000000000004038"
+			rewards: [
+				{
+					id: "00000000000040CA"
+					type: "xp"
+					xp: 100
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000040CB"
+					table_id: 36868L
+					type: "choice"
+				}
+			]
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "主干 M4 · 捕获地表大气阻尼样本"
+			tasks: [{
+				count: 4L
+				id: "00000000000040BB"
+				item: "horizon:atmospheric_noise_residue"
+				type: "item"
+			}]
+			title: "M4：大气阻尼异常残渣"
+			x: 2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000000000000400C"]
-			description: ["接入样板编码终端与分子装配室，把繁琐的多级电路、机械机芯与控制板交给 AE2 自动合成。"]
+			description: [
+				"&b[数字仓储 · 永久产线推荐]&r 接入 4k 存储元件、样板编码终端与分子装配室，把繁琐的多级电路、机械机芯与巨构预制件全部交给 AE2 自动合成。"
+			]
 			id: "0000000000004011"
 			optional: true
 			rewards: [
 				{
 					id: "0000000000004012"
 					type: "xp"
-					xp: 60
+					xp: 70
 				}
 				{
-					count: 6
+					count: 8
 					id: "00000000000040A6"
 					item: "ae2:blank_pattern"
 					type: "item"
 				}
+				{
+					count: 8
+					id: "00000000000040C8"
+					item: "ae2:fluix_smart_cable"
+					type: "item"
+				}
 			]
-			subtitle: "全自动合成前哨（可选）"
+			subtitle: "[数字仓储] 4k 存储与自动合成矩阵（可选）"
 			tasks: [
+				{
+					count: 2L
+					id: "00000000000040BA"
+					item: "ae2:item_storage_cell_4k"
+					type: "item"
+				}
 				{
 					id: "0000000000004013"
 					item: "ae2:pattern_encoding_terminal"
@@ -213,51 +464,16 @@
 					type: "item"
 				}
 			]
-			title: "自动合成矩阵"
-			x: 2.4d
-			y: -1.5d
+			title: "产线推荐：AE2 自动合成矩阵"
+			x: 2.5d
+			y: -2.0d
 		}
 		{
-			dependencies: ["0000000000004009"]
+			dependencies: ["0000000000004038"]
 			description: [
-				"接入 &b基础能量立方&r 作为通用机械产线的独立电力稳压与缓冲节点，避免多台富集仓/粉碎机同时启动时瞬间拉垮交流发电机电网。"
+				"&b[深空监听工程 · 阶段 2/3 终点]&r 结合 4× 阻尼残渣、高级控制电路与工程处理器破译出 &b近地轨道光谱密钥&r，证实必须将首座巨构部署在无大气的月球或地球轨道。"
 				""
-				"&e[火星锁锇提示]&r 风力/热力/太阳能发电机与速度升级仍需 &b锇锭&r（仅在 T3 火星生成）。T2 地球阶段请以 Create 蒸汽引擎 + 交流发电机 + 能量立方稳压为主力电网。"
-			]
-			id: "0000000000004015"
-			optional: true
-			rewards: [
-				{
-					id: "0000000000004016"
-					type: "xp"
-					xp: 40
-				}
-				{
-					exclude_from_claim_all: true
-					id: "00000000000040A7"
-					table_id: 36867L
-					type: "random"
-				}
-			]
-			subtitle: "零锇地球电网缓冲（可选）"
-			tasks: [{
-				id: "0000000000004017"
-				item: "mekanism:basic_energy_cube"
-				type: "item"
-			}]
-			title: "电网稳压：基础能量立方"
-			x: 2.4d
-			y: 1.5d
-		}
-		{
-			dependencies: [
-				"000000000000400C"
-				"0000000000004038"
-			]
-			description: [
-				"&b[异常档案 #002]&r 你成功把大气阻尼异常残渣破译为 &b近地轨道光谱密钥&r，证实了行星地表存在强观测阻尼场。"
-				""
-				"要彻底突破封锁，必须把仪器送出大气层。准备高级控制电路与灌注合金，结合 &bT2 集成逻辑主板&r 造出 NASA 工作台，迈入 T3 太空与巨构时代。"
+				"&e[下一步]&r 带上 T2 集成逻辑主板与轨道密钥进入 T3，组装 NASA 工作台与一阶火箭冲出大气层！"
 			]
 			id: "0000000000004018"
 			rewards: [
@@ -288,7 +504,7 @@
 			]
 			shape: "gear"
 			size: 1.4d
-			subtitle: "时代出口：解锁 T3"
+			subtitle: "阶段 2/3 终点：解锁 T3 航天与巨构"
 			tasks: [
 				{
 					count: 4L
@@ -308,20 +524,17 @@
 					type: "item"
 				}
 			]
-			title: "突破大气噪声墙"
-			x: 4.4d
+			title: "T2 终点：突破大气噪声墙"
+			x: 5.0d
 			y: 0.0d
 		}
 		{
 			dependencies: ["0000000000004005"]
 			description: [
-				"&b[本包魔改枢纽 // 零锇地球工艺]&r 通用机械 &b钢质机壳&r 已移除原版锇锭需求，提供两条地球可造路线："
-				"- 基础 1× 配方：&b4× 钢锭 + 4× 玻璃 + 1× 回收船体装甲板&r → &b1× 钢质机壳&r；"
-				"- 量产 2× 枢纽配方：&b4× 钢锭 + 2× 玻璃 + 2× 回收船体装甲板 + 1× T1 精密机械机芯&r → &b2× 钢质机壳&r。"
-				""
-				"&e[实用奖励]&r 附赠一把通用机械 &b配置器（Configurator）&r，可切换线缆/管道的拉取与输入模式。"
+				"&b[双倍量产 · 枢纽产线]&r 将 T1 精密机械机芯线接入合成：&b4× 钢锭 + 2× 玻璃 + 2× 回收船体装甲板 + 1× T1 机芯 → 2× 钢质机壳&r，一次双倍产出，同时附赠通用机械配置器！"
 			]
 			id: "0000000000004030"
+			optional: true
 			rewards: [
 				{
 					id: "00000000000040A9"
@@ -330,308 +543,23 @@
 				}
 				{
 					exclude_from_claim_all: true
-					id: "00000000000040AA"
+					id: "00000000000040AF"
 					table_id: 36867L
 					type: "random"
 				}
 			]
-			subtitle: "双倍产出机壳 · 解锁通用机械矩阵"
+			subtitle: "[双倍量产] T1 机芯联动 2× 钢质机壳（可选）"
 			tasks: [{
-				count: 2L
-				id: "00000000000040B0"
+				count: 4L
+				id: "00000000000040BC"
 				item: "mekanism:steel_casing"
 				type: "item"
 			}]
-			title: "通用机械枢纽：钢质机壳"
-			x: -3.8d
-			y: 1.5d
-		}
-		{
-			dependencies: ["0000000000004030"]
-			description: [
-				"&b[效能优化 // 升级组件]&r 通用机械设备在无升级时功耗与噪声都偏高。在 T2 地球阶段先制备 &b能量升级&r 与 &b消音升级&r 装入机器右上角槽位，改善能耗与工作室噪音环境。"
-				""
-				"&e[火星锁锇提示]&r 速度升级（Upgrade Speed）仍需 &b锇粉&r 合成，将在 T3 登陆火星开采锇矿后解锁。"
-			]
-			id: "0000000000004031"
-			optional: true
-			rewards: [
-				{
-					count: 8
-					id: "00000000000040AB"
-					item: "mekanism:basic_logistical_transporter"
-					type: "item"
-				}
-				{
-					count: 8
-					id: "00000000000040AC"
-					item: "mekanism:basic_universal_cable"
-					type: "item"
-				}
-			]
-			subtitle: "参考 CTI 经典效率强化（可选）"
-			tasks: [
-				{
-					count: 2L
-					id: "00000000000040B1"
-					item: "mekanism:upgrade_muffling"
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "00000000000040B2"
-					item: "mekanism:upgrade_energy"
-					type: "item"
-				}
-			]
-			title: "效能优化：能量与消音升级"
-			x: -3.8d
-			y: 3.0d
-		}
-		{
-			dependencies: ["0000000000004030"]
-			description: ["&b[电气烧炼 // 电能熔炉]&r 与富集仓、粉碎机并排接入自动弹出，即可彻底淘汰耗煤的传统原版熔炉。"]
-			id: "0000000000004032"
-			optional: true
-			rewards: [{
-				exclude_from_claim_all: true
-				id: "00000000000040AD"
-				table_id: 36867L
-				type: "random"
-			}]
-			subtitle: "淘汰煤炭烧炼（可选）"
-			tasks: [{
-				id: "00000000000040B3"
-				item: "mekanism:energized_smelter"
-				type: "item"
-			}]
-			title: "电气烧炼：电能熔炉"
-			x: -1.8d
-			y: 3.0d
-		}
-		{
-			dependencies: ["0000000000004001"]
-			description: [
-				"&b[半导体前驱 // 原型硅基基板]&r 高纯单晶 &b原型硅基基板&r 既是主世界锁锇期烧制基础控制电路的关键替代件，也是压印硅与合成 T2 集成逻辑主板的基石。"
-				""
-				"&e[双通道获取]&r"
-				"- 机械动力工作盆冲压（入门）：&b1× AE2 硅 + 1× 铜板 → 1× 原型硅基基板&r（先找陨石采赛特斯石英粉烧制成硅）；"
-				"- 或通用机械富集仓提纯（进阶倍增）：&b1× AE2 硅 → 2× 原型硅基基板&r。"
-			]
-			id: "0000000000004033"
-			rewards: [
-				{
-					count: 4
-					id: "00000000000040AE"
-					item: "ae2:silicon"
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "00000000000040AF"
-					table_id: 36868L
-					type: "random"
-				}
-			]
-			subtitle: "半导体芯片与锁锇电路的工业底座"
-			tasks: [{
-				count: 4L
-				id: "00000000000040B4"
-				item: "horizon:silicon_substrate"
-				type: "item"
-			}]
-			title: "半导体起步：原型硅基基板"
-			x: -3.8d
-			y: -1.5d
-		}
-		{
-			dependencies: ["0000000000004033"]
-			description: [
-				"&b[天外来石 // 压印模板]&r 使用陨石罗盘搜寻陨石坑，挖掘神秘方块获取硅与逻辑压印模板。"
-				""
-				"&e[防坐牢减负]&r 只要集齐 &b硅压印模板&r 与 &b逻辑压印模板&r 并完成本任务，系统将直接补齐其余两枚（运算 / 工程）压印模板，无需反复肝找多颗陨石！"
-			]
-			id: "0000000000004034"
-			rewards: [
-				{
-					id: "00000000000040C1"
-					item: "ae2:calculation_processor_press"
-					type: "item"
-				}
-				{
-					id: "00000000000040C2"
-					item: "ae2:engineering_processor_press"
-					type: "item"
-				}
-				{
-					id: "00000000000040C3"
-					item: "ae2:guide"
-					type: "item"
-				}
-			]
-			subtitle: "找齐前两枚即送后两枚模板"
-			tasks: [
-				{
-					id: "00000000000040B5"
-					item: "ae2:silicon_press"
-					type: "item"
-				}
-				{
-					id: "00000000000040B6"
-					item: "ae2:logic_processor_press"
-					type: "item"
-				}
-			]
-			title: "陨石寻踪与压印模板"
-			x: -1.8d
-			y: -3.0d
-		}
-		{
-			dependencies: ["0000000000004034"]
-			description: [
-				"&b[跨模组联动 // 机械动力批量压印]&r"
-				"- 既可以用 AE2 原版压印器单件压印，也强烈推荐沿用 T1 的 &b机械手（手持模板不消耗，单次出 2× 压印板）&r + &b工作盆冲压（单次出 4× 成品处理器）&r！"
-			]
-			id: "0000000000004035"
-			rewards: [
-				{
-					id: "00000000000040C4"
-					item: "ae2:certus_quartz_wrench"
-					type: "item"
-				}
-				{
-					exclude_from_claim_all: true
-					id: "00000000000040C5"
-					table_id: 36868L
-					type: "choice"
-				}
-			]
-			subtitle: "T1 机械动力产线在 T2 继续发光"
-			tasks: [
-				{
-					count: 4L
-					id: "00000000000040B7"
-					item: "ae2:logic_processor"
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "00000000000040B8"
-					item: "ae2:calculation_processor"
-					type: "item"
-				}
-			]
-			title: "批量芯片压印：AE2 处理器"
-			x: 0.4d
-			y: -3.0d
-		}
-		{
-			dependencies: [
-				"0000000000004005"
-				"0000000000004035"
-			]
-			description: [
-				"&b[核心枢纽 // T2 集成逻辑主板]&r 将通用机械灌注合金与基础控制电路、AE2 逻辑处理器、原型硅基基板以及 T1 精密机械机芯焊接成 &bT2 集成逻辑主板&r（每次产出 2 块）。"
-				""
-				"&e[时代关键作用]&r 它是制造 &bME 控制器&r、&bNASA 工作台&r 以及提纯 &b大气阻尼异常残渣&r 的共同核心。"
-			]
-			id: "0000000000004036"
-			rewards: [
-				{
-					id: "00000000000040C6"
-					type: "xp"
-					xp: 80
-				}
-				{
-					exclude_from_claim_all: true
-					id: "00000000000040C7"
-					table_id: 36867L
-					type: "choice"
-				}
-			]
-			shape: "diamond"
-			size: 1.2d
-			subtitle: "三模组汇流核心主板"
-			tasks: [{
-				count: 2L
-				id: "00000000000040B9"
-				item: "horizon:t2_logic_core"
-				type: "item"
-			}]
-			title: "时代核心：T2 集成逻辑主板"
-			x: 0.4d
-			y: -1.5d
-		}
-		{
-			dependencies: ["000000000000400C"]
-			description: ["&b[数字存储 // 4k 单元]&r 为 ME 驱动器配备 4k 物品存储元件，告别满地杂乱箱子。"]
-			id: "0000000000004037"
-			optional: true
-			rewards: [
-				{
-					count: 4
-					id: "00000000000040C8"
-					item: "ae2:fluix_smart_cable"
-					type: "item"
-				}
-				{
-					count: 4
-					id: "00000000000040C9"
-					item: "ae2:blank_pattern"
-					type: "item"
-				}
-			]
-			subtitle: "数字仓库扩容（可选）"
-			tasks: [{
-				count: 2L
-				id: "00000000000040BA"
-				item: "ae2:item_storage_cell_4k"
-				type: "item"
-			}]
-			title: "数字仓库：4k 存储元件"
-			x: 2.4d
-			y: -3.0d
-		}
-		{
-			dependencies: [
-				"000000000000400C"
-				"0000000000004036"
-			]
-			description: [
-				"&b[异常观测 // 地表阻尼解谜]&r 在行星地表进行高能逻辑聚合测试时，实验产物持续析出无法消除的洋红与青色结晶——&b大气阻尼异常残渣&r。"
-				"{@pagebreak}"
-				"&e[制备路线]&r"
-				"- 加热工作盆搅拌：&b1× T2 集成逻辑主板 + 2× 灌注合金 + 2× 福鲁伊克斯水晶 + 2× 紫水晶碎片 → 2× 大气阻尼异常残渣&r；"
-				"- 收集至少 4 份残渣后，在下一节点结合高级控制电路破译出 &b近地轨道光谱密钥&r。"
-			]
-			id: "0000000000004038"
-			rewards: [
-				{
-					id: "00000000000040CA"
-					type: "xp"
-					xp: 100
-				}
-				{
-					exclude_from_claim_all: true
-					id: "00000000000040CB"
-					table_id: 36868L
-					type: "choice"
-				}
-			]
-			shape: "diamond"
-			size: 1.2d
-			subtitle: "捕获地表大气阻尼样本"
-			tasks: [{
-				count: 4L
-				id: "00000000000040BB"
-				item: "horizon:atmospheric_noise_residue"
-				type: "item"
-			}]
-			title: "异常观测：大气阻尼残渣"
-			x: 2.4d
-			y: 0.0d
+			title: "产线推荐：2× 零锇钢质机壳"
+			x: 5.0d
+			y: -2.0d
 		}
 	]
-	subtitle: ["通用机械电气工业化 · AE2 信息网络 · 发现大气封锁"]
+	subtitle: ["深空监听工程 · 阶段 2/3：电气化、ME 中枢与破译大气封锁"]
 	title: "T2：电气与信息时代"
 }

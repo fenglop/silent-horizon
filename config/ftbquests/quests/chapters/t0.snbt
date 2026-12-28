@@ -422,6 +422,8 @@
 			dependencies: ["0000000000002021"]
 			description: [
 				"&b[基地后勤 // 精妙存储]&r 合成升级基底，配合前一步获赠的铁级升级可把普通木箱原地升级为大容量铁箱，搬家时使用打包胶带还能连同物品一起搬走。"
+				""
+				"&e[附赠工业地基]&r 完成后直接赠送 1 台 &b工业地基部署终端 (4区块 32×32)&r：找片空地放下后&b右键&r预览青色 32×32 范围，确认不压家后&e潜行+右键&r即可 2 秒全息打印平整工业地基！"
 			]
 			id: "0000000000002023"
 			optional: true
@@ -446,6 +448,11 @@
 					count: 8
 					id: "4A194CDB1A977686"
 					item: "minecraft:iron_ingot"
+					type: "item"
+				}
+				{
+					id: "00000000000020D1"
+					item: "horizon:industrial_platform_constructor"
 					type: "item"
 				}
 			]

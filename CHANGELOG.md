@@ -6,6 +6,21 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
+### 2026-12-28 · 连锁挖矿全量汉化 + 4 区块全息工业地基终端 + T1–T3「A→B 目标倒推」任务书重构
+- **FTB Ultimine 连锁挖矿全量中文汉化**：
+  - 新增 `kubejs/assets/ftbultimine/lang/zh_cn.json`（完整对照 `ftb-ultimine-forge-2001.1.8.jar` 原版 `en_us.json` 补齐 52 项键位、形状菜单与配置汉化，UTF-8 无 BOM + LF）。
+- **4 区块（`32×32`）全息工业地基部署终端（T0 免费赠送）**：
+  - 新增方块 `horizon:industrial_platform_constructor`（`kubejs/startup_scripts/03_horizon_blocks.js` + 配套 blockstate/model/中英双语本地化）与 `kubejs/server_scripts/10_industrial_platform.js`：普通右键投射 6 秒青色 `32×32`（`2×2` 区块）全息轮廓，潜行+右键自动检测并保护范围内已有容器/机器，一次性消耗自身 1.6 秒逐行打印冷灰工业地基（磨制深板岩主面 + 平滑石头区块网格 + 磨制安山岩外框 + 8 盏边角灯笼 + 深板岩托底）；
+  - 在 `config/ftbquests/quests/chapters/t0.snbt`（`0000000000002023 基地仓储扩容`）奖励中直接赠送 1 台，方便玩家开局即拉永久产线。
+- **T1–T3 任务书统一重构为「方案 B：A→B 目标倒推 · 三层产线驱动」**：
+  - 围绕首座巨构「深空监听阵列」确立全包三层排布规范（中轴 `y=0` 只放核心阶段产物、下方 `y=+2` 挂必需配套机器、上方 `y=-2` 挂永久产线与效率解放支线）：
+    - **T1（`t1_steam_signal.snbt`）**：`16 → 12` 节点，中轴 5 主干直指 `T1 终点：初号译码信号核心`，上方前置引入 Create 刷石水洗基础矿线与蒸汽引擎动力站；
+    - **T2（`t2_electric_info.snbt`）**：`16 → 12` 节点，中轴 5 主干直指 `T2 终点：突破大气噪声墙`，凸显 Create 机械手 4× 压印 AE2 芯片、电气化倍矿与 2× 零锇钢质机壳产线；
+    - **T3（`t3_space_megastructure.snbt`）**：`9` 节点三层倒推，正式纳入「全息施工终端与预制模块」及上方「Create 巨构预制件大宗量产线」，并保留登火火星红利节点；
+    - **T4（`t4_highenergy_quantum.snbt`）**：将 `mekanism:digital_miner`（数字型采矿机）从 T3 移至 T4 可控核聚变之后（`0000000000006020`），确立为中后期终极采矿设备。
+- **无头校验与 Packwiz 索引同步**：
+  - 无头 `dev-server` 双检全绿：`EXIT_CODE=0`，`4/4` startup、`13/13` server 脚本 `0 errors / 0 warnings`，`FTB Quests` 加载 `4 chapter groups, 11 chapters, 84 quests, 4 reward tables`，两次 `[HORIZON-PLATFORM:SELFTEST] PASS=true`；已执行 `packwiz refresh` 同步 `index.toml`。
+
 ### 2026-12-28 · 特殊事件白盒引擎（4 事件）+ T1–T5 任务书逻辑审计与修复
 - **新增特殊事件白盒引擎（`kubejs/server_scripts/09_horizon_special_events.js`，零新增 Mod、绝不破坏方块）**：
   - 实装 4 个定稿特殊事件闭环（含聊天栏可点击终端按钮与实体右键交互）：

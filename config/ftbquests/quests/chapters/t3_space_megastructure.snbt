@@ -1,24 +1,26 @@
 {
-	autofocus_id: "000000000000500C"
+	autofocus_id: "0000000000005010"
 	default_hide_dependency_lines: false
 	default_quest_shape: "rsquare"
 	filename: "t3_space_megastructure"
 	group: "0000000000000200"
-	icon: "ad_astra:tier_1_rocket"
+	icon: "horizon:deep_space_listening_array"
 	id: "0000000000005000"
 	order_index: 3
 	quest_links: [ ]
 	quests: [
 		{
 			dependencies: ["0000000000004018"]
-			description: ["搭建 Ad Astra 航天基础加工体系：用压缩机锻造高强度宇航板材，并安置 NASA 工作台作为运载火箭总装平台。"]
+			description: [
+				"&b[配套基建 · 服务 M1]&r 用 T2 集成逻辑主板造出 &bNASA 工作台&r，并配齐宇航压缩机、氧气装载机与燃料精炼厂，搭建完整的发射场地面支持系统。"
+			]
 			id: "0000000000005001"
 			rewards: [{
 				id: "0000000000005002"
 				type: "xp"
-				xp: 60
+				xp: 80
 			}]
-			subtitle: "航天制造基建"
+			subtitle: "发射场基建：NASA 台、压缩机、制氧与燃料"
 			tasks: [
 				{
 					id: "0000000000005003"
@@ -30,26 +32,6 @@
 					item: "ad_astra:compressor"
 					type: "item"
 				}
-			]
-			title: "宇航总装台与板材冲压"
-			x: -3.8d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0000000000005001"]
-			description: [
-				"太空是绝对的真空与高辐射环境。"
-				""
-				"制造氧气装载机、燃料精炼厂以及全套宇航服，确保登陆后有充足的维生氧气与返程燃料。"
-			]
-			id: "0000000000005005"
-			rewards: [{
-				id: "0000000000005006"
-				type: "xp"
-				xp: 70
-			}]
-			subtitle: "维生与推进剂"
-			tasks: [
 				{
 					id: "0000000000005007"
 					item: "ad_astra:oxygen_loader"
@@ -58,6 +40,31 @@
 				{
 					id: "0000000000005008"
 					item: "ad_astra:fuel_refinery"
+					type: "item"
+				}
+			]
+			title: "航天基建：发射台与维生系统"
+			x: -5.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["0000000000005001"]
+			description: [
+				"&b[深空监听工程 · 主干 M1]&r 在 NASA 工作台总装你的第一枚 &b一阶火箭&r，并穿戴充满氧气的全套宇航服，准备冲出主世界大气阻尼带。"
+			]
+			id: "000000000000500A"
+			rewards: [{
+				id: "000000000000500B"
+				type: "xp"
+				xp: 90
+			}]
+			shape: "hexagon"
+			size: 1.2d
+			subtitle: "主干 M1 · 摆脱主世界大气层"
+			tasks: [
+				{
+					id: "00000000000050F1"
+					item: "ad_astra:tier_1_rocket"
 					type: "item"
 				}
 				{
@@ -72,35 +79,15 @@
 					type: "item"
 				}
 			]
-			title: "制氧、燃料与宇航维生"
-			x: -1.8d
-			y: -1.5d
+			title: "M1：一阶火箭与宇航维生"
+			x: -5.0d
+			y: 0.0d
 		}
 		{
-			dependencies: ["0000000000005001"]
-			description: ["在 NASA 工作台组装你的第一枚一阶火箭，准备冲出大气层。"]
-			id: "000000000000500A"
-			rewards: [{
-				id: "000000000000500B"
-				type: "xp"
-				xp: 80
-			}]
-			subtitle: "摆脱重力井"
-			tasks: [{
-				id: "00000000000050F1"
-				item: "ad_astra:tier_1_rocket"
-				type: "item"
-			}]
-			title: "近地突破：一阶火箭"
-			x: -1.8d
-			y: 1.5d
-		}
-		{
-			dependencies: [
-				"0000000000005005"
-				"000000000000500A"
+			dependencies: ["000000000000500A"]
+			description: [
+				"&b[深空监听工程 · 主干 M2]&r 首次踏足月球表面！在没有大气噪声干扰的月面建立前哨基地，开采首批 &b月球戴斯锭&r，备齐建造首座巨构的关键外星合金。"
 			]
-			description: ["首次踏足月球表面！在没有大气噪声阻尼干扰的月面建立前哨站，并开采首批月球戴斯锭。"]
 			id: "000000000000500C"
 			rewards: [{
 				id: "000000000000500D"
@@ -108,8 +95,8 @@
 				xp: 120
 			}]
 			shape: "hexagon"
-			size: 1.3d
-			subtitle: "绕开地表噪声带"
+			size: 1.2d
+			subtitle: "主干 M2 · 绕开地表噪声带"
 			tasks: [
 				{
 					dimension: "ad_astra:moon"
@@ -124,21 +111,64 @@
 					type: "item"
 				}
 			]
-			title: "首踏孤星：月球与戴斯"
-			x: 0.4d
+			title: "M2：首踏孤星：月球与戴斯"
+			x: -2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000000000000500C"]
 			description: [
-				"[奇观工程 #001] 整合包首座分段巨构——「深空监听阵列」。"
+				"&b[配套施工 · 服务 M3]&r 合成 &b巨构全息施工终端&r 与 3 种通用预制模块（地基 / 装甲 / 机电），无需手搭上万格方块，在月球或地球轨道空地即可 &b8 秒逐层 3D 打印&r 完整 `45×53×45` 巨构外壳！"
 				""
-				"&c[重要警告] 切勿在主世界部署！&r地表大气阻尼会彻底淹没深空脉冲，在主世界通电只能产出典型的「大气阻尼异常残渣」。"
+				"&e[操作提示]&r 放下终端后先&b右键&r预览青色占地轮廓，把预制件放进相邻箱子或背包后&e潜行+右键&r开始打印（亦保留 Create 蓝图大炮 `sh_listening_array_full.nbt` 可选）。"
+			]
+			id: "0000000000005040"
+			rewards: [{
+				id: "0000000000005041"
+				type: "xp"
+				xp: 100
+			}]
+			subtitle: "8 秒全息 3D 打印施工装备"
+			tasks: [
+				{
+					id: "0000000000005042"
+					item: "horizon:megastructure_constructor"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000005043"
+					item: "horizon:megastructure_foundation_kit"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000005044"
+					item: "horizon:megastructure_armor_kit"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000005046"
+					item: "horizon:megastructure_mechanism_kit"
+					type: "item"
+				}
+			]
+			title: "全息施工终端与预制模块"
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: [
+				"000000000000500C"
+				"0000000000005040"
+			]
+			description: [
+				"&b[第一幕终极工程 · 奇观 #001]&r 整条 T0–T3 工程主干的竣工目标——&b深空监听阵列&r！"
 				""
-				"请在&b月球或地球轨道&r选好平地（45×53×45），推荐采用&b全息逐层 3D 打印&r快速竣工（约 8 秒完工）："
-				"1. 合成「巨构全息施工终端」放于正门前方，右键先预览 45×53×45 青色全息占地轮廓；"
-				"2. 在终端旁放箱子（或放背包）备齐预制构件：重型基座×32、洁白装甲×32、精密机电×8，&e潜行+右键&r终端即刻逐层打印整座巨构（亦保留 Create 蓝图大炮 `sh_listening_array_full.nbt` 可选）；"
-				"3. 完工后将核心控制器放于 11×11 大厅正中、3 独立仓嵌在铁轨机壳边框任意位，并在东侧外露传动轴接入动力（建议 1–4 RPM），右键激活终端启动 31 格旋转雷达锅！"
+				"&c[重要警告] 切勿在主世界部署！&r主世界大气阻尼会彻底淹没信号，只能产出无用的阻尼残渣。"
+				""
+				"在&b月球或地球轨道&r打印完毕后：将核心控制器放于 11×11 大厅正中、3 独立仓嵌在铁轨机壳边框任意位，东侧外露传动轴接入 1–4 RPM 动力，右键激活终端启动 31 格旋转雷达锅！"
 			]
 			id: "0000000000005010"
 			rewards: [{
@@ -146,9 +176,9 @@
 				type: "xp"
 				xp: 180
 			}]
-			shape: "diamond"
-			size: 1.2d
-			subtitle: "月球/轨道分段部署 · 11×11 核心与独立仓"
+			shape: "hexagon"
+			size: 1.3d
+			subtitle: "主干 M3 · 第一幕终极巨构竣工"
 			tasks: [
 				{
 					id: "0000000000005012"
@@ -176,16 +206,55 @@
 					type: "item"
 				}
 			]
-			title: "奇观工程：深空监听阵列"
-			x: 2.3d
-			y: -1.5d
+			title: "M3：奇观工程·深空监听阵列"
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000005040"]
+			description: [
+				"&b[Create 后期产线 · 巨构预制厂]&r 一次完整打印 45×53×45 监听阵列需消耗 &b32 地基 + 32 装甲 + 8 机电&r 预制件，且后续 T4/T5 巨构也会继续复用这 3 种通用套件！"
+				""
+				"&e[产线定位]&r 用 T1–T2 建好的 Create + AE2 产线直接批量生产这批套件，让机械动力在后期依然是核心预制工厂。"
+			]
+			id: "0000000000005045"
+			optional: true
+			rewards: [{
+				id: "0000000000005047"
+				type: "xp"
+				xp: 150
+			}]
+			subtitle: "[Create 后期产线] 备齐整座巨构预制件（可选）"
+			tasks: [
+				{
+					count: 32L
+					id: "0000000000005048"
+					item: "horizon:megastructure_foundation_kit"
+					type: "item"
+				}
+				{
+					count: 32L
+					id: "0000000000005049"
+					item: "horizon:megastructure_armor_kit"
+					type: "item"
+				}
+				{
+					count: 8L
+					id: "000000000000504A"
+					item: "horizon:megastructure_mechanism_kit"
+					type: "item"
+				}
+			]
+			title: "产线推荐：巨构预制件量产线"
+			x: 0.0d
+			y: -2.0d
 		}
 		{
 			dependencies: ["0000000000005010"]
 			description: [
-				"向阵列的「数据载片输入仓」投入原型硅基基板，并向「高能输入仓」持续供给 FE 电力（地球轨道较月球提速 25%）。"
+				"&b[深空监听工程 · 主干 M4]&r 向阵列输入仓投入原型硅基基板并持续供给 FE 电力（地球轨道较月球提速 25%），收集 4 份 &b深空异常信号数据包&r（同步触发 &bE3 观测协议抉择事件&r）。"
 				""
-				"收集至少 4 份「深空异常信号数据包」，结合火箭头锥与精英控制电路合成「T3 火星航线校准核心」，作为二阶火箭总装的必备导航头锥。"
+				"结合火箭头锥与精英控制电路合成 &bT3 火星航线校准核心&r，解锁二阶火箭总装。"
 			]
 			id: "0000000000005020"
 			rewards: [
@@ -204,7 +273,7 @@
 			]
 			shape: "hexagon"
 			size: 1.2d
-			subtitle: "无大气监听产出 -> 解锁火星航线"
+			subtitle: "主干 M4 · 信号解算与 E3 协议抉择"
 			tasks: [
 				{
 					count: 4L
@@ -218,74 +287,15 @@
 					type: "item"
 				}
 			]
-			title: "深空信号解算：火星航线校准"
-			x: 4.1d
-			y: -1.5d
-		}
-		{
-			dependencies: ["0000000000005017"]
-			description: [
-				"登火获取火星独占锇矿并建成锇压缩机后，即可制备精炼黑曜石与机器人核心，组装数字型采矿机实现高通量精准矿脉提取。"
-			]
-			id: "0000000000005014"
-			optional: true
-			rewards: [{
-				id: "0000000000005015"
-				type: "xp"
-				xp: 120
-			}]
-			subtitle: "火星锇解锁：自动化采矿（可选）"
-			tasks: [{
-				id: "0000000000005016"
-				item: "mekanism:digital_miner"
-				type: "item"
-			}]
-			title: "数字型采矿机"
-			x: 7.5d
-			y: 1.5d
-		}
-		{
-			dependencies: ["0000000000005017"]
-			description: [
-				"火星独占的 &b锇矿&r 终于到手！现在可以全面解锁通用机械的高阶红利："
-				"- 制备 &b速度升级&r（最高 8× 机器提速）；"
-				"- 架设独立高空供电的 &b风力发电机&r；"
-				"- 建造锇压缩机与 3–5 倍矿化工产线。"
-			]
-			id: "0000000000005030"
-			optional: true
-			rewards: [{
-				id: "0000000000005031"
-				type: "xp"
-				xp: 120
-			}]
-			subtitle: "火星独占锇矿红利（可选）"
-			tasks: [
-				{
-					count: 8L
-					id: "0000000000005032"
-					item: "mekanism:ingot_osmium"
-					type: "item"
-				}
-				{
-					count: 2L
-					id: "0000000000005033"
-					item: "mekanism:upgrade_speed"
-					type: "item"
-				}
-				{
-					id: "0000000000005034"
-					item: "mekanismgenerators:wind_generator"
-					type: "item"
-				}
-			]
-			title: "火星红利：锇矿、提速与风能"
-			x: 7.5d
-			y: -1.5d
+			title: "M4：深空信号解算与火星校准"
+			x: 2.5d
+			y: 0.0d
 		}
 		{
 			dependencies: ["0000000000005020"]
-			description: ["在 NASA 工作台将「T3 火星航线校准核心」与戴斯箭体总装为二阶火箭，远征火星并采集紫金锭与火星独占锇矿，正式迈入 T4 高能物理时代。"]
+			description: [
+				"&b[深空监听工程 · 阶段 3/3 终点]&r 在 NASA 工作台将「T3 火星航线校准核心」与戴斯箭体总装为 &b二阶火箭&r，远征火星并采集 &b紫金锭&r 与 &b火星独占锇矿&r，正式迈入 T4 高能物理时代！"
+			]
 			id: "0000000000005017"
 			rewards: [
 				{
@@ -309,7 +319,7 @@
 			]
 			shape: "gear"
 			size: 1.4d
-			subtitle: "时代出口：解锁 T4"
+			subtitle: "阶段 3/3 终点：登火解锁 T4"
 			tasks: [
 				{
 					id: "000000000000501B"
@@ -329,11 +339,50 @@
 					type: "item"
 				}
 			]
-			title: "深空跃迁：火星与紫金"
-			x: 5.8d
+			title: "T3 终点：深空跃迁·火星与紫金"
+			x: 5.0d
 			y: 0.0d
 		}
+		{
+			dependencies: ["0000000000005017"]
+			description: [
+				"&b[火星独占锇矿红利]&r 挖回火星锇矿后，通用机械全部高阶效率设施瞬间解封："
+				"- 制备 &b8× 速度升级&r 全面提速基地机器；"
+				"- 架设独立高空供电的 &b风力发电机&r；"
+				"- 解锁锇压缩机与 3–5 倍矿化工产线。"
+			]
+			id: "0000000000005030"
+			optional: true
+			rewards: [{
+				id: "0000000000005031"
+				type: "xp"
+				xp: 120
+			}]
+			subtitle: "[火星红利] 独占锇矿、8× 提速与风能（可选）"
+			tasks: [
+				{
+					count: 8L
+					id: "0000000000005032"
+					item: "mekanism:ingot_osmium"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000005033"
+					item: "mekanism:upgrade_speed"
+					type: "item"
+				}
+				{
+					id: "0000000000005034"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+			]
+			title: "火星红利：锇矿、提速与风能"
+			x: 5.0d
+			y: -2.0d
+		}
 	]
-	subtitle: ["星系探索 · 绕开大气噪声带 · 首座巨构奇观"]
+	subtitle: ["深空监听工程 · 阶段 3/3：登月、竣工深空监听阵列与远征火星"]
 	title: "T3：太空与巨构时代"
 }

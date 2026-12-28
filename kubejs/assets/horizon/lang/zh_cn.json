@@ -3,6 +3,7 @@
   "block.horizon.test_radar_controller": "深空信号接收器 (测试白盒)",
   "block.horizon.array_activator": "深空阵列激活终端",
   "block.horizon.megastructure_constructor": "巨构全息施工终端",
+  "block.horizon.industrial_platform_constructor": "工业地基部署终端 (4区块 32×32)",
   "block.horizon.deep_space_listening_array": "深空监听阵列核心控制器",
   "block.horizon.array_energy_hatch": "阵列高能输入仓",
   "block.horizon.array_item_input": "阵列数据载片输入仓",

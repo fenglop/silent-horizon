@@ -206,23 +206,23 @@ hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "2d131148d61f0a8d10cb11c6f30b664467078ee7e9e43782df0695925a385836"
+hash = "24ea7b50f94f8e73b71f5aa20310169b9b450235e0213e1f70d243687c2e1b52"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "bf2db9dd394eca1f9e7325e3c9fcc0d45f28f268972abafe6ad4ba0f37c67780"
+hash = "4bba8a943fc7e9df3b586d1bbd64764f72748ec38c7c7e063ad9516565da78a0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "32bd6ef7e18b4fc03e2bcafb6d647fa0695726644cc21f8e0c7060c40f46b759"
+hash = "c1dc9454473f4ee530da47fa88194475fca522d10183fcb8de2c4fbf5e87f5fb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "c4fe8a297965e3a0205d609cfcb008baf39a0e77f7275b2a8ab0f61f6601d4bc"
+hash = "538f0cfcea417a6e133b1adeb80bd5e8d39e42f6f586e93ea07dea0205b5781c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
-hash = "ddea991c5bad93e504bc2970e057cfde9c09a43faa477a41199911f9acc58b1f"
+hash = "ff2159555a2a6a9eb277e43e6a94795742046aeb902efed86041876d9bd8d902"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
@@ -449,8 +449,16 @@ file = "kubejs/assets/ad_astra/planet_renderers/earth_orbit.json"
 hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
 
 [[files]]
+file = "kubejs/assets/ftbultimine/lang/zh_cn.json"
+hash = "f2a8a5e298ffff89f9f26a869865591b9c2759a954ea8ec06eeb93392aac4512"
+
+[[files]]
 file = "kubejs/assets/horizon/blockstates/array_activator.json"
 hash = "b7fa794d1b742aaec41dd2ec1039ddff1b519babf16b8f37def2fd82270d719f"
+
+[[files]]
+file = "kubejs/assets/horizon/blockstates/industrial_platform_constructor.json"
+hash = "b4b2c63e3c1b5bf90b6f81bf896472337a2e4d34632b4c6c921eeb57f054a0be"
 
 [[files]]
 file = "kubejs/assets/horizon/blockstates/megastructure_constructor.json"
@@ -458,11 +466,11 @@ hash = "e9a64222b6068667a94024575cde9d1bfb5abebb316eddd3405e7edc889b8bcd"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/en_us.json"
-hash = "ee1b6cb348c4c343013e5990303f2917e3b682f482266c81db5bb6a49823b174"
+hash = "6b55cecc8425b8353f50682dd302dbd71e302ef5daa545de8806c60704cc511a"
 
 [[files]]
 file = "kubejs/assets/horizon/lang/zh_cn.json"
-hash = "88815609f5fa6f227226cca53c0b5bf956c4a872acdbf8c8cdd86fe45a4fdc98"
+hash = "826169b526fe86d0f645b1966c13640d4916e6a9b496f0dec371bec01aa57f4a"
 
 [[files]]
 file = "kubejs/assets/horizon/models/block/array_activator.json"
@@ -485,12 +493,20 @@ file = "kubejs/assets/horizon/models/block/deep_space_listening_array.json"
 hash = "7669a4fc1ccf75b530a0d00221bcd6f8b9a0161c37e7c751397157b4d24a5944"
 
 [[files]]
+file = "kubejs/assets/horizon/models/block/industrial_platform_constructor.json"
+hash = "3b7b76c18679e5dea12eb0cfae0fd1c47b1ea488b422d2144822445d675536ae"
+
+[[files]]
 file = "kubejs/assets/horizon/models/block/megastructure_constructor.json"
 hash = "3b7b76c18679e5dea12eb0cfae0fd1c47b1ea488b422d2144822445d675536ae"
 
 [[files]]
 file = "kubejs/assets/horizon/models/item/array_activator.json"
 hash = "26600d9a8dd02301dc42bce2cba078544f937f6468201c7618dad493c9a1bc5e"
+
+[[files]]
+file = "kubejs/assets/horizon/models/item/industrial_platform_constructor.json"
+hash = "b32efaa56b33e8210c260065195a84055045ff369a28d3b672552404a0b05df5"
 
 [[files]]
 file = "kubejs/assets/horizon/models/item/megastructure_constructor.json"
@@ -801,6 +817,10 @@ file = "kubejs/server_scripts/09_horizon_special_events.js"
 hash = "e27bce91a20edee646d576bbd23c35b1f65a83f57f6277e9107ba2d7a4184637"
 
 [[files]]
+file = "kubejs/server_scripts/10_industrial_platform.js"
+hash = "ae8fc6bb19c84f9f658d4327a59d26afc784702d0a917e873893a911cc89aba7"
+
+[[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
 hash = "b94b81eededb521fc27d2a7898e529ec88ff8c19a197ae460dff4511fb39bb51"
 
@@ -814,7 +834,7 @@ hash = "29c776da472dfa3135e8a44236bc65cb6960ba5375702ffdb34820ddba16c353"
 
 [[files]]
 file = "kubejs/startup_scripts/03_horizon_blocks.js"
-hash = "e396ba1ee6e065b83835d19a11735ee933c74b5bbf110a1ecc8d376f47ec76cc"
+hash = "9930f104d9e73d7c4b1ebc0e6ff9673a92268658fa378a6059c97bf80bf5c879"
 
 [[files]]
 file = "ldlib/assets/mbd2/animations/horizon_listening_core.animation.json"

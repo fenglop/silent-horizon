@@ -3,6 +3,7 @@
   "block.horizon.test_radar_controller": "Deep Space Signal Receiver (Test Whitebox)",
   "block.horizon.array_activator": "Deep Space Array Activator",
   "block.horizon.megastructure_constructor": "Megastructure Holographic Constructor",
+  "block.horizon.industrial_platform_constructor": "Industrial Platform Constructor (4-Chunk 32x32)",
   "block.horizon.deep_space_listening_array": "Deep Space Listening Array Controller",
   "block.horizon.array_energy_hatch": "Array Energy Input Hatch",
   "block.horizon.array_item_input": "Array Substrate Input Bus",
