@@ -6,6 +6,22 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
+### 2026-12-28 · 特殊事件白盒引擎（4 事件）+ T1–T5 任务书逻辑审计与修复
+- **新增特殊事件白盒引擎（`kubejs/server_scripts/09_horizon_special_events.js`，零新增 Mod、绝不破坏方块）**：
+  - 实装 4 个定稿特殊事件闭环（含聊天栏可点击终端按钮与实体右键交互）：
+    - `E1 · 残骸共振`（T1 首次产出 `horizon:t1_mechanical_core` 触发，消耗电磁转子解调轨道黑匣子日志，保留译码核心）；
+    - `E2 · 基础物理封锁`（T2 首次产出 `horizon:t2_logic_core` 或主世界残渣触发，瞬时微暗 + 静电脉冲并解析无大气层登月结论，附主世界连刷 3 份残渣防呆提醒）；
+    - `E3 · 观测协议抉择`（T3 月球/轨道累计持有 `4× horizon:anomaly_signal_data` 触发，《群星》式互斥二选一：`sh_protocol_stealth` 隐匿滤波 vs `sh_protocol_overclock` 主动增益）；
+    - `O2 · 机械谐振顶锅漂移`（T3 巨构运行期偶发，手持 `create:wrench` 右键控制器或点按钮归零校准，获 5 分钟精准锁相 + 1 份数据包）。
+  - 内置普通玩家指令（`/horizon_event status|resolve|choose|calibrate`）与 OP 2 调试自检指令（`/horizon_event trigger|toggle|reset|selftest`），帧队列自维护免疫无头服首 tick 跳变。
+- **全套 FTB Quests 任务书逻辑审计与 P0/P1 修复（总任务 `90 → 91`，0 悬空/循环/重复 ID）**：
+  - **T1（`t1_steam_signal.snbt`）**：`序列组装：深空信号接收器`（`3016`）补连前置 `序列组装主力：机械手`（`3035`）；
+  - **T2（`t2_electric_info.snbt`）**：将火星锁锇的 `风能电力扩容`（`4015`）替换为地球零锇可造的 `电网稳压：基础能量立方`（`mekanism:basic_energy_cube`）；理顺 `4038`（只验 4× 阻尼残渣）与 `4018`（验高级电路 + 轨道光谱密钥）前后顺序；
+  - **T3（`t3_space_megastructure.snbt`）**：`数字型采矿机`（`5014`，需精炼黑曜石/火星锇气体压缩）前置移至登火（`5017`）之后；登火后新增可选节点 `5030`（`火星红利：锇矿、提速与风能`，验 `8× 锇锭` + `2× 速度升级` + `风力发电机`）；
+  - **T4 & T5（`t4_highenergy_quantum.snbt`、`t5_endgame_horizon.snbt`）**：修复逻辑倒挂——将 `高能前驱：原子合金与终极电路`（`6016`）前移至三阶火箭之后、裂变/量子环之前；将 `超临界相移器：反物质`（`6011`）设为 T4 出口节点承载 `t5_horizon` 阶段并衔接 T5 起点 `7001`。
+- **双 `/reload` 无头校验与 Packwiz 同步**：
+  - 无头 `dev-server` 实测：`Done (4.697s)!`、`EXIT_CODE=0`，`FTB Quests` 加载 `4 chapter groups, 11 chapters, 91 quests, 4 reward tables`，`KubeJS Server` `12/12` 脚本 `0 errors / 0 warnings`，双 `/reload` 前后 `[HORIZON-EVENT:SELFTEST] PASS=true e1=true e2=true e3=true o2=true`；已执行 `packwiz refresh` 同步 `index.toml`。
+
 ### 2026-12-28 · 通用全息巨构施工终端（方案 A，8 秒逐层 3D 打印）+ 蓝图大炮提速
 - **通用全息巨构施工终端与 3 种可复用预制套件**：
   - 新增施工方块 `horizon:megastructure_constructor`（`kubejs/startup_scripts/03_horizon_blocks.js` + 配套贴图/模型/中英双语本地化）；

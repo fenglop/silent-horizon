@@ -223,24 +223,65 @@
 			y: -1.5d
 		}
 		{
-			dependencies: ["000000000000500C"]
-			description: ["随着星际工程规模扩大，组装数字型采矿机实现高通量精准矿脉提取。"]
+			dependencies: ["0000000000005017"]
+			description: [
+				"登火获取火星独占锇矿并建成锇压缩机后，即可制备精炼黑曜石与机器人核心，组装数字型采矿机实现高通量精准矿脉提取。"
+			]
 			id: "0000000000005014"
 			optional: true
 			rewards: [{
 				id: "0000000000005015"
 				type: "xp"
-				xp: 100
+				xp: 120
 			}]
-			subtitle: "自动化采矿扩展（可选）"
+			subtitle: "火星锇解锁：自动化采矿（可选）"
 			tasks: [{
 				id: "0000000000005016"
 				item: "mekanism:digital_miner"
 				type: "item"
 			}]
 			title: "数字型采矿机"
-			x: 2.3d
+			x: 7.5d
 			y: 1.5d
+		}
+		{
+			dependencies: ["0000000000005017"]
+			description: [
+				"火星独占的 &b锇矿&r 终于到手！现在可以全面解锁通用机械的高阶红利："
+				"- 制备 &b速度升级&r（最高 8× 机器提速）；"
+				"- 架设独立高空供电的 &b风力发电机&r；"
+				"- 建造锇压缩机与 3–5 倍矿化工产线。"
+			]
+			id: "0000000000005030"
+			optional: true
+			rewards: [{
+				id: "0000000000005031"
+				type: "xp"
+				xp: 120
+			}]
+			subtitle: "火星独占锇矿红利（可选）"
+			tasks: [
+				{
+					count: 8L
+					id: "0000000000005032"
+					item: "mekanism:ingot_osmium"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000005033"
+					item: "mekanism:upgrade_speed"
+					type: "item"
+				}
+				{
+					id: "0000000000005034"
+					item: "mekanismgenerators:wind_generator"
+					type: "item"
+				}
+			]
+			title: "火星红利：锇矿、提速与风能"
+			x: 7.5d
+			y: -1.5d
 		}
 		{
 			dependencies: ["0000000000005020"]

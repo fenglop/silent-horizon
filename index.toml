@@ -210,23 +210,23 @@ hash = "2d131148d61f0a8d10cb11c6f30b664467078ee7e9e43782df0695925a385836"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "4582d774cdb42325852254d8891d18b2a71c48167a3eb6aa0fa4484cc3dbd1a8"
+hash = "bf2db9dd394eca1f9e7325e3c9fcc0d45f28f268972abafe6ad4ba0f37c67780"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "cf1936addeac4c73de721749168f133e6e1ac2630c6db23f65676b05f3b3c0af"
+hash = "32bd6ef7e18b4fc03e2bcafb6d647fa0695726644cc21f8e0c7060c40f46b759"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "efa8e85cb91c164e2e9b8e777558664a50e01e09dfc8dddc4074e5ad6338dec1"
+hash = "c4fe8a297965e3a0205d609cfcb008baf39a0e77f7275b2a8ab0f61f6601d4bc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
-hash = "be6c3671574894eabf9e9372999dca0278d602438da4ff609d901b43edfdf2e4"
+hash = "ddea991c5bad93e504bc2970e057cfde9c09a43faa477a41199911f9acc58b1f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
-hash = "f35e6fa2008b47ca040187b41411d8bf83cdd5b59efe2f3eb6d9479b67d5230a"
+hash = "f097046914a89fdacae149f73ac7a9950563981c094de07260cf1bede226df8f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tips_ae2.snbt"
@@ -795,6 +795,10 @@ hash = "df2356ecef13eeb7ba7307ff8783ca18f34d10a99f641091cc825f04b89df060"
 [[files]]
 file = "kubejs/server_scripts/08_megastructure_constructor.js"
 hash = "8fe6c320db29c5af912a121b962d3f7a834de059ca2c452a72c3f054a2ae9ed9"
+
+[[files]]
+file = "kubejs/server_scripts/09_horizon_special_events.js"
+hash = "e27bce91a20edee646d576bbd23c35b1f65a83f57f6277e9107ba2d7a4184637"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"

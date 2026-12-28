@@ -37,7 +37,7 @@
 			y: 0.0d
 		}
 		{
-			dependencies: ["0000000000006001"]
+			dependencies: ["0000000000006016"]
 			description: ["建造通用机械工业裂变反应堆，小心控制冷却液与废料安全——通过核废料处理提纯出钋靶丸与钚靶丸。"]
 			id: "0000000000006005"
 			rewards: [{
@@ -67,11 +67,11 @@
 				}
 			]
 			title: "临界裂变与核素提取"
-			x: -1.3d
+			x: 0.2d
 			y: -1.5d
 		}
 		{
-			dependencies: ["0000000000006001"]
+			dependencies: ["0000000000006016"]
 			description: [
 				"行星之间不能再靠火箭手动搬运物资。"
 				""
@@ -99,7 +99,7 @@
 				}
 			]
 			title: "量子纠缠：跨星系 ME 桥"
-			x: -1.3d
+			x: 0.2d
 			y: 1.5d
 		}
 		{
@@ -131,52 +131,20 @@
 				}
 			]
 			title: "可控核聚变反应堆"
-			x: 1.0d
+			x: 2.5d
 			y: 0.0d
 		}
 		{
 			dependencies: ["000000000000600D"]
-			description: ["将聚变堆的巨量电力注入超临界相移器（SPS），把钋转化为第一枚反物质靶丸——人类已触及基本粒子的重组边界。"]
-			id: "0000000000006011"
-			rewards: [{
-				id: "0000000000006012"
-				type: "xp"
-				xp: 300
-			}]
-			subtitle: "亚原子物质重组"
-			tasks: [
-				{
-					count: 16L
-					id: "0000000000006013"
-					item: "mekanism:sps_casing"
-					type: "item"
-				}
-				{
-					id: "0000000000006014"
-					item: "mekanism:supercharged_coil"
-					type: "item"
-				}
-				{
-					id: "0000000000006015"
-					item: "mekanism:pellet_antimatter"
-					type: "item"
-				}
-			]
-			title: "超临界相移器：反物质"
-			x: 3.2d
-			y: 0.0d
-		}
-		{
-			dependencies: ["0000000000006011"]
 			description: [
-				"[异常档案 #004] 深空监听阵列破译了来自静默视界边缘的完整脉冲序列。"
+				"[异常档案 #004] 将聚变堆的巨量电力注入超临界相移器（SPS），把钋转化为第一枚反物质靶丸——人类已触及基本粒子的重组边界。"
 				""
-				"准备好终极控制电路与原子合金，迈入 T5 终局纪元，直面这片星域沉默的真正原因。"
+				"深空监听阵列同步破译了来自静默视界边缘的完整脉冲序列，正式迈入 T5 终局纪元。"
 			]
-			id: "0000000000006016"
+			id: "0000000000006011"
 			rewards: [
 				{
-					id: "0000000000006017"
+					id: "0000000000006012"
 					type: "xp"
 					xp: 350
 				}
@@ -199,6 +167,40 @@
 			subtitle: "时代出口：解锁 T5"
 			tasks: [
 				{
+					count: 16L
+					id: "0000000000006013"
+					item: "mekanism:sps_casing"
+					type: "item"
+				}
+				{
+					id: "0000000000006014"
+					item: "mekanism:supercharged_coil"
+					type: "item"
+				}
+				{
+					id: "0000000000006015"
+					item: "mekanism:pellet_antimatter"
+					type: "item"
+				}
+			]
+			title: "超临界相移器：反物质"
+			x: 4.8d
+			y: 0.0d
+		}
+		{
+			dependencies: ["0000000000006001"]
+			description: [
+				"依托火星锇矿与黑曜石粉压缩制备原子合金与终极控制电路，为后续裂变、聚变反应堆及超临界相移器奠定高能材料底座。"
+			]
+			id: "0000000000006016"
+			rewards: [{
+				id: "0000000000006017"
+				type: "xp"
+				xp: 180
+			}]
+			subtitle: "高能反应堆材料底座"
+			tasks: [
+				{
 					count: 8L
 					id: "000000000000601A"
 					item: "mekanism:ultimate_control_circuit"
@@ -211,8 +213,8 @@
 					type: "item"
 				}
 			]
-			title: "终局前夜：原子合金与终极电路"
-			x: 5.3d
+			title: "高能前驱：原子合金与终极电路"
+			x: -1.7d
 			y: 0.0d
 		}
 	]

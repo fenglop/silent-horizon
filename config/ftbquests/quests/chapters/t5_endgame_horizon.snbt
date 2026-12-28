@@ -10,7 +10,7 @@
 	quest_links: [ ]
 	quests: [
 		{
-			dependencies: ["0000000000006016"]
+			dependencies: ["0000000000006011"]
 			description: ["制造四阶火箭，跨出内太阳系抵达格拉西奥星（Glacio），并在物质聚能器中以极限压缩制造奇点。"]
 			id: "0000000000007001"
 			rewards: [{
