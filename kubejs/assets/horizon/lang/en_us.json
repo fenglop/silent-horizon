@@ -2,6 +2,7 @@
   "pack.horizon.name": "Silent Horizon",
   "block.horizon.test_radar_controller": "Deep Space Signal Receiver (Test Whitebox)",
   "block.horizon.array_activator": "Deep Space Array Activator",
+  "block.horizon.megastructure_constructor": "Megastructure Holographic Constructor",
   "block.horizon.deep_space_listening_array": "Deep Space Listening Array Controller",
   "block.horizon.array_energy_hatch": "Array Energy Input Hatch",
   "block.horizon.array_item_input": "Array Substrate Input Bus",
@@ -19,5 +20,8 @@
   "item.horizon.atmospheric_noise_residue": "Atmospheric Noise Residue",
   "item.horizon.orbital_spectrum_key": "Orbital Spectrum Key",
   "item.horizon.anomaly_signal_data": "Deep Space Anomaly Signal Data",
-  "item.horizon.t3_aerospace_core": "T3 Aerospace Navigation Core"
+  "item.horizon.t3_aerospace_core": "T3 Aerospace Navigation Core",
+  "item.horizon.megastructure_foundation_kit": "Megastructure Heavy Foundation Kit",
+  "item.horizon.megastructure_armor_kit": "Megastructure White Armor Kit",
+  "item.horizon.megastructure_mechanism_kit": "Megastructure Precision Mechanism Kit"
 }

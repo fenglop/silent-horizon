@@ -76,6 +76,56 @@ ServerEvents.recipes(event => {
     C: 'create:clutch'
   }).id('horizon:shaped/array_activator')
 
+  // 5b) 巨构全息施工终端（方案 A：投喂预制构件 8 秒 3D 逐层打印完整巨构）
+  event.shaped('horizon:megastructure_constructor', [
+    'GLG',
+    'DBD',
+    'SRS'
+  ], {
+    G: 'ad_astra:glowing_iron_pillar',
+    L: 'horizon:t2_logic_core',
+    D: 'ad_astra:desh_ingot',
+    B: 'mekanism:steel_casing',
+    S: 'create:polished_cut_calcite',
+    R: 'create:railway_casing'
+  }).id('horizon:shaped/megastructure_constructor')
+
+  // 5c) 3 种通用巨构预制构件（供全息施工终端消耗，串联全包核心工业产线）
+  event.shaped(Item.of('horizon:megastructure_foundation_kit', 2), [
+    'DID',
+    'PRP',
+    'DID'
+  ], {
+    D: 'minecraft:deepslate_tiles',
+    I: 'create:industrial_iron_block',
+    P: 'ad_astra:iron_plating',
+    R: 'create:railway_casing'
+  }).id('horizon:shaped/megastructure_foundation_kit')
+
+  event.shaped(Item.of('horizon:megastructure_armor_kit', 2), [
+    'CWC',
+    'FGF',
+    'CWC'
+  ], {
+    C: 'create:polished_cut_calcite',
+    W: 'minecraft:white_concrete',
+    F: 'framedblocks:framed_slope',
+    G: 'ad_astra:glowing_iron_pillar'
+  }).id('horizon:shaped/megastructure_armor_kit')
+
+  event.shaped(Item.of('horizon:megastructure_mechanism_kit', 2), [
+    'BSB',
+    'GLG',
+    'DRD'
+  ], {
+    B: 'mekanism:boiler_casing',
+    S: 'create:shaft',
+    G: 'mekanism:structural_glass',
+    L: 'horizon:t2_logic_core',
+    D: 'ad_astra:desh_ingot',
+    R: 'create:gearbox'
+  }).id('horizon:shaped/megastructure_mechanism_kit')
+
   // 6) T3 火星航线校准核心（消耗 4 份深空异常信号数据包 + 火箭头锥，形成首座巨构核心下游价值）
   event.shaped('horizon:t3_aerospace_core', [
     'AEA',

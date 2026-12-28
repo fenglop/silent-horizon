@@ -84,4 +84,26 @@ StartupEvents.registry('item', event => {
     .glow(true)
     .tooltip('§b融合深空脉冲校准参数的火星转移轨道导航核心（二阶火箭必需件）')
     .tag('horizon:era3_components')
+
+  // === 通用巨构全息施工预制构件（供巨构全息施工终端 3D 逐层打印消耗） ===
+  // 13. 巨构重型基座预制件
+  event.create('horizon:megastructure_foundation_kit')
+    .maxStackSize(64)
+    .rarity('uncommon')
+    .tooltip('§7封装深板岩基座、工业铁骨架与铁轨标线的标准化预制模块')
+    .tag('horizon:megastructure_kits')
+
+  // 14. 巨构洁白装甲预制件
+  event.create('horizon:megastructure_armor_kit')
+    .maxStackSize(64)
+    .rarity('uncommon')
+    .tooltip('§f封装磨制方解石洁白装甲、45° 框架斜面与冷青发光柱的预制模块')
+    .tag('horizon:megastructure_kits')
+
+  // 15. 巨构精密机电预制件
+  event.create('horizon:megastructure_mechanism_kit')
+    .maxStackSize(64)
+    .rarity('rare')
+    .tooltip('§b封装锅炉钢壳、Create 传动轴系、结构玻璃与宇航控制模块的预制核心')
+    .tag('horizon:megastructure_kits')
 })

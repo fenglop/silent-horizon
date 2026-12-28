@@ -6,6 +6,19 @@
 
 ## [未打标签 / dev 最新] - 2026-12-28
 
+### 2026-12-28 · 通用全息巨构施工终端（方案 A，8 秒逐层 3D 打印）+ 蓝图大炮提速
+- **通用全息巨构施工终端与 3 种可复用预制套件**：
+  - 新增施工方块 `horizon:megastructure_constructor`（`kubejs/startup_scripts/03_horizon_blocks.js` + 配套贴图/模型/中英双语本地化）；
+  - 新增 3 种跨 T3–T5 可复用巨构施工预制套件：`horizon:megastructure_foundation_kit`（重型地基模块）、`horizon:megastructure_armor_kit`（高强装甲模块）、`horizon:megastructure_mechanism_kit`（精密传动模块）（`kubejs/startup_scripts/02_horizon_items.js`），并在 `07_t3_listening_array_recipes.js` 配齐 4 条工业串联配方（每轮产出 `×2`）。
+- **8 秒逐层全息 3D 打印引擎（`kubejs/server_scripts/08_megastructure_constructor.js`）**：
+  - 数据驱动 `BLUEPRINTS` 注册表架构（后续 T4/T5 巨构仅需追加表项即可复用）；
+  - 普通右键投射 6 秒青色粒子全息占地框（`45×53×45`）并同时核对**相邻 6 面箱子/抽屉 + 玩家背包**的预制套件存量，主世界自动给出大气阻尼预警；
+  - 潜行右键原位原子扣除 `32 地基 + 32 装甲 + 8 传动`（创造免扣）后锁定终端，通过原版 `StructureTemplate.placeInWorld` + 单层 `BoundingBox` 切片以每层 `3 ticks`（`53` 层总计约 `8 秒`）自底向上逐层打印完整白科幻巨构，完整保留全部 `FramedBlocks` 45° 斜面 `camo` NBT 与 Create 旋转轴承，并自动同步坐标给 `/horizon_array place_core` / `test_power`；
+  - 新增 `/horizon_construct selftest` 与 `/horizon_construct give_kits`，无头 `dev-server` 实测全绿：`consumeOk=true framedCamoOk=true(Block{create:polished_cut_calcite}) bearingOk=true dishWhiteHits=47 PASS=true`（`11/11` 服务端脚本 `0 errors / 0 warnings`，`33` 条配方 `0 failed`）。
+- **任务书引导与 Create 蓝图大炮同步提速**：
+  - `config/ftbquests/quests/chapters/t3_space_megastructure.snbt`（`0000000000005010`）优先推荐全息巨构施工终端（8 秒完工），同时保留 Create 蓝图大炮可选路径；
+  - `defaultconfigs/create-server.toml` 将 `schematicannonDelay` 由默认 `10` 下调至 `1`（极限 10 倍速）、`schematicannonShotsPerGunpowder` 调至 `2000`；沉淀 `docs/runbooks/architecture_schematics.md`（`MC-ARCH-008`）并刷新 `index.toml`。
+
 ### 2026-12-28 · 首座巨构 v2 视觉与成本升级（30% 白色科幻 + FramedBlocks 45° 斜面 + 单张完整蓝图）
 - **单张完整 Create 蓝图合并（彻底省去两段手对坐标）**：
   - 基于 `Create 6.0.8` `CSchematics` 字节码确认蓝图大炮不受原版 `48` 格单轴限制（上限 `256 KB`），将面向玩家的 `schematics/` 合并为单张完整蓝图 `schematics/sh_listening_array_full.nbt`（`45×53×45`，`46.4 KB`，移除旧 `schematics/sh_listening_array_seg{1,2}_*.nbt`），同步更新 `.gitignore` 精确放行与 `t3_space_megastructure.snbt` 任务引导文案；开发期 `/horizon_array build_full` 后台仍同步保留新版两段模板。

@@ -121,3 +121,21 @@ Orthographic flat-lit Minecraft voxel blueprint (top, side, bottom, front, back,
    - **去 9:1 吞钢坑**：严禁把金属储存块 `ad_astra:steel_block`（`9 钢锭 → 1 块`）当大面积装饰边条；改用 `mekanism:boiler_casing`（`4 钢 + 1 铁 → 4`）、`ad_astra:iron_plating`（`9 铁板 → 64`）与 `create:industrial_iron_block`（切石机 `1 铁 → 2`）。
    - **洁白曲面无斑马纹**：白色抛物面必须让满方块与楼梯/半砖同色系匹配（如 `create:polished_cut_calcite` + `create:polished_cut_calcite_stairs/slab` + `minecraft:white_concrete`），避免白方块混搭黑楼梯产生横条斑马纹。
 
+---
+
+## 8. 通用全息巨构逐层 3D 打印施工引擎（方案 A，2026-12-28）
+
+`[ID: MC-ARCH-008 | Status: Verified | Baseline: MC 1.20.1 + Forge 47.4.29 + KubeJS 2001.6.5 + FramedBlocks 9.4.3 + Create 6.0.8 | LastVerified: 2026-12-28]`
+
+1. **为什么万级方块巨构不能只依赖 Create 蓝图大炮**：
+   - 即使单张完整蓝图已绕过 `48` 格限制，Create 蓝图大炮默认 `schematicannonDelay = 10`（每秒仅放 `2` 块），打印 `14,015` 块巨构耗时近 **2 小时**；即使在 `defaultconfigs/create-server.toml` 中将 `schematicannonDelay = 1` 压到极限（`20` 块/秒），仍需约 **11.7 分钟**且需要玩家搬运几十箱杂项方块。
+   - **正式定型方案（方案 A）**：保留蓝图大炮极限提速（`delay = 1`、`shotsPerGunpowder = 2000`）作为可选手动路线，主推 **通用全息巨构施工终端（`horizon:megastructure_constructor`）+ 3 种可复用预制套件（`foundation/armor/mechanism_kit`）** 实现约 **8 秒逐层 3D 全息打印**。
+2. **原生 `StructureTemplate` 单层 Y 切片无损打印契约（`08_megastructure_constructor.js`）**：
+   - 使用原版 `StructurePlaceSettings.setBoundingBox(new BoundingBox(xMin, yWorld, zMin, xMax, yWorld, zMax))`（SRG `m_74381_`）配合 `StructureTemplate.placeInWorld(lvl, origin, origin, settings, lvl.random, 2)`（SRG `m_230328_`），按 `y = 0 .. sizeY - 1` 每 `3 ticks` 打印一层。
+   - 该方式**直接复用多段 NBT 模板**且完整保留 100% BlockState 属性与 BlockEntity NBT（包括 `FramedBlocks` `BlockCamoContainer` 贴皮与 Create 机械轴承状态），无头 `dev-server` `/horizon_construct selftest` 实测 `consumeOk=true framedCamoOk=true bearingOk=true dishWhiteHits=47 PASS=true`。
+3. **双来源原子扣料与跨巨构扩展规范**：
+   - **普通右键**：投射 `6s` 青色全息边界粒子框 + 核对相邻 6 面容器（`IItemHandler` / `Container`）与玩家背包总存量 + 维度阻尼提示；
+   - **潜行右键**：校验足量后先原子扣料（优先从周围箱子扣、不足再补扣背包，创造免扣）并锁定终端防重复点击，完工后将坐标自动写入 `horizon_array_probe` 实现与 `/horizon_array place_core` / `test_power` 无缝衔接；
+   - 后续 T4/T5 巨构只需在 `08_megastructure_constructor.js` 的 `BLUEPRINTS` 字典中追加表项即可复用同一套施工终端与 3 种预制套件。
+
+

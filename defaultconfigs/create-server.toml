@@ -436,11 +436,11 @@
 		#.
 		#Amount of game ticks between shots of the cannon. Higher => Slower
 		#Range: > 1
-		schematicannonDelay = 10
+		schematicannonDelay = 1
 		#.
 		#Amount of blocks a Schematicannon can print per Gunpowder item provided.
 		#Range: > 1
-		schematicannonShotsPerGunpowder = 400
+		schematicannonShotsPerGunpowder = 2000
 
 #.
 #Equipment and gadgets added by Create
