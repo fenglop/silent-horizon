@@ -53,11 +53,19 @@
 				"&b[深空监听工程 · 主干 M1]&r 在 NASA 工作台总装你的第一枚 &b一阶火箭&r，并穿戴充满氧气的全套宇航服，准备冲出主世界大气阻尼带。"
 			]
 			id: "000000000000500A"
-			rewards: [{
-				id: "000000000000500B"
-				type: "xp"
-				xp: 90
-			}]
+			rewards: [
+				{
+					id: "000000000000500B"
+					type: "xp"
+					xp: 90
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000050A1"
+					table_id: 36869L
+					type: "random"
+				}
+			]
 			shape: "hexagon"
 			size: 1.2d
 			subtitle: "主干 M1 · 摆脱主世界大气层"
@@ -89,11 +97,19 @@
 				"&b[深空监听工程 · 主干 M2]&r 首次踏足月球表面！在没有大气噪声干扰的月面建立前哨基地，开采首批 &b月球戴斯锭&r，备齐建造首座巨构的关键外星合金。"
 			]
 			id: "000000000000500C"
-			rewards: [{
-				id: "000000000000500D"
-				type: "xp"
-				xp: 120
-			}]
+			rewards: [
+				{
+					id: "000000000000500D"
+					type: "xp"
+					xp: 120
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000050A2"
+					table_id: 36869L
+					type: "choice"
+				}
+			]
 			shape: "hexagon"
 			size: 1.2d
 			subtitle: "主干 M2 · 绕开地表噪声带"
@@ -171,11 +187,19 @@
 				"在&b月球或地球轨道&r打印完毕后：将核心控制器放于 11×11 大厅正中、3 独立仓嵌在铁轨机壳边框任意位，东侧外露传动轴接入 1–4 RPM 动力，右键激活终端启动 31 格旋转雷达锅！"
 			]
 			id: "0000000000005010"
-			rewards: [{
-				id: "0000000000005011"
-				type: "xp"
-				xp: 180
-			}]
+			rewards: [
+				{
+					id: "0000000000005011"
+					type: "xp"
+					xp: 180
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000050A3"
+					table_id: 36869L
+					type: "choice"
+				}
+			]
 			shape: "hexagon"
 			size: 1.3d
 			subtitle: "主干 M3 · 第一幕终极巨构竣工"
@@ -264,6 +288,12 @@
 					xp: 200
 				}
 				{
+					exclude_from_claim_all: true
+					id: "00000000000050A4"
+					table_id: 36869L
+					type: "random"
+				}
+				{
 					auto: "enabled"
 					description: "高信噪比脉冲解算完毕——火星霍曼转移窗口已锁定，可在 NASA 工作台总装二阶火箭。"
 					id: "0000000000005025"
@@ -302,6 +332,12 @@
 					id: "0000000000005018"
 					type: "xp"
 					xp: 180
+				}
+				{
+					exclude_from_claim_all: true
+					id: "00000000000050A5"
+					table_id: 36869L
+					type: "choice"
 				}
 				{
 					auto: "no_toast"
@@ -380,6 +416,92 @@
 			]
 			title: "火星红利：锇矿、提速与风能"
 			x: 5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["000000000000500C"]
+			description: [
+				"&b[跨星供电 · 通量网络]&r 在月球或地球轨道部署深空监听阵列时，不必在外星从零重搭发电机：用 T2 集成逻辑主板合成 &b通量核心&r，在地球发电站贴上 &b通量输入点（Flux Plug）&r（配合 FTB Chunks 强加载），在月球阵列高能仓贴上 &b通量接入点（Flux Point）&r 即可跨维度无线输电！"
+				""
+				"&e[随身充电]&r 补上 &b通量控制器（Flux Controller）&r 后还可远程为宇航装备与建造小帮手无线充电。"
+			]
+			id: "0000000000005050"
+			optional: true
+			rewards: [
+				{
+					id: "0000000000005054"
+					type: "xp"
+					xp: 120
+				}
+				{
+					count: 4
+					id: "000000000000505A"
+					item: "fluxnetworks:flux_core"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "000000000000505B"
+					table_id: 36869L
+					type: "choice"
+				}
+			]
+			subtitle: "[跨星供电] 地球发电 -> 月球无线输电（可选）"
+			tasks: [
+				{
+					id: "0000000000005051"
+					item: "fluxnetworks:flux_plug"
+					type: "item"
+				}
+				{
+					id: "0000000000005052"
+					item: "fluxnetworks:flux_point"
+					type: "item"
+				}
+				{
+					id: "0000000000005053"
+					item: "fluxnetworks:flux_controller"
+					type: "item"
+				}
+			]
+			title: "跨星输电：通量网络"
+			x: -2.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000005010"]
+			description: [
+				"&c[高危异常档案 · 务必先读再开机]&r 在月球或地球轨道累计获得 &b2 份深空异常信号数据包&r 时，屏幕中央会弹出 &c「我找到你了」&r 并撕开空间裂隙，限 15 秒二选一："
+				"{@pagebreak}"
+				"- &c[选项 A · 迎战裂隙]&r：直面 6 只混合袭击小队（3 只 Spore 变异体 + 3 名 TaCZ 持枪敌兵，&a零方块破坏&r），全灭立奖 &b6× 异常数据包 + 16× 戴斯锭 + 2× 精英电路&r；"
+				"- &e[选项 B · 安稳度日]&r：立刻关闭裂隙免战，但&c双重惩罚同时生效&r：① T3 火星航线校准核心所需数据包由 4 涨至 &c5 份（+1）&r；② 后续每次获取数据包触发 &c+10 秒静默节流冷却&r。"
+				""
+				"&7[补考通道]&r 选了安稳度日后，整备完 TaCZ 枪械随时可输入 &b/horizon_rift challenge&r 主动迎战洗白惩罚。"
+			]
+			id: "0000000000005055"
+			optional: true
+			rewards: [
+				{
+					count: 4
+					id: "0000000000005057"
+					item: "farmersdelight:honey_glazed_ham"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "0000000000005058"
+					table_id: 36869L
+					type: "random"
+				}
+			]
+			subtitle: "[战备档案] 裂隙迎战 vs 安稳度日双惩罚"
+			tasks: [{
+				id: "0000000000005056"
+				title: "已阅：空间裂隙战备与双惩罚说明"
+				type: "checkmark"
+			}]
+			title: "高危警戒：「我找到你了」裂隙档案"
+			x: 2.5d
 			y: -2.0d
 		}
 	]

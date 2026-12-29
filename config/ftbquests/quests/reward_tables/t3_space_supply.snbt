@@ -1,0 +1,17 @@
+{
+	id: "0000000000009005"
+	loot_size: 1
+	order_index: 4
+	rewards: [
+		{ count: 1, item: "ad_astra:launch_pad" }
+		{ count: 2, item: "ad_astra:fuel_bucket" }
+		{ count: 2, item: "ad_astra:oxygen_bucket" }
+		{ count: 8, item: "ad_astra:desh_ingot" }
+		{ count: 16, item: "fluxnetworks:flux_dust" }
+		{ count: 6, item: "farmersdelight:roast_chicken" }
+		{ count: 6, item: "farmersdelight:honey_glazed_ham" }
+		{ count: 6, item: "farmersdelight:steak_and_potatoes" }
+		{ count: 6, item: "farmersdelight:shepherds_pie" }
+	]
+	title: "T3 太空远征与应急补给"
+}

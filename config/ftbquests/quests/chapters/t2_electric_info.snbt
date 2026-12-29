@@ -298,7 +298,7 @@
 			description: [
 				"&b[效能优化 · 地球可造升级]&r 在 T2 地球阶段先制备 &b能量升级&r 与 &b消音升级&r 装入通用机械设备，降低电网负载与噪音。"
 				""
-				"&e[火星锁锇提示]&r 8× 速度升级（Upgrade Speed）仍需火星锇粉，将在 T3 登火后解锁。"
+				"&e[紧凑管道与锁锇提示]&r 狭小机位可用奖励附赠的 &bPipez 万用管道&r 一线兼传物品/流体/电力；8× 速度升级仍需火星锇粉，将在 T3 登火后解锁。"
 			]
 			id: "0000000000004031"
 			optional: true
@@ -313,6 +313,18 @@
 					count: 8
 					id: "00000000000040AC"
 					item: "mekanism:basic_universal_cable"
+					type: "item"
+				}
+				{
+					count: 8
+					id: "00000000000040D1"
+					item: "pipez:universal_pipe"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "00000000000040D2"
+					item: "pipez:improved_upgrade"
 					type: "item"
 				}
 			]
@@ -558,6 +570,105 @@
 			title: "产线推荐：2× 零锇钢质机壳"
 			x: 5.0d
 			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000004001"]
+			description: [
+				"&b[工业军备 · 战备前置]&r 借助 T1 储备的结构钢、黄铜机壳与精密机械机芯，建造 &bTaCZ 枪械工作台&r，自主量产现代热兵器与弹药。"
+				""
+				"&c[深空威胁预警]&r 进入 T3 在月球/轨道运行监听阵列时，持续解算异常信号会引来高威胁&b空间裂隙小队&r（含真菌变异体与持枪敌兵），建议在登月前备好趁手枪械与弹匣！"
+			]
+			id: "0000000000004040"
+			optional: true
+			rewards: [
+				{
+					id: "0000000000004042"
+					type: "xp"
+					xp: 80
+				}
+				{
+					count: 16
+					id: "0000000000004043"
+					item: "minecraft:gunpowder"
+					type: "item"
+				}
+				{
+					count: 16
+					id: "0000000000004044"
+					item: "minecraft:copper_ingot"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "000000000000404A"
+					item: "farmersdelight:pasta_with_meatballs"
+					type: "item"
+				}
+			]
+			subtitle: "[工业军备] TaCZ 枪械工作台（备战 T3 裂隙）"
+			tasks: [{
+				id: "0000000000004041"
+				item: "tacz:gun_smith_table"
+				type: "item"
+			}]
+			title: "工业军备：TaCZ 战术军械台"
+			x: -5.0d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000004011"]
+			description: [
+				"&b[ME 产线进阶 · 彻底解放双手]&r 在基础自动合成矩阵之上部署本包标配的 AE2 自动化三件套："
+				"- &b扩展样板供应器（ExtendedAE）&r：4 倍样板槽位，告别机器贴满普通供应器的杂乱布线；"
+				"- &bME 请求器（ME Requester）&r：自动维持电路、主板、合金与巨构预制件常备库存；"
+				"- &b无线万能终端（AE2WTLib）&r：合成 + 样板编码随身一键切换，完成即赠扩展分子装配室与 ME 磁铁卡！"
+			]
+			id: "0000000000004045"
+			optional: true
+			rewards: [
+				{
+					id: "0000000000004049"
+					type: "xp"
+					xp: 120
+				}
+				{
+					id: "000000000000404B"
+					item: "expatternprovider:ex_molecular_assembler"
+					type: "item"
+				}
+				{
+					id: "000000000000404C"
+					item: "ae2wtlib:magnet_card"
+					type: "item"
+				}
+				{
+					exclude_from_claim_all: true
+					id: "000000000000404D"
+					table_id: 36868L
+					type: "random"
+				}
+			]
+			subtitle: "[ME 进阶] ExtendedAE + 自动补货 + 万能终端（可选）"
+			tasks: [
+				{
+					id: "0000000000004046"
+					item: "expatternprovider:ex_pattern_provider"
+					type: "item"
+				}
+				{
+					id: "0000000000004047"
+					item: "merequester:requester"
+					type: "item"
+				}
+				{
+					id: "0000000000004048"
+					item: "ae2wtlib:wireless_universal_terminal"
+					type: "item"
+				}
+			]
+			title: "ME 进阶：扩展样板与自动补货"
+			x: 2.5d
+			y: -4.0d
 		}
 	]
 	subtitle: ["深空监听工程 · 阶段 2/3：电气化、ME 中枢与破译大气封锁"]

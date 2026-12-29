@@ -6,6 +6,19 @@
 
 ## [未打标签 / dev 最新] - 2026-12-29
 
+### 2026-12-29 · 第一幕（T0–T3）新模组消化收口：Flux/TaCZ 门控 + T1–T3 上层永续支线 + T3 太空应急补给表
+- **`Create Ore Excavation` 锇矿防线审计通过**：拆包核实 `createoreexcavation-1.20-1.6.6.jar` 全部 15 条内置矿脉（主世界 11 条 + 下界 4 条），确认无主世界锇矿脉，火星独占锇矿锁完全安全。
+- **新增轻量防逃课配方门控（`kubejs/server_scripts/12_new_mods_progression_gates.js`）**：
+  - `fluxnetworks:flux_core ×4`：移除原版廉价配方，改为 `4× 通量粉尘 + 3× 黑曜石 + 1× 末影之眼 + 1× T2 集成逻辑主板`，把跨维无线供电自然锚定在 T2 末/T3 月球阶段；
+  - `tacz:gun_smith_table`：移除原版木铁配方，改为 `5× 结构钢 + 2× 黄铜机壳 + 1× T1 精密机械机芯`，防止 T0 开局造现代步枪，同时保障玩家 T2 充分整备迎战 T3 裂隙小队。
+- **高价值新模组编入 T1–T3 上层永续支线（主干 `y=0` 零膨胀，总任务 `84 → 90`、奖励表 `4 → 5`）**：
+  - 新增 `config/ftbquests/quests/reward_tables/t3_space_supply.snbt`（`table_id: 36869L`，含发射台、2× 燃料桶、2× 氧气桶、8× 戴斯锭、16× 通量粉尘及 4 款农夫乐事大餐），接入 T3 主干与支线防外星软锁；
+  - `t1_steam_signal.snbt`（`12 → 14`）：新增 `高效基建：建造小帮手与电梯`（`#elevatorid:elevators`，赠巨型火把防刷怪）与 `产线推荐：深层矿脉钻探`（赠矿脉图册）；
+  - `t2_electric_info.snbt`（`12 → 14`）：新增 `工业军备：TaCZ 战术军械台` 与 `ME 进阶：扩展样板与自动补货`（串联 `ExtendedAE` + `ME Requester` + `AE2WTLib`，赠扩展分子装配室与磁铁卡），并在 `4031` 补赠 `Pipez` 万用管道与进阶升级；
+  - `t3_space_megastructure.snbt`（`9 → 11`）：新增 `跨星输电：通量网络` 与 `高危警戒：「我找到你了」裂隙档案`（挂在 `5010` 深空监听阵列后提前预警双惩罚与 `/horizon_rift challenge` 补考通道）。
+- **双 `/reload` 无头验证与 Packwiz 同步**：
+  - 无头 `dev-server` 全绿：`Done (4.945s)!`、`EXIT_CODE=0`，`4/4` startup、`15/15` server 脚本 `0 errors / 0 warnings`，`Added 37 / Removed 8 / Modified 4 / 0 failed recipes`，`FTB Quests` 加载 `4 chapter groups, 11 chapters, 90 quests, 5 reward tables`，双 `/reload` 前后 `HORIZON-RIFT` / `HORIZON-EVENT` / `HORIZON-PLATFORM` 三合一自检全绿；已执行 `packwiz refresh` 同步 `index.toml`。
+
 ### 2026-12-29 · 新增 23 个功能/玩法/裂隙 Mod 锁版 + 安全加固 + T0 背包/黄铜三件套 +「我找到你了」空间裂隙双惩罚事件
 - **新增 23 个模组同步至无头测试服并纳入 Packwiz 锁定（`58 → 81` 个唯一 `.pw.toml`）**：
   - **AE2 自动化生态（4 + 1 依赖）**：`ExtendedAE (ex-pattern-provider)`、`Glodium`、`ME Requester`、`AE2WTLib`，并将 `Cloth Config` 升为 `side = "both"` 满足服务端启动依赖；

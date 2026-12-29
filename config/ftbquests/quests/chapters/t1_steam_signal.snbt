@@ -518,6 +518,108 @@
 			x: 5.5d
 			y: 0.0d
 		}
+		{
+			dependencies: ["0000000000003005"]
+			description: [
+				"&b[效率基建 · 工业地基配套]&r 铺设多层工业厂房时，用 &b建造小帮手（Building Gadgets 2）&r 快速成片搭建墙体/平台，用 &b方块电梯&r 实现上下楼层瞬移通勤。"
+				""
+				"&e[防刷怪护盾]&r 完成本任务直接赠送 1 根 &b巨型火把（Torchmaster）&r，插在 4 区块工业地基中心即可阻止周围大范围刷怪，安心搭产线！"
+			]
+			id: "0000000000003045"
+			optional: true
+			rewards: [
+				{
+					id: "0000000000003048"
+					item: "torchmaster:megatorch"
+					type: "item"
+				}
+				{
+					count: 2
+					id: "0000000000003049"
+					item: "elevatorid:elevator_gray"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "000000000000304A"
+					item: "farmersdelight:hamburger"
+					type: "item"
+				}
+			]
+			subtitle: "[效率基建] 建造小帮手、电梯与巨型火把（可选）"
+			tasks: [
+				{
+					id: "0000000000003046"
+					item: "buildinggadgets2:gadget_building"
+					type: "item"
+				}
+				{
+					count: 2L
+					id: "0000000000003047"
+					item: {
+						Count: 1
+						id: "itemfilters:tag"
+						tag: {
+							value: "elevatorid:elevators"
+						}
+					}
+					title: "任意颜色方块电梯 ×2"
+					type: "item"
+				}
+			]
+			title: "高效基建：建造小帮手与电梯"
+			x: -6.5d
+			y: -2.0d
+		}
+		{
+			dependencies: ["0000000000003037"]
+			description: [
+				"&b[永久矿源 · Create 矿脉钻探]&r 手持 &b矿脉探测器（Vein Finder）&r 在主世界寻找地底富矿脉（铁、铜、锌、红石、煤等），架设 &b机械动力钻井机 + 钻头&r，接入蒸汽引擎应力即可实现 24 小时永续自动采矿！"
+				""
+				"&e[进度说明]&r 本模组已核验仅覆盖主世界/下界常规矿脉，&b火星独占锇矿&r 仍须造出二阶火箭登火开采。"
+			]
+			id: "0000000000003040"
+			optional: true
+			rewards: [
+				{
+					id: "0000000000003044"
+					type: "xp"
+					xp: 80
+				}
+				{
+					id: "000000000000304B"
+					item: "createoreexcavation:vein_atlas"
+					type: "item"
+				}
+				{
+					count: 4
+					id: "000000000000304C"
+					item: "farmersdelight:steak_and_potatoes"
+					type: "item"
+				}
+			]
+			subtitle: "[永久矿源] Create 深层矿脉钻井（可选）"
+			tasks: [
+				{
+					id: "0000000000003041"
+					item: "createoreexcavation:vein_finder"
+					type: "item"
+				}
+				{
+					id: "0000000000003042"
+					item: "createoreexcavation:drilling_machine"
+					type: "item"
+				}
+				{
+					id: "0000000000003043"
+					item: "createoreexcavation:drill"
+					type: "item"
+				}
+			]
+			title: "产线推荐：深层矿脉钻探"
+			x: 3.0d
+			y: -2.0d
+		}
 	]
 	subtitle: ["深空监听工程 · 阶段 1/3：机械骨架、精密机芯与初号译码"]
 	title: "T1：蒸汽与初号信号"

@@ -250,15 +250,15 @@ hash = "4b0f5105dbca79b3f56af60867a253ce2031bb946fcef85945f62fdb70f204b0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "4bba8a943fc7e9df3b586d1bbd64764f72748ec38c7c7e063ad9516565da78a0"
+hash = "ba51ee671c099c72f534cc58441167dc81e4c8392a0943be6cae34c26bc10768"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "c1dc9454473f4ee530da47fa88194475fca522d10183fcb8de2c4fbf5e87f5fb"
+hash = "847864cbe6c23f80d6a951df93a8ac7d787ec8d63ae250b9981114bf6c834b30"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "538f0cfcea417a6e133b1adeb80bd5e8d39e42f6f586e93ea07dea0205b5781c"
+hash = "6b6ca4bb5ffecc41fcf0a00487934654184f72e49028c495450b7f8c3c0649cc"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
@@ -299,6 +299,10 @@ hash = "83c1e8e37ebf0f75645aad3ec57af69386f5d5fd232261fd9ea934da85c57420"
 [[files]]
 file = "config/ftbquests/quests/reward_tables/t2_mek_supply.snbt"
 hash = "b9ad4a081bd9f0899990413990a52f2d275c1bb813e1967813fad9a342d0cdf7"
+
+[[files]]
+file = "config/ftbquests/quests/reward_tables/t3_space_supply.snbt"
+hash = "6a6620b2d135e96702ba85c4fd45b0fd30abd24e55b010cbddd1b693c6b46966"
 
 [[files]]
 file = "config/ftbxmodcompat.snbt"
@@ -923,6 +927,10 @@ hash = "ae8fc6bb19c84f9f658d4327a59d26afc784702d0a917e873893a911cc89aba7"
 [[files]]
 file = "kubejs/server_scripts/11_horizon_rift_event.js"
 hash = "65ebadc8e01da456eaff87ceaeaefa94041b5b351193fbb98e01fa00ffb285a3"
+
+[[files]]
+file = "kubejs/server_scripts/12_new_mods_progression_gates.js"
+hash = "1f47730b2ae87c425028823f6f7b6c60668f5837671ab118282ba07594dc2be2"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
