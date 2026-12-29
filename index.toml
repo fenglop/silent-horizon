@@ -582,7 +582,7 @@ hash = "7669a4fc1ccf75b530a0d00221bcd6f8b9a0161c37e7c751397157b4d24a5944"
 
 [[files]]
 file = "kubejs/assets/horizon/models/block/industrial_platform_constructor.json"
-hash = "3b7b76c18679e5dea12eb0cfae0fd1c47b1ea488b422d2144822445d675536ae"
+hash = "9cd340d43eb566586a3dd271869cc0b6bcf808d79173c21a22ab2831e0c9cf1c"
 
 [[files]]
 file = "kubejs/assets/horizon/models/block/megastructure_constructor.json"
@@ -602,43 +602,55 @@ hash = "6e50499c4d84b73b04448d3b7b8711ba2965e98c51539ad57c5bc553a5af22cd"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_activator_bottom.png"
-hash = "ec35970fbd12d1ee13e0c0054a461dab04d7193044f56c8c6338d4128852c203"
+hash = "3045fc6cb85a6af34900568d29bcde98850eb5c2bb4ec07d9af0b5634a5a7e89"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_activator_side.png"
-hash = "ced23eceb130bb8b05da5bd42264194183194531ded34580ba55547845a97e68"
+hash = "85ee5962edd8a07aea094a6c7f6eeb95cd6214bce6b5d07517f1af53c412b300"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_activator_top.png"
-hash = "dede867b23bdee308ff62544b960094d2db90f36db263ecd69af9a61693d96ce"
+hash = "807a24ad8f9b810bfcf5338c9a1b7e527343018ecf99732ce5a96afb7b323ee3"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_energy_hatch.png"
-hash = "c480610b93a50339ca3292fb59dc7cfbd1c109bc9f2a9460bd3871d448c02bd0"
+hash = "458e98555bdc5aa7dce1964d6e3c16aca07ebc03604e0a83e4d82c0271eaa75d"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_item_input.png"
-hash = "616a7039f92679da2fc545e101ff30987f7ecfae7e8857bc98f7a49e22fcad1f"
+hash = "cea0adabcb3dd0015f5c4d5d9a9d95a5750c4b8eb3eb56c5c2a2ba0971450fa8"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/array_item_output.png"
-hash = "28b3fd5e57ed2a2b8ca89ee149e8f8a51f9d4f5a5224f76cffc4d6bec49148b2"
+hash = "e556a64fd1ab0a990b28a0d2791711d86d3d6dacbed1a14ffbcad249d2eea679"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/deep_space_listening_array.png"
-hash = "f16aa45db2314f8205a6819e446c109952f57674308e107ac337ce6cc2ce374e"
+hash = "6ff3d6ed85e92e18bdad4e05d3ed34253ec9499fd8591c1bcc9493f7ad096e4d"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/industrial_platform_constructor_bottom.png"
+hash = "f24c255346d5eda92d8bfb8f72b0d1dab306bff41f0d9b8910d145e73fb2b3db"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/industrial_platform_constructor_side.png"
+hash = "a65dea36dc0856e7b81e694fe5a48bd939c90f4a3d558cf07c314f2d24be2008"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/block/industrial_platform_constructor_top.png"
+hash = "64ee621ce58613a4df20a631fca85678397b374a7ede08df4abbda865b7001c6"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/megastructure_constructor_bottom.png"
-hash = "939e3a1793b02ee94e4fde93a7ae438d1cfc6d0639d6451130eca2fb63c6bdf3"
+hash = "d7e993240f2af450de7694fccedc2fde4968b1b472592622c5144603df731255"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/megastructure_constructor_side.png"
-hash = "48b79ce79722361363c1c8faac191399815e2ad4f4efbba311f221670f5cfb91"
+hash = "4a8b6ca06f607dba609fc55f8c62cbaf6b31385184c05bd86f1a9fdba565167c"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/block/megastructure_constructor_top.png"
-hash = "537225baf290951c74f73dd38876f7b5a527f930fcd6ab72b00334b0ea6bc0ad"
+hash = "bfcba0194230ae20f0c28badf110ba17dec05cb332b64598b2a44bc528d7f548"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
@@ -654,7 +666,7 @@ hash = "a466807d605540b2ebb1e55ddaba97adfb1b0b5587a4d78265cd5f000887f8a3"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/atmospheric_noise_residue.png"
-hash = "1bb9f0358670ea8c34bd281cf36cc95a7bc431db6b4ccff6111885e8a2c83eba"
+hash = "4568c47492ec47d6d95799434089c13555efd94f46b1f7a0c0dad6188eb1dd90"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/brass_axe.png"
@@ -710,15 +722,15 @@ hash = "47ba25fcb424bf7660e27e578b91d781295eee9899dc019275e39106d0684a57"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/megastructure_armor_kit.png"
-hash = "cd5f81f37525da82a5441562d19440d36af9674548dbebdf0f7bc2beb8e58460"
+hash = "0a7029bd749956416ec7ef719cff7dd639858e37fb7603f55bd564d2621e20ed"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/megastructure_foundation_kit.png"
-hash = "2d98e9f770597e4c10081a273c77ad1ed6673c141336c8acffca2211192b0862"
+hash = "45ed9fa89ba3ff65a6afc56cbca8a060ec869e1dc16f86cd2af0f4cd98f38777"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/megastructure_mechanism_kit.png"
-hash = "09d74333b25162fdeea55dce1d2f87422bc17794e60ed315bc6c9c8dbe6a793e"
+hash = "13b9c9876a7dc7e595fe81d1ee8a615c63e2a6e5096e1f1999e0a22b4d5c0173"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/monolith_fragment.png"

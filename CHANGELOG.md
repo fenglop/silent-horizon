@@ -6,6 +6,15 @@
 
 ## [未打标签 / dev 最新] - 2026-12-29
 
+### 2026-12-29 · 美术 P0 收口：升级 17 张 16×16 工业像素贴图（4 物品 + 13 方块）与工业地基终端独立拆图
+- **4 张物品贴图重绘（`kubejs/assets/horizon/textures/item/`）**：
+  - 将原先扁平线框占位的 3 种巨构预制套件（`megastructure_armor_kit`、`megastructure_foundation_kit`、`megastructure_mechanism_kit`）统一重绘为带底部厚度、铆钉与冷灰/NASA 白/黄铜材质分层的立体工程模块，对齐 `t3_aerospace_core` 与 `anomaly_signal_data` 色板；
+  - 将 `atmospheric_noise_residue`（大气阻尼噪点残渣）由高饱和紫粉水晶重构为冷灰蓝静电干扰残渣，统一冷峻硬科幻基调。
+- **13 张方块贴图升级与工业地基终端独立拆图（`kubejs/assets/horizon/textures/block/`）**：
+  - 亮度与金属肌理校准至本机 `create:industrial_iron_block` / `ad_astra:steel_plating` / `create:railway_casing` 真实贴图，全面升级 `megastructure_constructor_{top,side,bottom}`、`array_activator_{top,side,bottom}`、`deep_space_listening_array` 与 3 个 MBD2 独立仓（`array_energy_hatch`、`array_item_input`、`array_item_output`）；
+  - 为 `horizon:industrial_platform_constructor` 独立拆分 3 面贴图（`industrial_platform_constructor_{top,side,bottom}.png`，琥珀测绘框 + `2×2` 区块蓝图网格）并更新 `kubejs/assets/horizon/models/block/industrial_platform_constructor.json`，彻底与巨构施工终端形成直观区分。
+- **Packwiz 索引同步**：17/17 PNG 校验为 `16×16 RGBA`、模型引用 0 缺失、执行 `packwiz refresh` 同步 `index.toml`。
+
 ### 2026-12-29 · 第一幕（T0–T3）新模组消化收口：Flux/TaCZ 门控 + T1–T3 上层永续支线 + T3 太空应急补给表
 - **`Create Ore Excavation` 锇矿防线审计通过**：拆包核实 `createoreexcavation-1.20-1.6.6.jar` 全部 15 条内置矿脉（主世界 11 条 + 下界 4 条），确认无主世界锇矿脉，火星独占锇矿锁完全安全。
 - **新增轻量防逃课配方门控（`kubejs/server_scripts/12_new_mods_progression_gates.js`）**：
