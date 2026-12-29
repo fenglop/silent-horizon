@@ -10,6 +10,9 @@
   "ae2:pattern_provider": null,
   "ae2:power_storage": null,
   "ae2:server_data": null,
+  "expatternprovider:jade_chamber": null,
+  "expatternprovider:jade_wireless": null,
+  "expatternprovider:tile_data": null,
   "framedblocks:framed_item_frame": null,
   "jade:block_face": null,
   "jade:distance": null,
@@ -62,5 +65,6 @@
   "minecraft:total_enchantment_power": null,
   "minecraft:villager_profession": null,
   "minecraft:waxed": null,
-  "minecraft:zombie_villager": null
+  "minecraft:zombie_villager": null,
+  "pipez:pipe": null
 }

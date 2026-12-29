@@ -1,0 +1,13 @@
+name = "Fungal Infection:Spore"
+filename = "spore_1.20.1_2.2.1c.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/X661i40C/versions/mkHRTaTr/spore_1.20.1_2.2.1c.jar"
+hash-format = "sha512"
+hash = "f0e90c34d7b8a3468f109b503f2070a0eb42294d7a42703ab14c227e95c1a43d3a69f597b86de2afaa5946964ab95932c0ac652219ecb0611b5ef41366ba2f41"
+
+[update]
+[update.modrinth]
+mod-id = "X661i40C"
+version = "mkHRTaTr"

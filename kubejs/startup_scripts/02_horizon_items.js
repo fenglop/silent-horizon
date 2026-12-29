@@ -106,4 +106,27 @@ StartupEvents.registry('item', event => {
     .rarity('rare')
     .tooltip('§b封装锅炉钢壳、Create 传动轴系、结构玻璃与宇航控制模块的预制核心')
     .tag('horizon:megastructure_kits')
+
+  // === 先驱者黄铜合金三件套（T0 基础任务完成后赠送不毁版） ===
+  event.create('horizon:brass_pickaxe', 'pickaxe')
+    .tier('diamond')
+    .speed(7.5)
+    .maxDamage(1200)
+    .rarity('rare')
+    .tooltip('§6先驱者黄铜合金精密采矿镐（任务奖励版附带无法破坏）')
+
+  event.create('horizon:brass_axe', 'axe')
+    .tier('diamond')
+    .speed(7.5)
+    .attackDamageBonus(6.0)
+    .maxDamage(1200)
+    .rarity('rare')
+    .tooltip('§6先驱者黄铜合金重型工程斧（任务奖励版附带无法破坏）')
+
+  event.create('horizon:brass_sword', 'sword')
+    .tier('diamond')
+    .attackDamageBonus(4.5)
+    .maxDamage(1200)
+    .rarity('rare')
+    .tooltip('§6先驱者黄铜合金近战防卫刃（任务奖励版附带无法破坏）')
 })

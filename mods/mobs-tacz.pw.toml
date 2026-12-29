@@ -1,0 +1,13 @@
+name = "Mobs TACZ"
+filename = "mobstacz-1.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8720841c71d4309e23cb9e0da6ca9a9b580977ed"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10090213
+project-id = 1488205

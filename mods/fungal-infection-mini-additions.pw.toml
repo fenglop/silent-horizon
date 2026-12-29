@@ -1,0 +1,13 @@
+name = "Fungal Infection Spore: MINI additions"
+filename = "spore_mini_additions_1.4.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/qHl9EvT8/versions/uPjt3aNo/spore_mini_additions_1.4.0.jar"
+hash-format = "sha512"
+hash = "271078418aa4ac4d96564999e0d670252ac5b3a2c499d96a867e4d2ec202f2d4e2210db5d7cdb03bf391da039a6c4bacb0d977a6d95c7a1919d315b7286e2599"
+
+[update]
+[update.modrinth]
+mod-id = "qHl9EvT8"
+version = "uPjt3aNo"

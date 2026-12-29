@@ -126,7 +126,8 @@ ServerEvents.recipes(event => {
     R: 'create:gearbox'
   }).id('horizon:shaped/megastructure_mechanism_kit')
 
-  // 6) T3 火星航线校准核心（消耗 4 份深空异常信号数据包 + 火箭头锥，形成首座巨构核心下游价值）
+  // 6) T3 火星航线校准核心：双态配方（联动「我找到你了」空间裂隙事件惩罚）
+  //    - 正常态（未选安稳度日 / 已迎战打赢裂隙）：消耗 4 份深空异常信号数据包
   event.shaped('horizon:t3_aerospace_core', [
     'AEA',
     'DND',
@@ -136,7 +137,23 @@ ServerEvents.recipes(event => {
     E: 'mekanism:elite_control_circuit',
     D: 'ad_astra:desh_ingot',
     N: 'ad_astra:rocket_nose_cone'
+  }).modifyResult((grid, result) => {
+    return global.HORIZON_RIFT_PACIFIED ? Item.empty : result
   }).id('horizon:shaped/t3_aerospace_core')
+
+  //    - 静默惩罚态（选了「安稳度日」未洗白）：消耗 +1（需 5 份深空异常信号数据包）
+  event.shaped('horizon:t3_aerospace_core', [
+    'AEA',
+    'ANA',
+    'DED'
+  ], {
+    A: 'horizon:anomaly_signal_data',
+    E: 'mekanism:elite_control_circuit',
+    D: 'ad_astra:desh_ingot',
+    N: 'ad_astra:rocket_nose_cone'
+  }).modifyResult((grid, result) => {
+    return global.HORIZON_RIFT_PACIFIED ? result : Item.empty
+  }).id('horizon:shaped/t3_aerospace_core_pacified')
 
   // 7) T3 出口门锁：二阶火箭 NASA 工作台配方改用 horizon:t3_aerospace_core 替代顶部原版头锥
   //    强制闭环：登月挖戴斯 -> 建深空监听阵列 -> 产异常信号数据包 -> 解算火星航线 -> 造二阶火箭登火挖锇
@@ -164,4 +181,18 @@ ServerEvents.recipes(event => {
       id: 'ad_astra:tier_2_rocket'
     }
   }).id('horizon:nasa_workbench/tier_2_rocket')
+
+  // 8) T4 终极采矿机：大幅提高数字型采矿机门槛（耐热合金 + 终极电路 + 火星航线核心 + 传送核心 + Robit）
+  event.remove({ output: 'mekanism:digital_miner' })
+  event.shaped('mekanism:digital_miner', [
+    'CUC',
+    'TRT',
+    'CHC'
+  ], {
+    C: 'ad_astra:calorite_ingot',
+    U: 'mekanism:ultimate_control_circuit',
+    T: 'mekanism:teleportation_core',
+    R: 'mekanism:robit',
+    H: 'horizon:t3_aerospace_core'
+  }).id('horizon:shaped/t4_digital_miner')
 })

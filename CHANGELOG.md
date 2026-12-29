@@ -4,6 +4,30 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-29
+
+### 2026-12-29 · 新增 23 个功能/玩法/裂隙 Mod 锁版 + 安全加固 + T0 背包/黄铜三件套 +「我找到你了」空间裂隙双惩罚事件
+- **新增 23 个模组同步至无头测试服并纳入 Packwiz 锁定（`58 → 81` 个唯一 `.pw.toml`）**：
+  - **AE2 自动化生态（4 + 1 依赖）**：`ExtendedAE (ex-pattern-provider)`、`Glodium`、`ME Requester`、`AE2WTLib`，并将 `Cloth Config` 升为 `side = "both"` 满足服务端启动依赖；
+  - **物流 / 建造 / 体验（9）**：`Building Gadgets 2`、`Pipez`、`Flux Networks`、`OpenBlocks Elevator`、`Polymorph`、`FTB Backups 2`、`PolyLib`、`Torchmaster`、`Clumps`；
+  - **食物与营养循环（3）**：`Farmer's Delight`、`Spice of Life: Carrot Edition`、`AppleSkin`（`side = "client"`）；
+  - **Create 后期矿脉（1）**：`Create Ore Excavation 1.6.6`（Create 6.0.8 兼容）；
+  - **裂隙威胁体系（5）**：`Fungal Infection: Spore 2.2.1c`、`Spore Mini Additions 1.4.0`、`TaCZ 1.2.0-hotfix2`、`Mobs Use Gun TACZ 1.1.1`、`NeuroLib 0.3.4`。
+- **Spore 与持枪敌兵安全防拆家加固**：
+  - 加固 `config/sporeconfig.toml`（10 项参数）：清空主世界自然生成与实验室生成表，关闭方块破坏、爆炸毁地形、菌丘蔓延/方块感染、白昼刷新、死亡传染与刷怪笼触须；
+  - 新增 `kubejs/data/mobstacz/tags/entity_types/gun_equip_blacklist.json` 禁止原版僵尸/骷髅/猪灵自然持枪，并在 `config/mobstacz-common.toml` 设置 `consume_ammo = false`。
+- **KubeJS 自定义黄铜工具三件套 + T0 开局背包与食物奖励**：
+  - 在 `kubejs/startup_scripts/02_horizon_items.js` 注册 `horizon:brass_pickaxe`、`horizon:brass_axe`、`horizon:brass_sword`（钻石挖掘等级），补齐 16×16 贴图与中英本地化；
+  - 更新 `config/ftbquests/quests/chapters/t0.snbt`：`2001` 赠送基础背包 `sophisticatedbackpacks:backpack` + 农夫乐事三明治、`2008` 赠送无法破坏（`{Unbreakable:1b}`）黄铜三件套 + 炖牛肉、`2013` 补赠汉堡。
+- **「我找到你了」空间裂隙事件 + 双重惩罚生效 + T4 终极数字采矿机**：
+  - 新增 `kubejs/server_scripts/11_horizon_rift_event.js`：屏蔽所有无 `horizon_rift_mob` 标签的野生 `spore:*` 生成；月球/轨道累计持有 `>=2× horizon:anomaly_signal_data` 自动触发血红标题 `我找到你了` 与 15 秒二选一终端（`/horizon_rift choose fight|quiet`）：
+    - **迎战（`fight`）**：3 秒裂隙撕裂后召唤 6 只混合小队（3 只 `Spore` 变异体 + 2 持枪掠夺者 + 1 持枪凋灵骷髅，零拆家），清场奖励 `6× 异常数据包 + 16× 戴斯锭 + 2× 精英电路 + 农夫乐事肉丸意面 + 300 XP` 并清除惩罚；
+    - **安稳度日（`quiet`）**：免战关闭裂隙，但**同时触发双重惩罚**（`global.HORIZON_RIFT_PACIFIED = true` + `sh_rift_pacified` 阶段）：① `horizon:t3_aerospace_core` 合成所需异常数据包由 `4` 涨为 `5`（`+1`）；② 后续获取数据包叠加 `+10s` 静默节流冷却与开采疲劳（后续可随时用 `/horizon_rift challenge` 发起补考清除惩罚）。
+  - 更新 `kubejs/server_scripts/07_t3_listening_array_recipes.js`：通过 `.modifyResult` 实现 `t3_aerospace_core` 4/5 份动态双态配方，并重做 T4 终极 `mekanism:digital_miner` 高难配方（4× 紫金锭 + 2× 终极电路 + 机器比特 + 传送核心 + T3 航天核心）。
+- **无头服与客户端实机验收 + 基线收口**：
+  - 无头 `dev-server` 双 `/reload` 全绿：`Done (3.774s)!`、`EXIT_CODE=0`，`4/4` startup、`14/14` server 脚本 `0 errors / 0 warnings`，`35` 新增 / `6` 移除 / `4` 修改配方 `0 failed`，`FTB Quests` 加载 `4 chapter groups, 11 chapters, 84 quests, 4 reward tables`，三合一自检全部 `PASS=true`（`HORIZON-RIFT` / `HORIZON-EVENT` / `HORIZON-PLATFORM`），客户端实机功能验收通过；
+  - 还原 6 个运行期噪音配置差异，统一新增配置为 UTF-8 无 BOM + LF，并执行 `packwiz refresh` 同步 `index.toml`。
+
 ## [未打标签 / dev 最新] - 2026-12-28
 
 ### 2026-12-28 · 连锁挖矿全量汉化 + 4 区块全息工业地基终端 + T1–T3「A→B 目标倒推」任务书重构

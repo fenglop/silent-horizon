@@ -1,0 +1,13 @@
+name = "NeuroLib"
+filename = "neurolib-0.3.4-all.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "834551863a81a2487297eede6b1bdcd03c46450a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9714503
+project-id = 1484243

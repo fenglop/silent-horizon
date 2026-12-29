@@ -24,5 +24,8 @@
   "item.horizon.t3_aerospace_core": "T3 火星航线校准核心",
   "item.horizon.megastructure_foundation_kit": "巨构重型基座预制件",
   "item.horizon.megastructure_armor_kit": "巨构洁白装甲预制件",
-  "item.horizon.megastructure_mechanism_kit": "巨构精密机电预制件"
+  "item.horizon.megastructure_mechanism_kit": "巨构精密机电预制件",
+  "item.horizon.brass_pickaxe": "先驱者黄铜合金镐",
+  "item.horizon.brass_axe": "先驱者黄铜合金斧",
+  "item.horizon.brass_sword": "先驱者黄铜合金剑"
 }

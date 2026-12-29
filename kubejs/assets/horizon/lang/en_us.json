@@ -24,5 +24,8 @@
   "item.horizon.t3_aerospace_core": "T3 Aerospace Navigation Core",
   "item.horizon.megastructure_foundation_kit": "Megastructure Heavy Foundation Kit",
   "item.horizon.megastructure_armor_kit": "Megastructure White Armor Kit",
-  "item.horizon.megastructure_mechanism_kit": "Megastructure Precision Mechanism Kit"
+  "item.horizon.megastructure_mechanism_kit": "Megastructure Precision Mechanism Kit",
+  "item.horizon.brass_pickaxe": "Pioneer Brass Alloy Pickaxe",
+  "item.horizon.brass_axe": "Pioneer Brass Alloy Axe",
+  "item.horizon.brass_sword": "Pioneer Brass Alloy Sword"
 }
