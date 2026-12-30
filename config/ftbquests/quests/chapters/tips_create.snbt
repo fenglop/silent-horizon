@@ -6,6 +6,17 @@
 	group: "0000000000000100"
 	icon: "create:cogwheel"
 	id: "0000000000008000"
+	images: [{
+		alpha: 255
+		corner: false
+		height: 1.1d
+		image: "horizon:textures/gui/quests/tips_create_header.png"
+		order: -1
+		rotation: 0.0d
+		width: 6.6d
+		x: 0.0d
+		y: -1.6d
+	}]
 	order_index: 0
 	quest_links: [ ]
 	quests: [

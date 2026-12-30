@@ -76,3 +76,9 @@
 ### `MC-UNK-003` · 本地调试期高层桥接实现选型
 `[ID: MC-UNK-003 | Status: Needs-Reverify | Baseline: N/A | LastVerified: 2026-12-20]`
 - 层 2 本地调试桥采用「KubeJS 本地桥接」还是「纯开发期几十 KB 极简独立 Forge 调试 Mod + MCP Server」尚未拍板（需结合开发维护成本与调用原生 `Item.useOn` 的完整度决定）。
+
+### `MC-UNK-004` · FTB 任务书每章定制坐标对齐 HUD 底板（`ChapterImage` 待选池）
+`[ID: MC-UNK-004 | Status: Needs-Reverify | Baseline: FTB Quests 2001.4.22 + MC-ART-001/002/003 | LastVerified: 2026-12-29]`
+- **待选内容**：为各章节加装「宇航机能平面主义」专属坐标对齐 `ChapterImage` 底板（含非对称斜切章标、`SPINE` 开放中轴跑道带、右上巨幅编号与终点靶心，默认浅陶瓷红白 + 可选暗色资源包覆盖；完整规范与 7 套 WCAG 全绿 Hex 色板已沉淀在 `docs/runbooks/ui_art_direction.md`）。
+- **暂缓原因（2026-12-29 拍板）**：后续仍会持续新增与调整任务节点，坐标强绑定底板每次增改任务都需重新出图与对齐，开发期维护成本过高。
+- **当前生效替代**：已先启用**零维护全局换肤**（`kubejs/assets/ftbquests/ftb_quests_theme.txt` + `theme_tile_light.png` 默认浅陶瓷红白，外加 `SilentHorizon_Dark_Cyan.zip` / `SilentHorizon_Dark_Volt.zip` 两枚纯全局暗色护眼 `.zip` 资源包），不受后续任何任务增删影响；待全包任务树坐标最终冻结后，再决定是否批量启用每章定制 `ChapterImage` 底板。

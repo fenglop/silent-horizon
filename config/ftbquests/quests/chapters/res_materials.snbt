@@ -6,6 +6,17 @@
 	group: "0000000000000150"
 	icon: "minecraft:raw_iron"
 	id: "0000000000008300"
+	images: [{
+		alpha: 255
+		corner: false
+		height: 1.2d
+		image: "horizon:textures/gui/quests/res_header.png"
+		order: -1
+		rotation: 0.0d
+		width: 7.2d
+		x: 0.0d
+		y: -1.65d
+	}]
 	order_index: 0
 	quest_links: [ ]
 	quests: [

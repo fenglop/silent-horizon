@@ -6,6 +6,17 @@
 	group: ""
 	icon: "ftbquests:book"
 	id: "0000000000001000"
+	images: [{
+		alpha: 255
+		corner: false
+		height: 1.4d
+		image: "horizon:textures/gui/quests/guide_header.png"
+		order: -1
+		rotation: 0.0d
+		width: 8.4d
+		x: 1.6d
+		y: -4.35d
+	}]
 	order_index: 0
 	quest_links: [ ]
 	quests: [

@@ -4,6 +4,22 @@
 
 ---
 
+## [未打标签 / dev 最新] - 2026-12-30
+
+### 2026-12-30 · 美术 P1 收口：FTB Quests 宇航机能全局主题 + 全 11 章悬浮战技章头 + 双深色伴生资源包 + 美术 Runbook
+- **宇航机能平面主义全局默认主题（`kubejs/assets/ftbquests/ftb_quests_theme.txt`、`theme_tile_light.png`）**：
+  - 落地陶瓷浅灰（`#CBD3DD`）网格底板 + 深炭（`#161D28`）侧边栏/详情弹窗 + 猩红（`#B21622`）已完成连线 / 深石板灰（`#3E4A5C`）未完成连线的默认浅色主题，全项通过 WCAG 2.1 对比度门禁并在 PCL2 实机验收通过。
+- **全 11 章零维护悬浮战技章头（方案 B，`kubejs/assets/horizon/textures/gui/quests/*_header.png` + `config/ftbquests/quests/chapters/*.snbt`）**：
+  - 按 `00`（由此开始）、`T0–T5`、`R1`（原料提取与制备）、`D1–D3`（机械动力 / AE2 / MBD2 指南）为全部 11 个章节生成 `1152×192`（6:1，单张 `11–14 KB`）透明斜切战技悬浮章头，并按各章实际最上排任务节点顶缘保留 `>= 0.55` 格安全净距挂载（特别避让 T2 `y=-4` 上排节点至 `y=-5.8`）；
+  - 零坐标耦合设计，后续新增/重排任务无需重画整张底图；节点坐标锁定型全屏 HUD 底图作为待选冻结项登记至 `MC-UNK-004`。
+- **2 套客户端可选深色 `.zip` 伴生主题包（`resourcepacks/SilentHorizon_Dark_{Cyan,Volt}.zip`）**：
+  - 遵循 KubeJS 优先级字节码规律（`MC-ART-003`），打包为 `.zip` 资源包以可靠覆盖 `kubejs/assets/`，内置全 11 章对应深色章头与主题配置（轨道电光青 `133.4 KB` / 碳黑酸黄 `133.1 KB`），并经 PCL2 实机切换验证通过；
+  - 在 `.gitignore` 与 `.packwizignore` 的 `*.zip` 后追加 `!resourcepacks/SilentHorizon_Dark_*.zip` 白名单。
+- **研究资产与验证**：
+  - 新增 `docs/runbooks/ui_art_direction.md`（沉淀 `MC-ART-001` 宇航机能去说明书化、`MC-ART-002` 光学护眼与 8 套 WCAG 配色速查表、`MC-ART-003` FTB/KubeJS 字节码与 16×16 贴图校准），同步登记至 `AGENTS.md` 与 `docs/runbooks/hypotheses_and_unknowns.md`（`MC-UNK-004`）；
+  - 无头 `dev-server` 实跑通过（`Done (3.221s)!`，`Loaded 4 chapter groups, 11 chapters, 90 quests, 5 reward tables`，KubeJS `4/4 startup` + `15/15 server` 均 `0 errors`），17/17 文本文件 UTF-8 无 BOM + LF 校验全过；
+  - **注**：本次提交按协作隔离边界刻意暂未刷新 `index.toml`，待并行开发分支的 Paxi 暗色容器资源包与动态贴图一并收口后再统一执行 `packwiz refresh`。
+
 ## [未打标签 / dev 最新] - 2026-12-29
 
 ### 2026-12-29 · 美术 P0 收口：升级 17 张 16×16 工业像素贴图（4 物品 + 13 方块）与工业地基终端独立拆图

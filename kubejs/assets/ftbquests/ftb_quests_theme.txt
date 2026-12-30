@@ -1,0 +1,40 @@
+[*]
+background:          horizon:textures/gui/quests/theme_tile_light.png; tile_size=64
+extra_quest_shapes:  diamond, pentagon, hexagon, octagon, heart, gear
+selected_chapter_highlight_1: #70D42C36
+selected_chapter_highlight_2: #2CD42C36
+
+text_color:          #E8F0F8
+hover_text_color:    #FFFFFF
+disabled_text_color: #8E9CB0
+
+widget_border:     #334155
+widget_background: #D8161D28
+symbol_in:         #B21622
+symbol_out:        #3E4A5C
+
+button:                hollow_rectangle:{{widget_border}}
+panel:                 {{container_slot}}
+disabled_button:       hollow_rectangle:{{widget_border}}
+hover_button:          {{button}} + {{widget_background}}; padding=1
+context_menu:          hollow_rectangle:#38465C; round_edges + #F4161D28; padding=1
+scroll_bar_background: {{widget_background}}
+scroll_bar:            {{button}} + {{widget_background}}; padding=1
+container_slot:        {{button}}; padding=-1
+
+tasks_text_color:                   #6ADAFF
+rewards_text_color:                 #F2B644
+quest_view_background:              {{context_menu}}
+quest_view_border:                  #D42C36
+quest_view_title:                   #E8F0F8
+quest_completed_color:              #EB9E1B24
+quest_started_color:                #EB2563EB
+quest_not_started_color:            #EB1E2633
+quest_locked_color:                 #C84A5568
+dependency_line_completed_color:    #B21622
+dependency_line_uncompleted_color:  #3E4A5C
+dependency_line_requires_color:     #D42C36
+dependency_line_required_for_color: #1A56DB
+dependency_line_selected_speed:     1.5
+dependency_line_unselected_speed:   0.0
+dependency_line_thickness:          0.18

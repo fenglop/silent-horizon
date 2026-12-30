@@ -6,6 +6,17 @@
 	group: "0000000000000200"
 	icon: "horizon:deep_space_listening_array"
 	id: "0000000000005000"
+	images: [{
+		alpha: 255
+		corner: false
+		height: 1.5d
+		image: "horizon:textures/gui/quests/t3_header.png"
+		order: -1
+		rotation: 0.0d
+		width: 9.0d
+		x: -0.5d
+		y: -3.8d
+	}]
 	order_index: 3
 	quest_links: [ ]
 	quests: [

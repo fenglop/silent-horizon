@@ -35,6 +35,8 @@ config/oculus.properties
 # 导出压缩包与系统临时文件
 *.mrpack
 *.zip
+!resourcepacks/
+!resourcepacks/SilentHorizon_Dark_*.zip
 .DS_Store
 Thumbs.db
 config/worldedit/.archive-unpack/

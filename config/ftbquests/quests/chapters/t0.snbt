@@ -6,6 +6,17 @@
 	group: "0000000000000200"
 	icon: "horizon:salvaged_hull_plate"
 	id: "54004A438A54D4B3"
+	images: [{
+		alpha: 255
+		corner: false
+		height: 1.5d
+		image: "horizon:textures/gui/quests/t0_header.png"
+		order: -1
+		rotation: 0.0d
+		width: 9.0d
+		x: -3.0d
+		y: -3.8d
+	}]
 	order_index: 0
 	quest_links: [ ]
 	quests: [

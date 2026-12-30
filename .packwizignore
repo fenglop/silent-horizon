@@ -11,6 +11,8 @@ docs/
 **/.gitkeep
 *.mrpack
 *.zip
+!resourcepacks/
+!resourcepacks/SilentHorizon_Dark_*.zip
 kubejs/probe/
 kubejs/.probe/
 kubejs/exported/

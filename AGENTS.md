@@ -81,7 +81,8 @@
 | Create 6.0.8 机械蓝图 / 气密门 / 静态校验 | `docs/runbooks/create_blueprints.md` | 5 条字节码硬规则 + `create:train_door` + 校验器边界 |
 | Packwiz / FTB Quests / 战利品表 / 兼容与火星锁锇 | `docs/runbooks/packwiz_quests_worldgen.md` | `.packwizignore`、Edit Mode 防反写、方案 A 锁锇 |
 | 建筑起型工具链 / WorldEdit Junction / 5 视图 | `docs/runbooks/architecture_schematics.md` | 3 工具链边界、`allow-symbolic-links=true`、分层提示词 |
-| 标题与加载界面 UI（FancyMenu / Drippy） | `config/fancymenu/`、`config/drippyloadingscreen/options.txt`、`CHANGELOG.md` | `customizablemenus.txt` 须写完整 Java 类名、关 `parallax` 防锯齿、`/options.txt` 锚定；4 个本地 UI Mod 尚在本地未入 `.pw.toml` |
+| UI 与美术视觉规范 / FTB 换肤 / 16×16 像素校准 | `docs/runbooks/ui_art_direction.md` | 宇航机能平面主义排版铁律、60-30-10/WCAG 7 色板库、`ftb_quests_theme.txt` 契约 |
+| 标题与加载界面 UI（FancyMenu / Drippy） | `config/fancymenu/`、`config/drippyloadingscreen/options.txt`、`CHANGELOG.md` | `customizablemenus.txt` 须写完整 Java 类名、关 `parallax` 防锯齿、`/options.txt` 锚定；4 个 UI Mod 已入 Packwiz（`side = "client"`） |
 | 待验证假设与未拍板项汇总 | `docs/runbooks/hypotheses_and_unknowns.md` | `MC-HYP-*` 与 `MC-UNK-*` 统一追踪 |
 | 历史过程账与根因复盘（默认不读） | `docs/adr/` | 飞船体素粒度复盘、Create 蓝图耗时与额度账 |
 
@@ -102,7 +103,7 @@
 ```
 
 - `Status` 仅允许取值：`Verified` / `Needs-Reverify` / `Deprecated`。
-- `<DOMAIN>` 约定：`MBD2`、`CUTSCENE`、`CREATE`、`PACK`、`ARCH`、`HYP`、`UNK`。
+- `<DOMAIN>` 约定：`MBD2`、`CUTSCENE`、`CREATE`、`PACK`、`ARCH`、`ART`、`HYP`、`UNK`。
 - 局部更新优先只改目标条目字段与正文，并同步更新该条的 `LastVerified`，避免重写整份 Runbook。
 
 ---
