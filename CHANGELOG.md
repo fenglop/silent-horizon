@@ -6,6 +6,17 @@
 
 ## [未打标签 / dev 最新] - 2026-12-30
 
+### 2026-12-30 · 方案 A 零 Mod 深空航天 UI 12 件套（Paxi）+ 7 件核心物品原生动态贴图 + Packwiz 索引总收口
+- **零新增 Mod 深空航天原版 UI 12 件套（`config/paxi/resourcepacks/silent_horizon_polish/` + `config/paxi/resourcepack_load_order.json`）**：
+  - 经 `Paxi 4.0` 字节码校验后采用未打包目录形式内置（`pack_format: 15`，Git/Packwiz 友好、强制顶层加载），配色严格对齐 `docs/runbooks/ui_art_direction.md`（枪灰机身 `#262D38` + 内陷格 `#1D242E` + 克制青色高光 `#38B2D6`/`#22607A` + 铭牌条 `#9AA6B6` 承托原版硬编码 `#404040` 深色标题文字，铁砧改名箱子同样零发黑）；
+  - 覆盖 11 个高频容器（`inventory`、`generic_54`、`crafting_table`、`furnace`、`blast_furnace`、`smoker`、`anvil`、`stonecutter`、`smithing`、`hopper`、`dispenser`）与 `widgets.png`（暗色快捷栏、陶瓷白 + 青色准星选中框、左右副手槽精确对齐原版 UV、宇航风格统一按钮三态）。
+- **7 件核心枢纽物品原生 `.png.mcmeta` 动态贴图（`kubejs/assets/horizon/textures/item/`）**：
+  - 将 `monolith_fragment`、`anomaly_signal_data`、`t3_aerospace_core`、`t1_mechanical_core`、`t1_signal_decoded_core`、`t2_logic_core`、`orbital_spectrum_key` 升级为 `16×256`（16 帧）原生动态图集 + `.png.mcmeta`（帧 0 静息停顿 + 呼吸发光/斜扫流光/LED 指示灯，不干扰观感且与 `Paxi` 零加载顺序冲突）。
+- **验收与 Packwiz 索引统一收口**：
+  - 客户端 PCL2 实机验收通过（容器可读性、快捷栏与副手槽、7 件核心物品流光动画均无异常）；
+  - 全部 9 份 JSON/mcmeta 文本文件通过 UTF-8 无 BOM + LF 校验，12 张 UI 贴图（`256×256 RGBA`）与 7 张动态贴图（`16×256 RGBA`）规格校验全绿；
+  - 统一执行 `packwiz refresh`，将本批 Paxi 深空 UI / 动态贴图与上一笔 `art(p1)`（FTB Quests 主题、11 章悬浮章头、2 套可选深色 `.zip` 伴生包）一次性同步至 `index.toml`。
+
 ### 2026-12-30 · 美术 P1 收口：FTB Quests 宇航机能全局主题 + 全 11 章悬浮战技章头 + 双深色伴生资源包 + 美术 Runbook
 - **宇航机能平面主义全局默认主题（`kubejs/assets/ftbquests/ftb_quests_theme.txt`、`theme_tile_light.png`）**：
   - 落地陶瓷浅灰（`#CBD3DD`）网格底板 + 深炭（`#161D28`）侧边栏/详情弹窗 + 猩红（`#B21622`）已完成连线 / 深石板灰（`#3E4A5C`）未完成连线的默认浅色主题，全项通过 WCAG 2.1 对比度门禁并在 PCL2 实机验收通过。

@@ -238,47 +238,47 @@ hash = "62b6a1db13896edcc556369d4ec863dd02e4e0ff5a6e829b7211b220db1b264e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/guide_protocol.snbt"
-hash = "9e25002574ae1b60a1367fdff1bd29c0ac75931cbef271c24975c7c377c843ed"
+hash = "8e2faea63f356af2597de909abfa48eeeb5c6cefc036c98950bebc40a1b57252"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/res_materials.snbt"
-hash = "6f85e8b4c14d336650a9c5281a45998437bb2c5ab03198eaffd5c3169fa30c99"
+hash = "c6f319eb762841e61d867d68c5bfcca96686409ffea55c852635fc0e2fec7455"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t0.snbt"
-hash = "4b0f5105dbca79b3f56af60867a253ce2031bb946fcef85945f62fdb70f204b0"
+hash = "70f4014a5bcd4423fc4f7e156656e0c051e19e1e6a100448414fca94a258f057"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t1_steam_signal.snbt"
-hash = "ba51ee671c099c72f534cc58441167dc81e4c8392a0943be6cae34c26bc10768"
+hash = "75aea027edf0b62573e0f1e19be3e35f9f4bb9ad3161227a635ede8705aa8279"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t2_electric_info.snbt"
-hash = "847864cbe6c23f80d6a951df93a8ac7d787ec8d63ae250b9981114bf6c834b30"
+hash = "2282ceea5c33e61c1f36e78dbd3ae073efb69b17ce338dd1897e0c153b5b5250"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t3_space_megastructure.snbt"
-hash = "6b6ca4bb5ffecc41fcf0a00487934654184f72e49028c495450b7f8c3c0649cc"
+hash = "42dc652fa9e06b2e1ff2d55f7ea6f0326ee35a1a71d2cfc163cc7778ef9fcf3c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t4_highenergy_quantum.snbt"
-hash = "ff2159555a2a6a9eb277e43e6a94795742046aeb902efed86041876d9bd8d902"
+hash = "c890836107623afd0b7a88097fa3a416e98e2e71bb594a69cb091cfbc0af5eff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/t5_endgame_horizon.snbt"
-hash = "f097046914a89fdacae149f73ac7a9950563981c094de07260cf1bede226df8f"
+hash = "113b72f2cab52c93cfd70f6c12faf703c446872094bb3a91b39de122578e664e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tips_ae2.snbt"
-hash = "7de2adfb3065fadf5e5eefb5a89564aa2231ae68c3967b04766d5f775873ec4c"
+hash = "ce9dc51933b07796fe66a881a5e774ccd11f292f48cfe4999a1c93b0914b0a6e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tips_create.snbt"
-hash = "4bccf4299e1314de825088f6faf31018f7a20c18cd4ca655aa029d81a8f48dfe"
+hash = "b3a84596a938d76bc01d048120ea9ac464994e40c75fcc67e57eb8a389e9e81f"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/tips_mbd2.snbt"
-hash = "aebe1d5292999a2b1fe4e2495387fe9054dd6ab5bedf2802c1c52d43837937a1"
+hash = "4a2d51631cfead13e4f10eb305ed10e3b8257fc0e61b4c373593c787fd2505dc"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -402,7 +402,59 @@ hash = "d0aaf3172f34275479f0669aa5b0a94b85788ae638f3062b948ec49d31c38293"
 
 [[files]]
 file = "config/paxi/resourcepack_load_order.json"
-hash = "d0aaf3172f34275479f0669aa5b0a94b85788ae638f3062b948ec49d31c38293"
+hash = "5e175b2974d378e32bb980c5d56be647b5ba6ae107431d062ef69ee8ee8a577c"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/anvil.png"
+hash = "e00a13560ea7803da9659e345cce3442ad75eb62f5c1acdcd6e4399244e9b5ec"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/blast_furnace.png"
+hash = "e96682ce5e1403d12aa0be3d54c20310140ffae59d42f9cc830c834386a3aa31"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/crafting_table.png"
+hash = "f779ed88b35162d8e80c139401b41faa41d91121e0d8df25baac5066f60d0d79"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/dispenser.png"
+hash = "66975de6b3920d8ac23a112792078385c4c239064acf116ed8439a0dbbc09e9e"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/furnace.png"
+hash = "e96682ce5e1403d12aa0be3d54c20310140ffae59d42f9cc830c834386a3aa31"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/generic_54.png"
+hash = "1c8c2032a8bb828fc9984c85a89d72854182757ea7a5981f130137ce08e5f953"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/hopper.png"
+hash = "3306cf8bd3d8cf4db8fc51bdd9c0a557129237689dacb4a1e0dcaca6a59e601f"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/inventory.png"
+hash = "f58c145ad4569ef40eee837f2b99dd25bde8c9bf3582f96dd9677edd929dca6a"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/smithing.png"
+hash = "024ec66fab5628ffa5d4e7c0da6c47d529391cd8f13cb20f04149206f9e504bd"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/smoker.png"
+hash = "e96682ce5e1403d12aa0be3d54c20310140ffae59d42f9cc830c834386a3aa31"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/container/stonecutter.png"
+hash = "a273e919cb0fa301ede6ebbb3e32e81647dc361b45b35a4dc60097e0ec2c3df8"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/assets/minecraft/textures/gui/widgets.png"
+hash = "097d561a99b84d8f52af458f5bfd92c7fe562de8764de5bf98f6fa70a97a4c31"
+
+[[files]]
+file = "config/paxi/resourcepacks/silent_horizon_polish/pack.mcmeta"
+hash = "d1f83593621050e40e7019357b9a7e2608dbb2bc0ec8a5344dc5f967f27f62e4"
 
 [[files]]
 file = "config/polymorph-integrations.toml"
@@ -537,6 +589,10 @@ file = "kubejs/assets/ad_astra/planet_renderers/earth_orbit.json"
 hash = "9c6557965fdffe9bd945b45a48dfe28b5d5910d34eadbf0e076832d5ad214d4d"
 
 [[files]]
+file = "kubejs/assets/ftbquests/ftb_quests_theme.txt"
+hash = "ac328cba31f6eeab76eb05c74571c05cab5ae80134792f6362cdcd45233683d0"
+
+[[files]]
 file = "kubejs/assets/ftbultimine/lang/zh_cn.json"
 hash = "f2a8a5e298ffff89f9f26a869865591b9c2759a954ea8ec06eeb93392aac4512"
 
@@ -657,8 +713,60 @@ file = "kubejs/assets/horizon/textures/environment/deep_space_nebula.png"
 hash = "73b37ac085ae821ae9ffe39e2b4caa2c309f78828dac3422b2184b55e2d863d6"
 
 [[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/guide_header.png"
+hash = "31aacc2e342b58d72fef1221991854ac179d6f636108d0350d98a169de05a413"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/res_header.png"
+hash = "0439e590a0a3a78296892e550ee800ee22606e9cf4063bc4237fa5b6c9826755"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t0_header.png"
+hash = "47a07ad4374d8463010204dcbf663857430fdff9cb71e345dd58ebdabdf1234d"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t1_header.png"
+hash = "8649cda9fc141197c580ed27d8cc2a91d96798c5d2e5142f6247114935c2a8f0"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t2_header.png"
+hash = "7733baf916accdacfc1c7f4ed60f99e4db33e3105af5851b4f59c362cb8f7735"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t3_header.png"
+hash = "7100af517c09a13e8d150711051d3d0a24b1d0624cad75bfe90c79acfeb9e6a9"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t4_header.png"
+hash = "c9e744ef51ed33a524e4d1a85de3f566b8bff0d29ce9763c4ede1e71ae16e11d"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/t5_header.png"
+hash = "6a55cd92b4c387abbaf4366dc46cabd72158c8d2bd9d6c33850efe434aefdbdb"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/theme_tile_light.png"
+hash = "a3ff0841af1ae49177c7cccb63922e6d37a5fcc9e3868ac882e517ab095d1b0b"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/tips_ae2_header.png"
+hash = "87fcec4434cc8a520e860a0ed183ecf9261c52d72f2fc79f849a234d0bc70dd0"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/tips_create_header.png"
+hash = "67bb09b9b21de48d4fcc1c3ffe3cda26f031b17855697e9dcf6347b4d2dd90e4"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/gui/quests/tips_mbd2_header.png"
+hash = "5dab841ed988e71d7c89a235aacba60beb380e6e37156f47d9f686fb21280f06"
+
+[[files]]
 file = "kubejs/assets/horizon/textures/item/anomaly_signal_data.png"
-hash = "52e7a1b32229e292498aab4deabf0422a2870e4aa7ff62dbac080873b443d28d"
+hash = "8cd3090a77f2c7722115b9ed4fe95b0125216caff57f7245119bc4d6edd9a0ca"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/anomaly_signal_data.png.mcmeta"
+hash = "7fdf8a1032015009cff9e7e389de90c37317335087abc6ec3da666f27835b899"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/antimatter_containment_cell.png"
@@ -734,11 +842,19 @@ hash = "13b9c9876a7dc7e595fe81d1ee8a615c63e2a6e5096e1f1999e0a22b4d5c0173"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/monolith_fragment.png"
-hash = "e75e44a5d1a071ce7dcf62ccac897419749367601ce052d70caafc80bc1b1a05"
+hash = "43c531f3fe5e7df163b8e296431f416da95451b618cc4c1218f8a1354558dc41"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/monolith_fragment.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/orbital_spectrum_key.png"
-hash = "d0494c91dd0ea80c1fa0f235959ee778d7a13378104bc99136e06ffe7f79acf8"
+hash = "34425623f9b20392c00eb30463fc141802432ea5685ef3183dbeddb5e3a0bdc4"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/orbital_spectrum_key.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/salvaged_hull_plate.png"
@@ -750,19 +866,35 @@ hash = "a837e280746d6ab768945fc36e1a3c9c8b979d4618d18a7dca622d555d1c9bd8"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t1_mechanical_core.png"
-hash = "5cec4f305005e143ae58aefc33fb4c91ed295489ae0d49cddf3d68b733e9f351"
+hash = "892fee159e8a5f0840d4df19785f625433c69edd13df816e5fc605e0eca033cf"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t1_mechanical_core.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t1_signal_decoded_core.png"
-hash = "70b6b94c481950828ec05a2907de6112766104fc60b9d46cf736624e83322667"
+hash = "eaffc498644b8b6aa7503d988342a7eec38d01d8d7e0043967823d72d5a04d88"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t1_signal_decoded_core.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t2_logic_core.png"
-hash = "07f9d4a4cbe6565ea1b9cc2eef1a071009528d4f1ab87ed75bbe1b200cb1b083"
+hash = "f5e1fc91766c1ee8a7c3741fe1abc316a8ac42c61dd2dceab36cd2263639d114"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t2_logic_core.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t3_aerospace_core.png"
-hash = "5e6cc928f6a72e924fe6078681c4425c8abd5abfcbf08351954cc33ca13dadae"
+hash = "f375b0ca2f0ac446e50cbb5ebd0118dd90db0cf8f5b66c3924d6617414e925f9"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/t3_aerospace_core.png.mcmeta"
+hash = "3fa9f23d9f6ee5819160b44c8fe7759045903f88ed51a3f16f44c123935b57c2"
 
 [[files]]
 file = "kubejs/assets/horizon/textures/item/t4_singularity_core.png"
@@ -1408,6 +1540,14 @@ metafile = true
 file = "mods/yungs-api.pw.toml"
 hash = "152c6732da180e958fb29f492bae2e468d4dfd423ce4d3d0d31ef31c2eec6c61"
 metafile = true
+
+[[files]]
+file = "resourcepacks/SilentHorizon_Dark_Cyan.zip"
+hash = "87408a3b7418a3ba1fff3b9d7f7fde1a37e7179bb9ab3057edf4d95dd5e09d8a"
+
+[[files]]
+file = "resourcepacks/SilentHorizon_Dark_Volt.zip"
+hash = "24cafacd7b14f8f6bf1fd5844f427c65f5c0850993cc909df7f3ece611f4531a"
 
 [[files]]
 file = "schematics/sh_listening_array_full.nbt"
