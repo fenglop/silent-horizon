@@ -123,3 +123,18 @@
    - 通过 `event.remove({ id: ... })` + `event.custom({ type: 'ad_astra:nasa_workbench', ... })` 仅将索引 `0` 替换为 `horizon:t3_aerospace_core`，保持其余 13 槽原汁原味与 EMI 完整反查。
 3. **Create 6.0.8 官方蓝图随包分发路径（`CreatePaths` 字节码确认）**：
    - `CreatePaths.SCHEMATICS_DIR = GAME_DIR.resolve("schematics")`；将纯生存 `.nbt` 放入仓库根目录 `schematics/` 并在 `.gitignore` 中仅精确放行官方蓝图（如 `!schematics/sh_listening_array_*.nbt`，继续屏蔽 `schematics/*` 下个人临时文件与 `uploaded/`），即可随 Packwiz `.mrpack` 自动下发至玩家 Create 蓝图桌。
+
+---
+
+## 10. KubeJS Rhino `Math.PI` 陷阱与 0 新 Mod `DisplayEntity` 空间裂隙演出规范（2026-12-30 新增）
+
+`[ID: MC-CUTSCENE-010 | Status: Verified | Baseline: MC 1.20.1 + Forge 47.4.29 + KubeJS 2001.6.5-build.26 | LastVerified: 2026-12-30]`
+
+1. **KubeJS 2001.6.5 Rhino `Math.PI === undefined` 与实体朝向读取避坑（实测铁证）**：
+   - 无头服与客户端实测均证实：KubeJS 2001.6.5 的 Rhino 环境中 `Math.sin` / `Math.cos` / `Math.floor` 可用，**但 `Math.PI === undefined`**；同时 `player.yRot` 为方法对象而非数字，直接 `Number(player.yRot)` 或 `yaw * Math.PI / 180` 会静默变成 `NaN` 导致坐标指令全部静默失效。
+   - **标准写法**：凡涉弧度与三角函数，一律用 KubeJS 内置全局绑定 `var JMath = (typeof JavaMath !== 'undefined') ? JavaMath : Math` + 显式常量 `var PI = 3.141592653589793`；读朝向用 `player.getYRot()`（依次兜底 `getYHeadRot()` / `getLookAngle()` / `player.facing`）；读世界坐标用 `ctx.source.getPosition()` / `ent.position()` / `ent.getX/Y/Z()` 并强制 `isFinite` 校验。
+2. **0 新 Mod 空间裂隙传送门演出契约（`13_horizon_rift_vfx.js` + `11_horizon_rift_event.js`）**：
+   - **免重启热重载与 Oculus 免疫**：通过 `kubejs/assets/minecraft/models/item/structure_void.json` 的 `CustomModelData`（`90101` 外裂隙面 / `90102` 前置视差旋涡 / `90103` 贴地法阵）绑定双面零厚度 `shade: false` 平面模型与严格二值 alpha（`0/255`）`64×512`（8 帧）`.png.mcmeta` 动态贴图——`F3 + T` 即可热重载、不污染 JEI/EMI、在 Oculus 光影下无半透明深度穿帮。
+   - **平滑插值与四元数自转**：每次更新 `item_display` / `block_display` 的 `transformation` 必须同帧写入 `start_interpolation: 0` 与 `interpolation_duration`；持续自转步进严格 `< 180°`（实装 `110° / 20t`）防四元数 SLERP 反转；贴地法阵旋转四元数为 `q = q_x(90°) * q_z(phi)`。
+   - **破门突入与零残留清理**：主事件在玩家前方左右 `±24°`（`8.5` 格）自动贴地展开两道面向玩家的传送门，怪物按 `10 ticks` 间隔带 `Motion` 前冲动量与 `Rotation` 逐只跃出门框并同步触发门面 `1.18×` 膨胀与 `sonic_boom`；所有展示实体均打标 `horizon_rift_vfx`，胜利/安稳度日/阵亡/清理全部经异步坍缩队列 `kill` 归零。
+   - **无头服自检区块避坑**：`forceload add` 刚加载的远端区块同 tick 尚未进入实体可索引态，导致 `@e[tag=...]` 返回 `0`；自检 `DisplayEntity` 的召唤、插值与清理须在服务端启动即常驻的主世界出生点区块 `(0, 120, 0)` 执行。

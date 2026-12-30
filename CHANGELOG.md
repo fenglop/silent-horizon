@@ -6,6 +6,16 @@
 
 ## [未打标签 / dev 最新] - 2026-12-30
 
+### 2026-12-30 · 空间裂隙事件「双深渊传送门撕裂 + 侵蚀体逐只破门而出」0 新 Mod VFX 演出升级
+- **0 新 Mod 原生 `DisplayEntity` 空间裂隙特效引擎（`kubejs/server_scripts/13_horizon_rift_vfx.js`）**：
+  - 复用 `minecraft:structure_void` + `CustomModelData`（`90101–90103`，`kubejs/assets/minecraft/models/item/structure_void.json`）绑定 3 套双面零厚度自发光（`shade: false`）模型与严格二值 alpha（`0/255`）`64×512` 8 帧 `.png.mcmeta` 动态贴图（深渊暗红 × 猩红裂纹：`rift_tear_outer`、`rift_vortex_inner`、`rift_halo_ring`，总计仅 `18.1 KB`），免疫 Oculus 光影半透明深度穿帮且不污染 JEI/EMI；
+  - 基于 MC 1.20.1 客户端插值（`start_interpolation` + `interpolation_duration`）与四元数自转实现四阶段演出（猩红刀锋细缝 → 3 秒向左右暴力撕裂撑开 + 6 枚黑曜石空间碎块崩离翻滚 + 贴地猩红法阵 + 沿门框椭圆精准采样 `dust_color_transition` 渐变粒子 → 破门脉冲 → 1.1 秒坍缩闭合与零实体残留）；内置 `/horizon_rift_vfx preview | clear | selftest`。
+- **接入「我找到你了」空间裂隙主事件（`kubejs/server_scripts/11_horizon_rift_event.js`）**：
+  - 触发时自动在玩家正前方左右 `±24°`（`8.5` 格）贴地展开两道正面朝向玩家的猩红细缝；选「安稳度日」即刻丝滑坍缩闭合；选「迎战裂隙」3 秒同步撕裂成双门后，6 只精英小队（左门 3 只 Spore 变异体 / 右门 3 只 TaCZ 持枪突击兵）隔 `0.5s` 交替从门心附带前冲 `Motion` 跃出门框并同步触发门面 `1.18×` 膨胀与 `sonic_boom` 冲击波；全歼/阵亡/清理自动坍缩零残留。
+- **排坑沉淀与验收**：
+  - 在 `docs/runbooks/cutscenes_kubejs.md` 新增 **`MC-CUTSCENE-010`**，固化 KubeJS 2001.6.5 Rhino 下 `Math.PI === undefined` 与 `player.yRot` 方法对象坑（改用 `JavaMath` + 显式 `PI` + `getYRot()`）以及 `DisplayEntity` 零残留演出契约；
+  - 无头 `dev-server` 双自检全绿（`16/16` 脚本 `0 errors`，`HORIZON-VFX:SELFTEST PASS=true`、`HORIZON-RIFT:SELFTEST PASS=true`），PCL2 客户端含光影完整触发与破门出怪实机验收通过；清理运行期 CRLF 配置噪音并执行 `packwiz refresh` 同步 `index.toml`。
+
 ### 2026-12-30 · 方案 A 零 Mod 深空航天 UI 12 件套（Paxi）+ 7 件核心物品原生动态贴图 + Packwiz 索引总收口
 - **零新增 Mod 深空航天原版 UI 12 件套（`config/paxi/resourcepacks/silent_horizon_polish/` + `config/paxi/resourcepack_load_order.json`）**：
   - 经 `Paxi 4.0` 字节码校验后采用未打包目录形式内置（`pack_format: 15`，Git/Packwiz 友好、强制顶层加载），配色严格对齐 `docs/runbooks/ui_art_direction.md`（枪灰机身 `#262D38` + 内陷格 `#1D242E` + 克制青色高光 `#38B2D6`/`#22607A` + 铭牌条 `#9AA6B6` 承托原版硬编码 `#404040` 深色标题文字，铁砧改名箱子同样零发黑）；

@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/structure_void"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 90101
+      },
+      "model": "horizon:item/rift_tear_outer"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 90102
+      },
+      "model": "horizon:item/rift_vortex_inner"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 90103
+      },
+      "model": "horizon:item/rift_halo_ring"
+    }
+  ]
+}

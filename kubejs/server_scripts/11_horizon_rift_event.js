@@ -42,9 +42,26 @@
   }
 
   var tickCounter = 0
-  var activeRift = null // { state: 'choosing'|'opening'|'fighting', dim, ownerName, cx, cy, cz, spots: [{x,y,z}], stateEndTick, totalMobs, mobUuids: [], lastSec }
+  var activeRift = null // { state: 'choosing'|'opening'|'spawning'|'fighting', dim, ownerName, cx, cy, cz, spots, portals, stateStartTick, stateEndTick, spawnQueue, spawnIndex, spawnedCount, nextSpawnTick, totalMobs, lastSec }
   var silenceLocks = {} // playerName -> { endTick, lastSec }
   var lastDataCounts = {} // playerName -> int
+
+  function getVfx() {
+    return (typeof global !== 'undefined' && global.HorizonRiftVfx) ? global.HorizonRiftVfx : null
+  }
+
+  function collapseActivePortals(server, immediate) {
+    if (!activeRift || !activeRift.portals || activeRift.portals.length === 0) return
+    var vfx = getVfx()
+    if (vfx) {
+      for (var i = 0; i < activeRift.portals.length; i++) {
+        var pid = activeRift.portals[i].id
+        if (immediate) vfx.destroyPortal(server, pid)
+        else vfx.beginCollapse(server, pid)
+      }
+    }
+    activeRift.portals = []
+  }
 
   function formatErr(err) {
     try {
@@ -204,55 +221,95 @@
     ]
   }
 
-  // 刷出 6 只混合精英小队（3 只 Spore 变异体 + 3 只手持 TaCZ 突击步枪的远程单位）
-  function spawnRiftSquad(server, dimId, spots) {
+  // 构造 6 只混合精英小队（3 只 Spore 变异体 + 3 只手持 TaCZ 突击步枪的远程单位，左右两道传送门交替突入）
+  function buildRiftSquad(spots) {
     var s0 = spots[0]
-    var s1 = spots[1]
-    var squad = [
-      // 3 只 Spore 亚空间异形近战精英
+    var s1 = spots[1] || spots[0]
+    return [
+      // 0: 左前门 - Spore 重甲骑士率先破门冲锋
       {
         type: 'spore:knight',
         spot: s0,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"亚空间重甲骑士","color":"dark_red","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
+        portalIdx: 0,
+        playGrowl: true,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"亚空间重甲骑士","color":"dark_red","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
       },
+      // 1: 右前门 - 持 M4A1 裂隙突击射手掩护踏出
+      {
+        type: 'minecraft:pillager',
+        spot: s1,
+        portalIdx: 1,
+        playGrowl: false,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙突击射手","color":"gold","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}},{}],HandDropChances:[0.08f,0.0f],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
+      },
+      // 2: 左前门 - Spore 裂隙撕裂者高速突进
       {
         type: 'spore:slasher',
-        spot: s1,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙撕裂者","color":"red","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:1b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
+        spot: s0,
+        portalIdx: 0,
+        playGrowl: false,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙撕裂者","color":"red","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:1b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
       },
+      // 3: 右前门 - 持 MP5A5 火力压制手踏出
+      {
+        type: 'minecraft:pillager',
+        spot: s1,
+        portalIdx: 1,
+        playGrowl: false,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙火力压制手","color":"gold","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:hk_mp5a5",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}},{}],HandDropChances:[0.08f,0.0f],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
+      },
+      // 4: 左前门 - Spore 维隙潜行猎手破门而出
       {
         type: 'spore:stalker',
         spot: s0,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"维隙潜行猎手","color":"dark_purple","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
+        portalIdx: 0,
+        playGrowl: false,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"维隙潜行猎手","color":"dark_purple","bold":true}\',ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
       },
-      // 3 只手持 TaCZ 步枪的远程压制单位（Mobs Use Gun TACZ 原生接管开火 AI）
-      {
-        type: 'minecraft:pillager',
-        spot: s1,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙突击射手","color":"gold","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:m4a1",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}},{}],HandDropChances:[0.08f,0.0f],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
-      },
-      {
-        type: 'minecraft:pillager',
-        spot: s0,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"裂隙火力压制手","color":"gold","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:hk_mp5a5",GunFireMode:"AUTO",GunCurrentAmmoCount:30,HasBulletInBarrel:1b}},{}],HandDropChances:[0.08f,0.0f],ArmorItems:[{id:"minecraft:iron_boots",Count:1b},{id:"minecraft:iron_leggings",Count:1b},{id:"minecraft:iron_chestplate",Count:1b},{id:"minecraft:iron_helmet",Count:1b}],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
-      },
+      // 5: 右前门 - 持 FN FAL 压轴重火力观测手登场
       {
         type: 'minecraft:wither_skeleton',
         spot: s1,
-        nbt: '{Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"亚空间重火力观测手","color":"dark_red","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:fn_fal",GunFireMode:"SEMI",GunCurrentAmmoCount:20,HasBulletInBarrel:1b}},{}],HandDropChances:[0.12f,0.0f],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]}'
+        portalIdx: 1,
+        playGrowl: true,
+        nbtBody: 'Tags:["' + RIFT_TAG + '"],PersistenceRequired:1b,CustomName:\'{"text":"亚空间重火力观测手","color":"dark_red","bold":true}\',HandItems:[{id:"tacz:modern_kinetic_gun",Count:1b,tag:{GunId:"tacz:fn_fal",GunFireMode:"SEMI",GunCurrentAmmoCount:20,HasBulletInBarrel:1b}},{}],HandDropChances:[0.12f,0.0f],ActiveEffects:[{Id:13b,Amplifier:0b,Duration:12000,ShowParticles:0b}]'
       }
     ]
+  }
 
+  // 从指定传送门内部伴随前冲动量 + 门面膨胀冲击波“破门而出”刷出单只侵蚀体
+  function spawnOneRiftMob(server, dimId, entry, portal) {
+    var sx, sy, sz, nbt
+    if (portal && portal.anchor) {
+      var a = portal.anchor
+      sx = (a.x + a.nx * 0.45).toFixed(2)
+      sy = (a.y + 0.25).toFixed(2)
+      sz = (a.z + a.nz * 0.45).toFixed(2)
+      var mx = (a.nx * 0.44).toFixed(3)
+      var mz = (a.nz * 0.44).toFixed(3)
+      var yawF = Number(a.yaw || 0).toFixed(1)
+      nbt = '{Motion:[' + mx + 'd,0.22d,' + mz + 'd],Rotation:[' + yawF + 'f,0.0f],' + entry.nbtBody + '}'
+      var vfx = getVfx()
+      if (vfx) vfx.pulseBreach(server, portal.id, Boolean(entry.playGrowl))
+    } else {
+      sx = entry.spot.x
+      sy = entry.spot.y + 1
+      sz = entry.spot.z
+      nbt = '{' + entry.nbtBody + '}'
+    }
+    return runSilent(
+      server,
+      'execute in ' + dimId + ' run summon ' + entry.type + ' ' + sx + ' ' + sy + ' ' + sz + ' ' + nbt,
+      true
+    ) > 0
+  }
+
+  // 无头自检或降级兜底：一次性召唤全部 6 只
+  function spawnRiftSquad(server, dimId, spots) {
+    var squad = buildRiftSquad(spots)
     var spawned = 0
     for (var i = 0; i < squad.length; i++) {
-      var m = squad[i]
-      var ok = runSilent(
-        server,
-        'execute in ' + dimId + ' run summon ' + m.type + ' ' +
-        m.spot.x + ' ' + (m.spot.y + 1) + ' ' + m.spot.z + ' ' + m.nbt,
-        true
-      )
-      if (ok > 0) spawned++
+      if (spawnOneRiftMob(server, dimId, squad[i], null)) spawned++
     }
     return spawned
   }
@@ -277,11 +334,12 @@
     }
   }
 
-  function triggerRiftEvent(server, player, force) {
+  function triggerRiftEvent(server, player, force, source) {
     var st = getStore(server)
     if (activeRift && !force) return false
     if (activeRift) {
       clearRiftMobs(server, activeRift.dim)
+      collapseActivePortals(server, true)
       activeRift = null
     }
     if (!force && st.getBoolean('first_triggered')) return false
@@ -292,6 +350,21 @@
     var cy = player ? Math.floor(player.y) : 80
     var cz = player ? Math.floor(player.z) : 0
     var spots = findNearbySpawnSpots(cx, cy, cz)
+    var portals = []
+
+    // 真实玩家在场时：在正前方左右 ±24°、8.5 格处立起两道面对玩家的猩红空间细缝
+    var vfx = getVfx()
+    if (player && vfx) {
+      vfx.clearAll(server)
+      var anchorL = vfx.findAnchorAtAngle(player, 8.5, -24.0, source)
+      var anchorR = vfx.findAnchorAtAngle(player, 8.5, 24.0, source)
+      var pL = vfx.spawnPortal(server, anchorL)
+      var pR = vfx.spawnPortal(server, anchorR)
+      vfx.setPortalStage(server, pL.id, 'slit')
+      vfx.setPortalStage(server, pR.id, 'slit')
+      spots = [anchorL, anchorR]
+      portals = [pL, pR]
+    }
 
     activeRift = {
       state: 'choosing',
@@ -301,8 +374,13 @@
       cy: cy,
       cz: cz,
       spots: spots,
+      portals: portals,
       stateStartTick: tickCounter,
       stateEndTick: tickCounter + CHOICE_WINDOW_TICKS,
+      spawnQueue: [],
+      spawnIndex: 0,
+      spawnedCount: 0,
+      nextSpawnTick: 0,
       totalMobs: 6,
       lastSec: -1
     }
@@ -350,11 +428,11 @@
     var dimId = activeRift.dim
     if (choice === 'quiet') {
       setPacified(server, true)
+      collapseActivePortals(server, false)
       if (player) {
         var pName = getPlayerName(player)
         runSilent(server, 'gamestage add ' + pName + ' sh_rift_pacified', false)
-        runSilent(server, 'execute in ' + dimId + ' run playsound minecraft:block.beacon.deactivate master ' + pName + ' ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 1.0 0.7', false)
-        player.tell(Text.of('§e[HORIZON-RIFT] 已启动紧急静默屏蔽，空间裂隙强制闭合。'))
+        player.tell(Text.of('§e[HORIZON-RIFT] 已启动紧急静默屏蔽，空间裂隙强制坍缩闭合。'))
         player.tell(Text.of('§c[双重惩罚生效] ① T3 火星航线校准核心消耗 +1（需 5 份数据包）；② 每次监听解算附加 +10s 静默降频缓冲！'))
         player.tell(Text.of('§7（后期装备成型后，可随时输入 §f/horizon_rift challenge§7 主动重开裂隙，打赢即可解除全部惩罚）'))
       }
@@ -368,8 +446,9 @@
       activeRift.stateEndTick = tickCounter + TEAR_OPEN_TICKS
       if (player) {
         var fn = getPlayerName(player)
-        runSilent(server, 'execute in ' + dimId + ' run playsound minecraft:entity.warden.sonic_boom master ' + fn + ' ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 0.9 0.75', false)
-        player.tell(Text.of('§4§l[HORIZON-RIFT] 空间裂隙正在被强行扒开！3 秒后侵蚀体突入——准备迎战！'))
+        runSilent(server, 'execute in ' + dimId + ' run playsound minecraft:entity.warden.sonic_boom master ' + fn + ' ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 0.85 0.72', false)
+        runSilent(server, 'execute in ' + dimId + ' run playsound minecraft:block.glass.break master ' + fn + ' ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 1.0 0.45', false)
+        player.tell(Text.of('§4§l[HORIZON-RIFT] 两道深渊空间裂隙正在强行撕裂成传送门！3 秒后侵蚀体逐只破门而出——准备迎战！'))
       }
       return true
     }
@@ -381,6 +460,7 @@
     var dimId = activeRift.dim
     var owner = activeRift.ownerName
     var wasPacified = Boolean(global.HORIZON_RIFT_PACIFIED)
+    collapseActivePortals(server, false)
     setPacified(server, false)
     activeRift = null
 
@@ -408,11 +488,12 @@
   // 玩家战死兜底：自动清场防堵复活点鞭尸，并转入双重惩罚
   EntityEvents.death('minecraft:player', event => {
     try {
-      if (!activeRift || activeRift.state !== 'fighting') return
+      if (!activeRift || (activeRift.state !== 'fighting' && activeRift.state !== 'spawning')) return
       var deadName = getPlayerName(event.entity)
       if (deadName && deadName === activeRift.ownerName) {
         var srv = event.entity.server
         clearRiftMobs(srv, activeRift.dim)
+        collapseActivePortals(srv, false)
         setPacified(srv, true)
         activeRift = null
         event.entity.tell(Text.of('§c[HORIZON-RIFT] 你已在裂隙突袭中阵亡——为防堵门已强制闭合裂隙，并自动转入「安稳度日」双重惩罚（后续可输入 /horizon_rift challenge 再次挑战洗白）。'))
@@ -432,9 +513,18 @@
 
     // 1) 活跃空间裂隙状态机
     if (activeRift) {
+      var vfx = getVfx()
+      var hasPortals = Boolean(vfx && activeRift.portals && activeRift.portals.length > 0)
+
       if (activeRift.state === 'choosing') {
-        if (tickCounter % 10 === 0) {
-          drawRiftParticles(server, activeRift.dim, activeRift.spots, 0.12)
+        if (tickCounter % 8 === 0) {
+          if (hasPortals) {
+            for (var pi = 0; pi < activeRift.portals.length; pi++) {
+              vfx.emitPortalRimParticles(server, activeRift.portals[pi], false)
+            }
+          } else {
+            drawRiftParticles(server, activeRift.dim, activeRift.spots, 0.12)
+          }
         }
         var leftSec = Math.ceil((activeRift.stateEndTick - tickCounter) / 20)
         if (leftSec !== activeRift.lastSec && leftSec > 0 && activeRift.ownerName) {
@@ -446,22 +536,92 @@
           handleRiftChoice(server, ownerPl, 'fight')
         }
       } else if (activeRift.state === 'opening') {
-        var progress = Math.min(1.0, Math.max(0.0, (tickCounter - activeRift.stateStartTick) / TEAR_OPEN_TICKS))
-        if (tickCounter % 4 === 0) {
+        var odt = tickCounter - activeRift.stateStartTick
+        var progress = Math.min(1.0, Math.max(0.0, odt / TEAR_OPEN_TICKS))
+        if (hasPortals) {
+          if (odt === 1) {
+            for (var i1 = 0; i1 < activeRift.portals.length; i1++) {
+              vfx.setPortalStage(server, activeRift.portals[i1].id, 'tearing_mid')
+            }
+          } else if (odt === 28) {
+            for (var i2 = 0; i2 < activeRift.portals.length; i2++) {
+              vfx.setPortalStage(server, activeRift.portals[i2].id, 'open')
+            }
+            runSilent(server, 'execute in ' + activeRift.dim + ' run playsound minecraft:block.respawn_anchor.deplete master @a ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 1.0 0.5', false)
+            runSilent(server, 'execute in ' + activeRift.dim + ' run playsound minecraft:entity.enderman.stare master @a ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 0.45 0.55', false)
+          } else if (odt === 54) {
+            for (var i3 = 0; i3 < activeRift.portals.length; i3++) {
+              var pp = activeRift.portals[i3]
+              runSilent(server, 'execute in ' + activeRift.dim + ' run particle minecraft:sonic_boom ' + pp.cx.toFixed(2) + ' ' + pp.cy.toFixed(2) + ' ' + pp.cz.toFixed(2) + ' 0 0 0 0 1 force', false)
+              runSilent(server, 'execute in ' + activeRift.dim + ' run particle minecraft:flash ' + pp.cx.toFixed(2) + ' ' + pp.cy.toFixed(2) + ' ' + pp.cz.toFixed(2) + ' 0 0 0 0 1 force', false)
+            }
+            runSilent(server, 'execute in ' + activeRift.dim + ' run playsound minecraft:block.end_portal.spawn master @a ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 0.85 0.55', false)
+          }
+          if (tickCounter % 4 === 0) {
+            for (var i4 = 0; i4 < activeRift.portals.length; i4++) {
+              vfx.emitPortalRimParticles(server, activeRift.portals[i4], true)
+            }
+          }
+        } else if (tickCounter % 4 === 0) {
           drawRiftParticles(server, activeRift.dim, activeRift.spots, progress)
         }
+
         if (tickCounter >= activeRift.stateEndTick) {
-          var cnt = spawnRiftSquad(server, activeRift.dim, activeRift.spots)
-          activeRift.totalMobs = cnt
+          activeRift.spawnQueue = buildRiftSquad(activeRift.spots)
+          activeRift.spawnIndex = 0
+          activeRift.spawnedCount = 0
+          activeRift.nextSpawnTick = tickCounter
+          activeRift.state = 'spawning'
+          if (activeRift.ownerName) {
+            runSilent(server, 'title ' + activeRift.ownerName + ' actionbar {"text":"【空间裂隙破界突入】侵蚀体正在逐只跨出深渊传送门！","color":"dark_red"}', false)
+          }
+        }
+      } else if (activeRift.state === 'spawning') {
+        if (hasPortals) {
+          if (tickCounter % 20 === 0) {
+            for (var s1 = 0; s1 < activeRift.portals.length; s1++) {
+              vfx.stepPortalSpin(server, activeRift.portals[s1].id)
+            }
+          }
+          if (tickCounter % 6 === 0) {
+            for (var s2 = 0; s2 < activeRift.portals.length; s2++) {
+              vfx.emitPortalRimParticles(server, activeRift.portals[s2], true)
+            }
+          }
+        }
+        if (tickCounter >= activeRift.nextSpawnTick && activeRift.spawnIndex < activeRift.spawnQueue.length) {
+          var entry = activeRift.spawnQueue[activeRift.spawnIndex]
+          var portalObj = hasPortals ? activeRift.portals[entry.portalIdx % activeRift.portals.length] : null
+          if (spawnOneRiftMob(server, activeRift.dim, entry, portalObj)) {
+            activeRift.spawnedCount++
+          }
+          activeRift.spawnIndex++
+          activeRift.nextSpawnTick = tickCounter + 10 // 每 0.5 秒左右门交替踏出 1 只
+          if (activeRift.ownerName) {
+            runSilent(server, 'title ' + activeRift.ownerName + ' actionbar {"text":"【空间裂隙破界突入】侵蚀体破门而出 (' + activeRift.spawnIndex + ' / ' + activeRift.spawnQueue.length + ')","color":"dark_red"}', false)
+          }
+        }
+        if (activeRift.spawnIndex >= activeRift.spawnQueue.length) {
+          activeRift.totalMobs = activeRift.spawnedCount || activeRift.spawnQueue.length
           activeRift.state = 'fighting'
           if (activeRift.ownerName) {
-            runSilent(server, 'execute in ' + activeRift.dim + ' run playsound minecraft:entity.ender_dragon.growl master ' + activeRift.ownerName + ' ' + activeRift.cx + ' ' + activeRift.cy + ' ' + activeRift.cz + ' 0.9 0.7', false)
-            runSilent(server, 'title ' + activeRift.ownerName + ' actionbar {"text":"【空间裂隙侵蚀清除】消灭全部 ' + cnt + ' 个裂隙威胁！","color":"dark_red"}', false)
+            runSilent(server, 'title ' + activeRift.ownerName + ' actionbar {"text":"【空间裂隙侵蚀清除】消灭全部 ' + activeRift.totalMobs + ' 个裂隙威胁！","color":"dark_red"}', false)
           }
         }
       } else if (activeRift.state === 'fighting') {
+        if (hasPortals && tickCounter % 8 === 0) {
+          for (var f1 = 0; f1 < activeRift.portals.length; f1++) {
+            vfx.emitPortalRimParticles(server, activeRift.portals[f1], false)
+          }
+        }
         if (tickCounter % 20 === 0) {
-          drawRiftParticles(server, activeRift.dim, activeRift.spots, 0.85)
+          if (hasPortals) {
+            for (var f2 = 0; f2 < activeRift.portals.length; f2++) {
+              vfx.stepPortalSpin(server, activeRift.portals[f2].id)
+            }
+          } else {
+            drawRiftParticles(server, activeRift.dim, activeRift.spots, 0.85)
+          }
           var alive = countAliveRiftMobs(server, activeRift.dim)
           if (alive <= 0) {
             completeRiftVictory(server)
@@ -556,13 +716,13 @@
         pl.tell(Text.of('§7[HORIZON-RIFT] 当前没有生效的安稳度日惩罚，无需重开裂隙洗白。'))
         return 0
       }
-      triggerRiftEvent(ctx.source.server, pl, true)
+      triggerRiftEvent(ctx.source.server, pl, true, ctx.source)
       handleRiftChoice(ctx.source.server, pl, 'fight')
       return 1
     })))
 
     root.then(Commands.literal('trigger').requires(src => src.hasPermission(2)).executes(ctx => safeCommand(ctx, 'trigger', () => {
-      triggerRiftEvent(ctx.source.server, resolveCallerPlayer(ctx), true)
+      triggerRiftEvent(ctx.source.server, resolveCallerPlayer(ctx), true, ctx.source)
       ctx.source.sendSuccess(Text.of('§a[HORIZON-RIFT] 已手动触发「我找到你了」空间裂隙事件！'), false)
       return 1
     })))
@@ -570,10 +730,13 @@
     root.then(Commands.literal('clear').requires(src => src.hasPermission(2)).executes(ctx => safeCommand(ctx, 'clear', () => {
       var srv = ctx.source.server
       clearRiftMobs(srv, activeRift ? activeRift.dim : 'minecraft:overworld')
+      collapseActivePortals(srv, true)
+      var vfx = getVfx()
+      if (vfx) vfx.clearAll(srv)
       activeRift = null
       setPacified(srv, false)
       getStore(srv).putBoolean('first_triggered', false)
-      ctx.source.sendSuccess(Text.of('§a[HORIZON-RIFT] 已清空所有裂隙实体并重置惩罚与触发记录。'), false)
+      ctx.source.sendSuccess(Text.of('§a[HORIZON-RIFT] 已清空所有裂隙实体、传送门特效并重置惩罚与触发记录。'), false)
       return 1
     })))
 

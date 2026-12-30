@@ -657,6 +657,18 @@ file = "kubejs/assets/horizon/models/item/megastructure_constructor.json"
 hash = "6e50499c4d84b73b04448d3b7b8711ba2965e98c51539ad57c5bc553a5af22cd"
 
 [[files]]
+file = "kubejs/assets/horizon/models/item/rift_halo_ring.json"
+hash = "b6487f030f7da9e76845ba0a836d1257709159a849877a3e65480750cc939f59"
+
+[[files]]
+file = "kubejs/assets/horizon/models/item/rift_tear_outer.json"
+hash = "1e7615c7d2f5fb4ed51ba27a18755b75c9a6cea9f7a098eeb67bc82e56fc7d4d"
+
+[[files]]
+file = "kubejs/assets/horizon/models/item/rift_vortex_inner.json"
+hash = "760391e960c4c88df88bf4d964294cad8ecd932e3d1dc0728dbacfec95960f51"
+
+[[files]]
 file = "kubejs/assets/horizon/textures/block/array_activator_bottom.png"
 hash = "3045fc6cb85a6af34900568d29bcde98850eb5c2bb4ec07d9af0b5634a5a7e89"
 
@@ -909,6 +921,34 @@ file = "kubejs/assets/horizon/textures/item/two_dimensional_remnant.png"
 hash = "3e988df26aa105bb7d64446be17975620d825a6c14e65580ccb1769ccd9653b4"
 
 [[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_halo_ring.png"
+hash = "56c4b5fbe8313d6c486095bba9c499ed30f4b14ead62238f37e421cb54e36122"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_halo_ring.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_tear_outer.png"
+hash = "3965ddda7ee26d2062ab11cd6fe6490153f923ddef99b76f09c32c099da139c5"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_tear_outer.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_vortex_inner.png"
+hash = "ed25204e5fa0b3c91337b41585c0c19cb356453149b961036d2ed0bd9dfdba36"
+
+[[files]]
+file = "kubejs/assets/horizon/textures/item/vfx/rift_vortex_inner.png.mcmeta"
+hash = "b2d0e797914ac4c8e56ebadbee6190e907cdc00094e22c560ad50e6845d52430"
+
+[[files]]
+file = "kubejs/assets/minecraft/models/item/structure_void.json"
+hash = "536c5ed0a02253df80fb645d60c0c052d6c4f14ab8dd6bed283221915046f5a7"
+
+[[files]]
 file = "kubejs/config/client.properties"
 hash = "ff49f556ff8009faeb2e4aed1e54413ecda8e9cdd0e09be1bdf5961b68108d07"
 
@@ -1070,11 +1110,15 @@ hash = "ae8fc6bb19c84f9f658d4327a59d26afc784702d0a917e873893a911cc89aba7"
 
 [[files]]
 file = "kubejs/server_scripts/11_horizon_rift_event.js"
-hash = "65ebadc8e01da456eaff87ceaeaefa94041b5b351193fbb98e01fa00ffb285a3"
+hash = "9ec7f9d1a04cc6c488d645a3b2fba9b6411b227216d8155aed404a19f3fc550a"
 
 [[files]]
 file = "kubejs/server_scripts/12_new_mods_progression_gates.js"
 hash = "1f47730b2ae87c425028823f6f7b6c60668f5837671ab118282ba07594dc2be2"
+
+[[files]]
+file = "kubejs/server_scripts/13_horizon_rift_vfx.js"
+hash = "1678fd048c9b85cc3e630c9f525ecb8f25928800e30d84ae4f141f77a7b97edd"
 
 [[files]]
 file = "kubejs/startup_scripts/00_horizon_init.js"
